@@ -3,50 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SKC FOOTWEAR — Admin Panel</title>
+  <title>SKC.ae — Seller Admin Central</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>body { font-family: 'Inter', sans-serif; }</style>
 </head>
 <body class="bg-slate-100 text-slate-900 min-h-screen">
 
   <!-- Login Screen -->
-  <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-sm rounded-2xl shadow-lg p-6 space-y-4">
+  <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4 bg-[#131921]">
+    <div class="bg-white w-full max-w-sm rounded-xl shadow-2xl p-6 space-y-4">
       <div class="text-center">
-        <h1 class="text-2xl font-bold text-slate-900">SKC FOOTWEAR Admin</h1>
+        <div class="text-2xl font-extrabold text-[#131921]">SKC<span class="text-[#f08804]">.ae</span> Seller Central</div>
         <p class="text-xs text-slate-500 mt-1">Sign in with your Firebase Admin account</p>
       </div>
       <div id="loginError" class="hidden bg-red-50 text-red-700 text-xs p-3 rounded-lg"></div>
       <form id="loginForm" class="space-y-3 text-sm">
         <div>
-          <label class="block font-medium mb-1">Admin Email</label>
+          <label class="block font-semibold text-xs mb-1">Admin Email</label>
           <input id="loginEmail" type="email" required class="w-full border rounded-lg px-3 py-2" placeholder="admin@gmail.com" />
         </div>
         <div>
-          <label class="block font-medium mb-1">Password</label>
+          <label class="block font-semibold text-xs mb-1">Password</label>
           <input id="loginPassword" type="password" required class="w-full border rounded-lg px-3 py-2" placeholder="••••••••" />
         </div>
-        <button id="loginBtn" type="submit" class="w-full bg-slate-900 hover:bg-orange-600 text-white py-2.5 rounded-xl font-semibold transition">
-          Login
+        <button id="loginBtn" type="submit" class="w-full bg-[#ffd814] hover:bg-[#f7ca00] text-slate-900 py-2.5 rounded-full font-bold transition">
+          Sign In
         </button>
       </form>
       <div class="text-center">
-        <a href="index.html" class="text-xs text-orange-600 hover:underline">← Back to Store</a>
+        <a href="index.html" class="text-xs text-[#007185] hover:underline">← Back to Store</a>
       </div>
     </div>
   </div>
 
   <!-- Admin Dashboard -->
   <div id="dashboard" class="hidden">
-    <header class="bg-slate-900 text-white px-4 py-3 sticky top-0 z-20">
+    <header class="bg-[#131921] text-white px-4 py-3 sticky top-0 z-20 shadow">
       <div class="max-w-6xl mx-auto flex items-center justify-between">
         <div>
-          <h1 class="font-bold text-lg">SKC FOOTWEAR Admin</h1>
+          <h1 class="font-extrabold text-lg">SKC<span class="text-[#febd69]">.ae</span> Seller Admin</h1>
           <p id="adminEmailDisplay" class="text-xs text-slate-300"></p>
         </div>
         <div class="flex items-center gap-3 text-xs">
-          <a href="index.html" target="_blank" class="bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-lg">View Store ↗</a>
+          <a href="index.html" target="_blank" class="bg-[#febd69] text-slate-900 font-bold px-3 py-1.5 rounded-lg">View Store ↗</a>
           <button id="logoutBtn" class="bg-red-600 hover:bg-red-700 px-3 py-1.5 rounded-lg font-medium">Logout</button>
         </div>
       </div>
@@ -55,28 +55,16 @@
     <main class="max-w-6xl mx-auto p-4 space-y-6">
       <!-- Stats -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white p-4 rounded-xl border">
-          <div class="text-xs text-slate-500">Total Orders</div>
-          <div id="statOrders" class="text-2xl font-bold mt-1">0</div>
-        </div>
-        <div class="bg-white p-4 rounded-xl border">
-          <div class="text-xs text-slate-500">Pending Orders</div>
-          <div id="statPending" class="text-2xl font-bold text-amber-600 mt-1">0</div>
-        </div>
-        <div class="bg-white p-4 rounded-xl border">
-          <div class="text-xs text-slate-500">Total Sales (AED)</div>
-          <div id="statRevenue" class="text-2xl font-bold text-emerald-700 mt-1">AED 0</div>
-        </div>
-        <div class="bg-white p-4 rounded-xl border">
-          <div class="text-xs text-slate-500">Total Footwear</div>
-          <div id="statProducts" class="text-2xl font-bold mt-1">0</div>
-        </div>
+        <div class="bg-white p-4 rounded-xl border"><div class="text-xs text-slate-500">Total Orders</div><div id="statOrders" class="text-2xl font-bold mt-1">0</div></div>
+        <div class="bg-white p-4 rounded-xl border"><div class="text-xs text-slate-500">Pending Orders</div><div id="statPending" class="text-2xl font-bold text-amber-600 mt-1">0</div></div>
+        <div class="bg-white p-4 rounded-xl border"><div class="text-xs text-slate-500">Total Sales (AED)</div><div id="statRevenue" class="text-2xl font-bold text-emerald-700 mt-1">AED 0</div></div>
+        <div class="bg-white p-4 rounded-xl border"><div class="text-xs text-slate-500">Total Products</div><div id="statProducts" class="text-2xl font-bold mt-1">0</div></div>
       </div>
 
       <!-- Tabs -->
       <div class="flex gap-2 border-b">
-        <button id="tabOrdersBtn" class="px-5 py-2.5 text-sm font-semibold border-b-2 border-slate-900 text-slate-900">Orders</button>
-        <button id="tabProductsBtn" class="px-5 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500">Products</button>
+        <button id="tabOrdersBtn" class="px-5 py-2.5 text-sm font-bold border-b-2 border-[#131921] text-[#131921]">Orders</button>
+        <button id="tabProductsBtn" class="px-5 py-2.5 text-sm font-bold border-b-2 border-transparent text-slate-500">Products & Deals</button>
       </div>
 
       <!-- ORDERS SECTION -->
@@ -97,72 +85,86 @@
 
       <!-- PRODUCTS SECTION -->
       <section id="productsSection" class="hidden grid lg:grid-cols-3 gap-6">
-        <!-- Product Form -->
-        <div class="bg-white p-5 rounded-2xl border h-fit">
-          <h2 id="formTitle" class="font-bold text-lg mb-4">Add New Footwear</h2>
+        <div class="bg-white p-5 rounded-xl border h-fit">
+          <h2 id="formTitle" class="font-bold text-lg mb-4">Add New Product</h2>
           <form id="productForm" class="space-y-3 text-sm">
             <input type="hidden" id="editProductId" />
             <div>
-              <label class="block font-medium mb-1">Product Name (English) *</label>
+              <label class="block text-xs font-semibold mb-1">Product Name (English) *</label>
               <input id="prodName" required type="text" placeholder="e.g. Royal Leather Arabic Sandal" class="w-full border rounded-lg px-3 py-2" />
             </div>
             <div>
-              <label class="block font-medium mb-1">Product Name (Arabic — Optional)</label>
+              <label class="block text-xs font-semibold mb-1">Product Name (Arabic — Optional)</label>
               <input id="prodNameAr" dir="rtl" type="text" placeholder="مثال: نعال عربي جلد فاخر" class="w-full border rounded-lg px-3 py-2" />
             </div>
-            <div class="grid grid-cols-2 gap-3">
+            <div class="grid grid-cols-2 gap-2.5">
               <div>
-                <label class="block font-medium mb-1">Category *</label>
+                <label class="block text-xs font-semibold mb-1">Category *</label>
                 <input id="prodCategory" required type="text" placeholder="Arabic Sandals" class="w-full border rounded-lg px-3 py-2" />
               </div>
               <div>
-                <label class="block font-medium mb-1">Price (AED) *</label>
-                <input id="prodPrice" required type="number" step="0.01" min="0" placeholder="95" class="w-full border rounded-lg px-3 py-2" />
+                <label class="block text-xs font-semibold mb-1">Brand (Optional)</label>
+                <input id="prodBrand" type="text" placeholder="SKC / Nike" class="w-full border rounded-lg px-3 py-2" />
               </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="block text-xs font-semibold mb-1">Sale Price *</label>
+                <input id="prodPrice" required type="number" step="0.01" min="0" placeholder="89" class="w-full border rounded-lg px-2.5 py-2" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Old MRP</label>
+                <input id="prodOldPrice" type="number" step="0.01" min="0" placeholder="149" class="w-full border rounded-lg px-2.5 py-2" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Rating</label>
+                <input id="prodRating" type="number" step="0.1" min="1" max="5" value="4.8" class="w-full border rounded-lg px-2.5 py-2" />
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-500 -mt-1">Tip: Old MRP &gt; Sale Price നൽകിയാൽ ചുവന്ന <strong>% OFF</strong> ബാഡ്ജ് തനിയെ വരും!</p>
+
+            <div>
+              <label class="block text-xs font-semibold mb-1">Sizes (Optional — Footwear only)</label>
+              <input id="prodSizes" type="text" placeholder="39,40,41,42,43,44,45 (Leave empty for Watches/Electronics)" class="w-full border rounded-lg px-3 py-2 text-xs" />
             </div>
 
             <!-- Multi-Photo Inputs -->
-            <div class="bg-slate-50 p-3 rounded-xl border space-y-2">
+            <div class="bg-slate-50 p-3 rounded-lg border space-y-2">
               <div class="text-xs font-bold text-slate-700">Product Photos (Up to 4)</div>
-              <div>
-                <label class="block text-[11px] font-medium text-slate-600 mb-0.5">Main Photo URL or Path *</label>
-                <input id="prodImage1" required type="text" placeholder="images/sandal1.jpg or https://i.ibb.co/..." class="img-url-input w-full border bg-white rounded-lg px-2.5 py-1.5 text-xs" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-medium text-slate-600 mb-0.5">Photo 2 (Optional — Side/Hover View)</label>
-                <input id="prodImage2" type="text" placeholder="images/sandal2.jpg or https://i.ibb.co/..." class="img-url-input w-full border bg-white rounded-lg px-2.5 py-1.5 text-xs" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-medium text-slate-600 mb-0.5">Photo 3 (Optional)</label>
-                <input id="prodImage3" type="text" placeholder="images/sandal3.jpg or https://i.ibb.co/..." class="img-url-input w-full border bg-white rounded-lg px-2.5 py-1.5 text-xs" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-medium text-slate-600 mb-0.5">Photo 4 (Optional)</label>
-                <input id="prodImage4" type="text" placeholder="images/sandal4.jpg or https://i.ibb.co/..." class="img-url-input w-full border bg-white rounded-lg px-2.5 py-1.5 text-xs" />
-              </div>
+              <input id="prodImage1" required type="text" placeholder="Main Photo URL * (images/1.jpg or https://i.ibb.co/...)" class="img-url-input w-full border bg-white rounded-lg px-2.5 py-1.5 text-xs" />
+              <input id="prodImage2" type="text" placeholder="Photo 2 (Optional)" class="img-url-input w-full border bg-white rounded-lg px-2.5 py-1.5 text-xs" />
+              <input id="prodImage3" type="text" placeholder="Photo 3 (Optional)" class="img-url-input w-full border bg-white rounded-lg px-2.5 py-1.5 text-xs" />
+              <input id="prodImage4" type="text" placeholder="Photo 4 (Optional)" class="img-url-input w-full border bg-white rounded-lg px-2.5 py-1.5 text-xs" />
               <div id="imgPreviewRow" class="flex gap-2 pt-1 flex-wrap"></div>
             </div>
 
             <div>
-              <label class="block font-medium mb-1">Description</label>
-              <textarea id="prodDesc" rows="2" placeholder="Soft cushioned sole, hand-stitched leather..." class="w-full border rounded-lg px-3 py-2"></textarea>
+              <label class="block text-xs font-semibold mb-1">Description</label>
+              <textarea id="prodDesc" rows="2" placeholder="Product features & quality details..." class="w-full border rounded-lg px-3 py-2"></textarea>
             </div>
-            <label class="flex items-center gap-2 text-sm">
-              <input id="prodInStock" type="checkbox" checked class="w-4 h-4 accent-slate-900" />
-              <span>Available in Stock (Show on Store)</span>
-            </label>
+
+            <div class="space-y-1.5 text-xs">
+              <label class="flex items-center gap-2 font-medium text-[#cc0c39]">
+                <input id="prodIsDeal" type="checkbox" class="w-4 h-4 accent-[#cc0c39]" />
+                <span>Show in "Today's Deals" (Limited time deal tag)</span>
+              </label>
+              <label class="flex items-center gap-2 font-medium">
+                <input id="prodInStock" type="checkbox" checked class="w-4 h-4 accent-slate-900" />
+                <span>Available in Stock (Show on Store)</span>
+              </label>
+            </div>
+
             <div class="flex gap-2 pt-2">
-              <button id="saveProductBtn" type="submit" class="flex-1 bg-slate-900 hover:bg-orange-600 text-white py-2.5 rounded-xl font-semibold transition">
+              <button id="saveProductBtn" type="submit" class="flex-1 bg-[#ffd814] hover:bg-[#f7ca00] text-slate-900 py-2.5 rounded-full font-bold transition">
                 Save Product
               </button>
-              <button id="cancelEditBtn" type="button" class="hidden border px-4 py-2.5 rounded-xl text-slate-600">Cancel</button>
+              <button id="cancelEditBtn" type="button" class="hidden border px-4 py-2.5 rounded-full text-slate-600 text-xs font-bold">Cancel</button>
             </div>
           </form>
         </div>
 
-        <!-- Product List -->
         <div class="lg:col-span-2 space-y-3">
-          <h2 class="font-bold text-lg">Your Footwear List</h2>
+          <h2 class="font-bold text-lg">Your Products</h2>
           <div id="adminProductsList" class="space-y-3"></div>
         </div>
       </section>
@@ -192,13 +194,11 @@
     let unsubOrders = null;
     let unsubProducts = null;
 
-    // Live Photo Preview in Form
     function updateImgPreviews() {
       const row = document.getElementById("imgPreviewRow");
       const urls = ["prodImage1", "prodImage2", "prodImage3", "prodImage4"]
-        .map(id => document.getElementById(id).value.trim())
-        .filter(Boolean);
-      row.innerHTML = urls.map(u => `<img src="${u}" onerror="this.style.display='none'" class="w-12 h-12 rounded-lg object-cover border bg-white" />`).join("");
+        .map(id => document.getElementById(id).value.trim()).filter(Boolean);
+      row.innerHTML = urls.map(u => `<img src="${u}" onerror="this.style.display='none'" class="w-12 h-12 rounded object-cover border bg-white" />`).join("");
     }
     document.querySelectorAll(".img-url-input").forEach(inp => inp.addEventListener("input", updateImgPreviews));
 
@@ -220,24 +220,14 @@
       e.preventDefault();
       const errBox = document.getElementById("loginError");
       const btn = document.getElementById("loginBtn");
-      errBox.classList.add("hidden");
-      btn.disabled = true;
-      btn.textContent = "Signing in...";
+      errBox.classList.add("hidden"); btn.disabled = true; btn.textContent = "Signing in...";
       try {
-        await signInWithEmailAndPassword(
-          auth,
-          document.getElementById("loginEmail").value.trim(),
-          document.getElementById("loginPassword").value
-        );
+        await signInWithEmailAndPassword(auth, document.getElementById("loginEmail").value.trim(), document.getElementById("loginPassword").value);
       } catch (err) {
         errBox.textContent = "Login failed: " + err.message;
         errBox.classList.remove("hidden");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Login";
-      }
+      } finally { btn.disabled = false; btn.textContent = "Sign In"; }
     };
-
     document.getElementById("logoutBtn").onclick = () => signOut(auth);
 
     const tabOrdersBtn = document.getElementById("tabOrdersBtn");
@@ -246,29 +236,25 @@
     const productsSection = document.getElementById("productsSection");
 
     tabOrdersBtn.onclick = () => {
-      ordersSection.classList.remove("hidden");
-      productsSection.classList.add("hidden");
-      tabOrdersBtn.className = "px-5 py-2.5 text-sm font-semibold border-b-2 border-slate-900 text-slate-900";
-      tabProductsBtn.className = "px-5 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500";
+      ordersSection.classList.remove("hidden"); productsSection.classList.add("hidden");
+      tabOrdersBtn.className = "px-5 py-2.5 text-sm font-bold border-b-2 border-[#131921] text-[#131921]";
+      tabProductsBtn.className = "px-5 py-2.5 text-sm font-bold border-b-2 border-transparent text-slate-500";
     };
     tabProductsBtn.onclick = () => {
-      productsSection.classList.remove("hidden");
-      ordersSection.classList.add("hidden");
-      tabProductsBtn.className = "px-5 py-2.5 text-sm font-semibold border-b-2 border-slate-900 text-slate-900";
-      tabOrdersBtn.className = "px-5 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500";
+      productsSection.classList.remove("hidden"); ordersSection.classList.add("hidden");
+      tabProductsBtn.className = "px-5 py-2.5 text-sm font-bold border-b-2 border-[#131921] text-[#131921]";
+      tabOrdersBtn.className = "px-5 py-2.5 text-sm font-bold border-b-2 border-transparent text-slate-500";
     };
 
     function startListeners() {
       unsubOrders = onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), (snap) => {
         orders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        renderStats();
-        renderOrders();
-      }, (err) => alert("Orders Permission Error: Check your Firestore Rules email. " + err.message));
+        renderStats(); renderOrders();
+      }, (err) => alert("Orders Permission Error: " + err.message));
 
       unsubProducts = onSnapshot(query(collection(db, "products"), orderBy("createdAt", "desc")), (snap) => {
         products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        renderStats();
-        renderAdminProducts();
+        renderStats(); renderAdminProducts();
       });
     }
 
@@ -298,18 +284,14 @@
       const list = document.getElementById("ordersList");
       const filtered = filter === "All" ? orders : orders.filter(o => o.status === filter);
       list.innerHTML = "";
-
       if (filtered.length === 0) {
         list.innerHTML = `<div class="bg-white p-8 rounded-xl border text-center text-slate-400 text-sm">No orders found.</div>`;
         return;
       }
 
       const statusColors = {
-        Pending: "bg-amber-100 text-amber-800",
-        Confirmed: "bg-blue-100 text-blue-800",
-        Shipped: "bg-purple-100 text-purple-800",
-        Delivered: "bg-emerald-100 text-emerald-800",
-        Cancelled: "bg-red-100 text-red-800"
+        Pending: "bg-amber-100 text-amber-800", Confirmed: "bg-blue-100 text-blue-800",
+        Shipped: "bg-purple-100 text-purple-800", Delivered: "bg-emerald-100 text-emerald-800", Cancelled: "bg-red-100 text-red-800"
       };
 
       filtered.forEach(o => {
@@ -317,55 +299,45 @@
         const itemsHtml = (o.items || []).map(i => `<li>${escapeHtml(i.name)} × ${i.qty} — AED ${(i.price * i.qty).toFixed(2)}</li>`).join("");
         const waNum = formatUaePhone(o.phone);
         const waMsg = `Hello ${o.customerName}, your order ${o.orderId} status is now: ${o.status}. Total: AED ${Number(o.total).toFixed(2)}.`;
-
         const card = document.createElement("div");
-        card.className = "bg-white p-4 rounded-xl border shadow-sm space-y-3";
+        card.className = "bg-white p-4 rounded-xl border shadow-xs space-y-3";
         card.innerHTML = `
           <div class="flex flex-wrap justify-between items-start gap-2">
             <div>
               <span class="font-bold text-slate-900">${escapeHtml(o.orderId || o.id)}</span>
               <span class="ml-2 text-xs px-2.5 py-0.5 rounded-full font-semibold ${statusColors[o.status] || "bg-slate-100"}">${escapeHtml(o.status)}</span>
+              ${o.coupon ? `<span class="ml-1 text-[11px] bg-emerald-50 text-emerald-700 font-bold px-2 py-0.5 rounded">Code: ${escapeHtml(o.coupon)}</span>` : ""}
               <div class="text-xs text-slate-400 mt-0.5">${dateStr} • ${escapeHtml(o.paymentMethod)}</div>
             </div>
-            <div class="font-bold text-lg text-slate-900">AED ${Number(o.total).toFixed(2)}</div>
+            <div class="font-bold text-lg text-[#cc0c39]">AED ${Number(o.total).toFixed(2)}</div>
           </div>
-
           <div class="grid sm:grid-cols-2 gap-3 text-xs bg-slate-50 p-3 rounded-lg">
             <div>
-              <div class="font-semibold text-slate-700">${escapeHtml(o.customerName)}</div>
+              <div class="font-semibold text-slate-800">${escapeHtml(o.customerName)}</div>
               <div>Phone: ${escapeHtml(o.phone)}</div>
               <div>Emirate: ${escapeHtml(o.emirate)}</div>
               <div class="text-slate-600">Address: ${escapeHtml(o.address)}</div>
             </div>
             <div>
-              <div class="font-semibold text-slate-700 mb-1">Items:</div>
+              <div class="font-semibold text-slate-800 mb-1">Items:</div>
               <ul class="list-disc pl-4 space-y-0.5 text-slate-600">${itemsHtml}</ul>
             </div>
           </div>
-
           <div class="flex flex-wrap items-center gap-2 pt-1">
             <select data-status="${o.id}" class="border rounded-lg px-2.5 py-1.5 text-xs bg-white font-medium">
               ${["Pending","Confirmed","Shipped","Delivered","Cancelled"].map(st => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`).join("")}
             </select>
             <a href="https://wa.me/${waNum}?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener"
-              class="bg-green-600 hover:bg-green-700 text-white px-3 py-1.5 rounded-lg text-xs font-medium">
-              WhatsApp Customer
-            </a>
+              class="bg-green-600 hover:bg-green-700 text-white px-3 py-1.5 rounded-lg text-xs font-medium">WhatsApp Customer</a>
             <button data-del-order="${o.id}" class="ml-auto text-xs text-red-600 hover:underline">Delete</button>
-          </div>
-        `;
-
-        card.querySelector(`[data-status="${o.id}"]`).onchange = async (e) => {
-          await updateDoc(doc(db, "orders", o.id), { status: e.target.value });
-        };
-        card.querySelector(`[data-del-order="${o.id}"]`).onclick = async () => {
-          if (confirm("Delete this order permanently?")) await deleteDoc(doc(db, "orders", o.id));
-        };
+          </div>`;
+        card.querySelector(`[data-status="${o.id}"]`).onchange = async (e) => await updateDoc(doc(db, "orders", o.id), { status: e.target.value });
+        card.querySelector(`[data-del-order="${o.id}"]`).onclick = async () => { if (confirm("Delete this order?")) await deleteDoc(doc(db, "orders", o.id)); };
         list.appendChild(card);
       });
     }
 
-    // Add / Update Product with Multi-Photos
+    // Add / Update Product
     document.getElementById("productForm").onsubmit = async (e) => {
       e.preventDefault();
       const btn = document.getElementById("saveProductBtn");
@@ -373,38 +345,41 @@
 
       const editId = document.getElementById("editProductId").value;
       const images = ["prodImage1", "prodImage2", "prodImage3", "prodImage4"]
-        .map(id => document.getElementById(id).value.trim())
-        .filter(Boolean);
+        .map(id => document.getElementById(id).value.trim()).filter(Boolean);
+      const rawSizes = document.getElementById("prodSizes").value.trim();
+      const sizes = rawSizes ? rawSizes.split(",").map(s => s.trim()).filter(Boolean) : [];
+      const oldPriceVal = parseFloat(document.getElementById("prodOldPrice").value);
 
       const data = {
         name: document.getElementById("prodName").value.trim(),
         nameAr: document.getElementById("prodNameAr").value.trim(),
         category: document.getElementById("prodCategory").value.trim(),
+        brand: document.getElementById("prodBrand").value.trim(),
         price: parseFloat(document.getElementById("prodPrice").value),
+        oldPrice: isNaN(oldPriceVal) ? 0 : oldPriceVal,
+        rating: parseFloat(document.getElementById("prodRating").value) || 4.8,
+        sizes,
         image: images[0] || "",
         images,
         description: document.getElementById("prodDesc").value.trim(),
+        isDeal: document.getElementById("prodIsDeal").checked,
         inStock: document.getElementById("prodInStock").checked
       };
 
       try {
-        if (editId) {
-          await updateDoc(doc(db, "products", editId), data);
-        } else {
-          await addDoc(collection(db, "products"), { ...data, createdAt: serverTimestamp() });
-        }
+        if (editId) await updateDoc(doc(db, "products", editId), data);
+        else await addDoc(collection(db, "products"), { ...data, createdAt: serverTimestamp() });
         resetProductForm();
       } catch (err) {
         alert("Failed to save product: " + err.message);
-      } finally {
-        btn.disabled = false;
-      }
+      } finally { btn.disabled = false; }
     };
 
     function resetProductForm() {
       document.getElementById("productForm").reset();
       document.getElementById("editProductId").value = "";
-      document.getElementById("formTitle").textContent = "Add New Footwear";
+      document.getElementById("prodRating").value = "4.8";
+      document.getElementById("formTitle").textContent = "Add New Product";
       document.getElementById("saveProductBtn").textContent = "Save Product";
       document.getElementById("cancelEditBtn").classList.add("hidden");
       document.getElementById("imgPreviewRow").innerHTML = "";
@@ -415,46 +390,55 @@
       const list = document.getElementById("adminProductsList");
       list.innerHTML = "";
       if (products.length === 0) {
-        list.innerHTML = `<div class="bg-white p-8 rounded-xl border text-center text-slate-400 text-sm">No footwear added yet.</div>`;
+        list.innerHTML = `<div class="bg-white p-8 rounded-xl border text-center text-slate-400 text-sm">No products yet. Add your first product!</div>`;
         return;
       }
 
       products.forEach(p => {
         const imgs = Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : []);
-        const thumb = imgs[0] || "https://via.placeholder.com/80";
+        const disc = p.oldPrice > p.price ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100) : 0;
         const row = document.createElement("div");
         row.className = "bg-white p-3 rounded-xl border flex items-center gap-3";
         row.innerHTML = `
           <div class="relative shrink-0">
-            <img src="${thumb}" class="w-16 h-16 rounded-lg object-cover bg-slate-100" />
-            ${imgs.length > 1 ? `<span class="absolute -bottom-1 -right-1 bg-slate-900 text-white text-[10px] font-bold px-1.5 rounded-full">+${imgs.length - 1}</span>` : ""}
+            <img src="${imgs[0] || 'https://via.placeholder.com/80'}" class="w-16 h-16 rounded-lg object-contain bg-slate-50 border p-1" />
+            ${disc > 0 ? `<span class="absolute -top-1 -left-1 bg-[#cc0c39] text-white text-[9px] font-bold px-1 rounded">-${disc}%</span>` : ""}
           </div>
           <div class="flex-1 min-w-0">
-            <div class="font-semibold text-sm truncate">${escapeHtml(p.name)} ${p.nameAr ? `<span class="text-xs text-slate-400 font-normal">(${escapeHtml(p.nameAr)})</span>` : ""}</div>
-            <div class="text-xs text-slate-500">${escapeHtml(p.category)} • <strong class="text-orange-600">AED ${Number(p.price).toFixed(2)}</strong> • ${imgs.length} photo(s)</div>
-            <span class="inline-block mt-1 text-[11px] px-2 py-0.5 rounded-full ${p.inStock !== false ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-600"}">
-              ${p.inStock !== false ? "In Stock" : "Hidden / Out of Stock"}
-            </span>
+            <div class="font-bold text-sm truncate">${escapeHtml(p.name)}</div>
+            <div class="text-xs text-slate-500">
+              ${escapeHtml(p.category)} ${p.brand ? `• ${escapeHtml(p.brand)}` : ""} •
+              <strong class="text-[#cc0c39]">AED ${Number(p.price).toFixed(2)}</strong>
+              ${p.oldPrice > p.price ? `<span class="line-through text-slate-400 ml-1">AED ${Number(p.oldPrice).toFixed(0)}</span>` : ""}
+            </div>
+            <div class="flex gap-1.5 mt-1 flex-wrap">
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold ${p.inStock !== false ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-600"}">${p.inStock !== false ? "In Stock" : "Hidden"}</span>
+              ${p.isDeal ? `<span class="text-[10px] px-2 py-0.5 rounded-full font-semibold bg-red-100 text-[#cc0c39]">Today's Deal</span>` : ""}
+            </div>
           </div>
           <div class="flex flex-col sm:flex-row gap-2 text-xs">
-            <button data-edit="${p.id}" class="bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg font-medium">Edit</button>
-            <button data-del="${p.id}" class="bg-red-50 hover:bg-red-100 text-red-700 px-3 py-1.5 rounded-lg font-medium">Delete</button>
-          </div>
-        `;
+            <button data-edit="${p.id}" class="bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg font-semibold">Edit</button>
+            <button data-del="${p.id}" class="bg-red-50 hover:bg-red-100 text-red-700 px-3 py-1.5 rounded-lg font-semibold">Delete</button>
+          </div>`;
 
         row.querySelector(`[data-edit="${p.id}"]`).onclick = () => {
           document.getElementById("editProductId").value = p.id;
           document.getElementById("prodName").value = p.name || "";
           document.getElementById("prodNameAr").value = p.nameAr || "";
           document.getElementById("prodCategory").value = p.category || "";
+          document.getElementById("prodBrand").value = p.brand || "";
           document.getElementById("prodPrice").value = p.price || 0;
+          document.getElementById("prodOldPrice").value = p.oldPrice || "";
+          document.getElementById("prodRating").value = p.rating || 4.8;
+          document.getElementById("prodSizes").value = Array.isArray(p.sizes) ? p.sizes.join(",") : (p.sizes || "");
           document.getElementById("prodImage1").value = imgs[0] || "";
           document.getElementById("prodImage2").value = imgs[1] || "";
           document.getElementById("prodImage3").value = imgs[2] || "";
           document.getElementById("prodImage4").value = imgs[3] || "";
           document.getElementById("prodDesc").value = p.description || "";
+          document.getElementById("prodIsDeal").checked = !!p.isDeal;
           document.getElementById("prodInStock").checked = p.inStock !== false;
-          document.getElementById("formTitle").textContent = "Edit Footwear";
+          document.getElementById("formTitle").textContent = "Edit Product";
           document.getElementById("saveProductBtn").textContent = "Update Product";
           document.getElementById("cancelEditBtn").classList.remove("hidden");
           updateImgPreviews();
