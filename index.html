@@ -3,364 +3,472 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SKC FOOTWEAR — Premium UAE Footwear Store</title>
+  <title>SKC.ae — UAE Online Shopping Store</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            display: ['"Outfit"', '"Cairo"', 'sans-serif'],
-            sans: ['"Plus Jakarta Sans"', '"Cairo"', 'sans-serif'],
-          },
           colors: {
-            jet: '#0e0e10',
-            copper: {
-              400: '#f08249',
-              500: '#dc6328',
-              600: '#b84b17',
-            },
-            sand: '#f5f2ed',
+            amzDark: '#131921',
+            amzNav: '#232f3e',
+            amzOrange: '#febd69',
+            amzOrangeHover: '#f3a847',
+            amzYellow: '#ffd814',
+            amzYellowHover: '#f7ca00',
+            amzBuy: '#ffa41c',
+            amzBuyHover: '#fa8900',
+            amzDeal: '#cc0c39',
+            amzBg: '#e3e6e6',
           }
         }
       }
     }
   </script>
   <style>
-    body { font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; background-color: #f8f7f5; color: #0e0e10; }
-    html[dir="rtl"] body, html[dir="rtl"] .font-display { font-family: 'Cairo', sans-serif; }
+    body { font-family: 'Inter', 'Cairo', sans-serif; background-color: #e3e6e6; color: #0f1111; }
+    html[dir="rtl"] body { font-family: 'Cairo', sans-serif; }
     .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    @keyframes marquee {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(-50%); }
-    }
-    .animate-marquee {
-      display: flex;
-      width: max-content;
-      animation: marquee 26s linear infinite;
-    }
-    .animate-marquee:hover { animation-play-state: paused; }
+    .amz-card { background: #ffffff; border: 1px solid #d5d9d9; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-copper-500/20 selection:text-jet">
+<body class="min-h-screen flex flex-col antialiased">
 
-  <!-- Top Moving Marquee Strip (Always LTR for smooth scroll) -->
-  <div dir="ltr" class="bg-jet text-white text-[11px] sm:text-xs py-2.5 overflow-hidden border-b border-white/10">
-    <div id="marqueeTrack" class="animate-marquee flex items-center gap-8 font-medium tracking-wider uppercase"></div>
-  </div>
+  <!-- ==================== TOP AMAZON-STYLE HEADER ==================== -->
+  <header class="sticky top-0 z-40 shadow-md">
+    <!-- Main Dark Nav -->
+    <div class="bg-amzDark text-white">
+      <div class="max-w-[1500px] mx-auto px-3 sm:px-4 py-2 flex items-center gap-2 sm:gap-3">
 
-  <!-- Sticky Header -->
-  <header class="bg-white/90 backdrop-blur-md border-b border-stone-200 sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
-      <!-- Brand Logo -->
-      <a href="#" class="flex items-center gap-2.5 group shrink-0">
-        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-jet text-white flex items-center justify-center shadow-md group-hover:bg-copper-500 transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16c0-1.5 1-2.5 2.5-3l3-1 2.5-4c.6-1 1.8-1 2.5 0l1.8 2.8c.5.8 1.3 1.2 2.2 1.2H20a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2z"/>
+        <!-- Logo -->
+        <a href="#" class="flex items-end px-2 py-1 rounded border border-transparent hover:border-white shrink-0">
+          <div class="leading-none">
+            <span id="headerStoreName" class="font-extrabold text-lg sm:text-2xl tracking-tight text-white">SKC</span><span class="text-xs font-bold text-amzOrange">.ae</span>
+            <div class="h-0.5 w-full bg-gradient-to-r from-transparent via-amzOrange to-transparent rounded-full mt-0.5"></div>
+          </div>
+        </a>
+
+        <!-- Deliver To (UAE Emirate Selector) -->
+        <button id="openEmirateBtn" class="hidden lg:flex items-center gap-1.5 px-2 py-1 rounded border border-transparent hover:border-white text-left shrink-0">
+          <svg class="w-4 h-4 text-white mt-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
           </svg>
-        </div>
-        <div class="leading-none">
-          <div id="headerStoreName" class="font-display font-extrabold text-base sm:text-xl tracking-tight text-jet">SKC FOOTWEAR</div>
-          <div id="headerTagline" class="text-[10px] font-semibold uppercase tracking-[0.18em] text-copper-600 mt-0.5">UAE Footwear Boutique</div>
-        </div>
-      </a>
+          <div class="leading-tight">
+            <div data-i18n="deliverTo" class="text-[11px] text-slate-300">Deliver to</div>
+            <div id="headerEmirateDisplay" class="text-xs font-bold text-white">Ajman, UAE</div>
+          </div>
+        </button>
 
-      <!-- Desktop Search -->
-      <div class="flex-1 max-w-md hidden md:block relative">
-        <svg class="w-4 h-4 text-stone-400 absolute ltr:left-4 rtl:right-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/>
-        </svg>
-        <input id="searchInput" type="text" placeholder="Search sandals, sneakers, loafers..."
-          class="w-full bg-stone-100 hover:bg-stone-200/70 focus:bg-white border border-transparent focus:border-jet rounded-full ltr:pl-11 ltr:pr-4 rtl:pr-11 rtl:pl-4 py-2.5 text-sm focus:outline-none transition" />
+        <!-- Wide Amazon Search Bar (Desktop) -->
+        <div class="hidden md:flex flex-1 max-w-3xl rounded-md overflow-hidden focus-within:ring-2 focus-within:ring-amzOrangeHover">
+          <select id="searchCategorySelect" class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-medium px-2.5 py-2.5 border-r border-slate-300 focus:outline-none max-w-[135px]">
+            <option value="All">All</option>
+          </select>
+          <input id="searchInput" type="text" placeholder="Search SKC.ae — footwear, sandals, watches, deals..."
+            class="flex-1 bg-white text-slate-900 px-3 py-2 text-sm focus:outline-none" />
+          <button id="searchBtn" class="bg-amzOrange hover:bg-amzOrangeHover text-slate-900 px-4 flex items-center justify-center transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-1 sm:gap-2 ltr:ml-auto rtl:mr-auto shrink-0">
+          <!-- Language Switch -->
+          <button id="langToggleBtn" class="flex items-center gap-1 px-2 py-1.5 rounded border border-transparent hover:border-white text-xs font-bold">
+            <span>🇦🇪</span>
+            <span id="langLabel">AR</span>
+          </button>
+
+          <!-- Returns & Orders -->
+          <button id="openMyOrdersBtn" class="hidden sm:block px-2 py-1 rounded border border-transparent hover:border-white text-left leading-tight">
+            <div data-i18n="returns" class="text-[11px] text-slate-300">Returns</div>
+            <div data-i18n="andOrders" class="text-xs font-bold text-white">& Orders</div>
+          </button>
+
+          <!-- Cart -->
+          <button id="openCartBtn" class="flex items-end gap-1 px-2 py-1 rounded border border-transparent hover:border-white relative">
+            <div class="relative">
+              <span id="cartCount" class="absolute -top-2 left-1/2 -translate-x-1/2 text-amzOrange font-extrabold text-sm leading-none">0</span>
+              <svg class="w-8 h-8 text-white pt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+              </svg>
+            </div>
+            <span data-i18n="cart" class="text-xs font-bold hidden sm:inline pb-0.5">Cart</span>
+          </button>
+        </div>
       </div>
 
-      <!-- Actions -->
-      <div class="flex items-center gap-2">
-        <!-- Language Toggle -->
-        <button id="langToggleBtn" class="border border-stone-300 hover:border-jet bg-white text-jet px-3 py-2 rounded-full text-xs font-bold transition">
-          العربية
-        </button>
-
-        <button id="openSizeGuideHeader" class="hidden lg:inline-flex items-center gap-1.5 text-xs font-bold text-stone-600 hover:text-jet px-3 py-2 rounded-full hover:bg-stone-100 transition">
-          <span data-i18n="sizeGuide">Size Guide</span>
-        </button>
-
-        <button id="openCartBtn" class="bg-jet hover:bg-copper-500 text-white px-3.5 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-2 shadow-sm transition active:scale-95">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
-          </svg>
-          <span data-i18n="bag">Bag</span>
-          <span id="cartCount" class="bg-white text-jet font-extrabold text-[11px] min-w-[20px] h-5 px-1.5 rounded-full flex items-center justify-center">0</span>
-        </button>
+      <!-- Mobile Search Bar -->
+      <div class="px-3 pb-2.5 md:hidden">
+        <div class="flex rounded-md overflow-hidden bg-white">
+          <input id="searchInputMobile" type="text" placeholder="Search SKC.ae..."
+            class="flex-1 text-slate-900 px-3 py-2 text-sm focus:outline-none" />
+          <button id="searchBtnMobile" class="bg-amzOrange text-slate-900 px-3.5 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/>
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
 
-    <!-- Mobile Search -->
-    <div class="px-4 pb-3 md:hidden relative">
-      <svg class="w-4 h-4 text-stone-400 absolute ltr:left-7 rtl:right-7 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/>
-      </svg>
-      <input id="searchInputMobile" type="text" placeholder="Search sandals, shoes, slippers..."
-        class="w-full bg-stone-100 rounded-full ltr:pl-9 ltr:pr-4 rtl:pr-9 rtl:pl-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-jet" />
+    <!-- Secondary Navigation Bar -->
+    <div class="bg-amzNav text-white text-xs">
+      <div class="max-w-[1500px] mx-auto px-3 sm:px-4 py-1.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+          <button id="openSideMenuBtn" class="flex items-center gap-1 font-bold px-2 py-1 rounded border border-transparent hover:border-white whitespace-nowrap">
+            <span>☰</span>
+            <span data-i18n="allMenu">All</span>
+          </button>
+          <button id="navDealsBtn" data-i18n="todaysDeals" class="px-2.5 py-1 rounded border border-transparent hover:border-white whitespace-nowrap font-medium text-amzOrange">Today's Deals</button>
+          <div id="subNavCategories" class="flex items-center gap-1"></div>
+          <button id="navSizeGuideBtn" data-i18n="sizeGuide" class="px-2.5 py-1 rounded border border-transparent hover:border-white whitespace-nowrap font-medium">Size Guide</button>
+          <button id="navMyOrdersMobile" data-i18n="myOrders" class="sm:hidden px-2.5 py-1 rounded border border-transparent hover:border-white whitespace-nowrap font-medium">My Orders</button>
+        </div>
+
+        <div class="hidden xl:flex items-center gap-2 shrink-0">
+          <span class="bg-amzDeal text-white font-extrabold text-[11px] px-2.5 py-0.5 rounded-sm tracking-wide uppercase" data-i18n="saleTag">MEGA SALE</span>
+          <span data-i18n="saleTagSub" class="font-bold text-amzOrange">Live Now • Up to 70% Off</span>
+        </div>
+      </div>
     </div>
   </header>
 
-  <!-- Bold Footwear Hero Section -->
-  <section class="relative bg-jet text-white overflow-hidden">
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(220,99,40,0.28),_transparent_55%)]"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20 grid lg:grid-cols-12 gap-8 items-center relative">
-      <!-- Text -->
-      <div class="lg:col-span-6 space-y-5">
-        <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-[0.15em] text-copper-400">
-          <span class="w-2 h-2 rounded-full bg-copper-500 animate-pulse"></span>
-          <span data-i18n="heroBadge">New 2026 UAE Footwear Drop</span>
-        </div>
-        <h1 id="heroTitle" class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight">
-          WALK IN <span class="text-copper-400">COMFORT</span>.<br />STAND OUT IN STYLE.
-        </h1>
-        <p data-i18n="heroSubtitle" class="text-stone-300 text-sm sm:text-base max-w-lg leading-relaxed">
-          Handcrafted Arabic Sandals, everyday comfort chappals, trendy sneakers & formal footwear — delivered straight to your doorstep anywhere in the UAE with easy Cash on Delivery.
-        </p>
-        <div class="flex flex-wrap items-center gap-3 pt-2">
-          <a href="#catalog" data-i18n="shopBtn" class="bg-copper-500 hover:bg-copper-400 text-white font-display font-bold text-sm px-7 py-3.5 rounded-full shadow-lg shadow-copper-500/30 transition active:scale-95">
-            Shop Footwear →
-          </a>
-          <a id="heroWaBtn" target="_blank" rel="noopener" data-i18n="waOrderBtn" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm px-6 py-3.5 rounded-full transition">
-            Order on WhatsApp
-          </a>
-        </div>
-        <!-- Mini Highlights -->
-        <div class="grid grid-cols-3 gap-4 pt-5 border-t border-white/10 max-w-md text-xs">
-          <div>
-            <div data-i18n="hl1Title" class="font-display font-bold text-base sm:text-lg text-white">7 Emirates</div>
-            <div data-i18n="hl1Sub" class="text-stone-400">1–2 Day Delivery</div>
+  <!-- ==================== HERO CAROUSEL BANNER ==================== -->
+  <section class="relative max-w-[1500px] w-full mx-auto overflow-hidden">
+    <div id="heroSlides" class="relative h-[300px] sm:h-[380px] lg:h-[430px] w-full">
+      <!-- Slide 1: Mega Sale + Promo Code -->
+      <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-100 bg-gradient-to-r from-[#b90b2f] via-[#d9173e] to-[#f25c05] text-white">
+        <div class="max-w-7xl mx-auto h-full px-10 sm:px-14 pt-6 sm:pt-10 pb-24 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div class="space-y-3 text-center sm:text-start max-w-xl">
+            <span data-i18n="slide1Badge" class="inline-block bg-black/30 border border-white/25 text-amzOrange text-xs font-extrabold uppercase px-3 py-1 rounded-sm tracking-wider">UAE MEGA SALE • LIMITED TIME</span>
+            <h1 data-i18n="slide1Title" class="text-3xl sm:text-5xl font-extrabold leading-tight drop-shadow">
+              The Biggest Deals of the Season — Up to 70% Off
+            </h1>
+            <p data-i18n="slide1Sub" class="text-white/90 text-xs sm:text-base">Footwear, Arabic Sandals, Sneakers, Watches & Daily Essentials delivered across all 7 Emirates.</p>
           </div>
-          <div>
-            <div data-i18n="hl2Title" class="font-display font-bold text-base sm:text-lg text-copper-400">Free Swap</div>
-            <div data-i18n="hl2Sub" class="text-stone-400">Easy Size Exchange</div>
-          </div>
-          <div>
-            <div data-i18n="hl3Title" class="font-display font-bold text-base sm:text-lg text-white">100% COD</div>
-            <div data-i18n="hl3Sub" class="text-stone-400">Pay at Doorstep</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Showcase Card -->
-      <div class="lg:col-span-6 relative">
-        <div class="relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl aspect-[16/11] bg-stone-900">
-          <img id="heroShowcaseImg"
-            src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1400&q=85"
-            alt="Premium Footwear Collection"
-            class="w-full h-full object-cover hover:scale-105 transition duration-700" />
-          <div class="absolute inset-0 bg-gradient-to-t from-jet/80 via-transparent to-transparent"></div>
-          <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
-            <div class="bg-jet/75 backdrop-blur-md border border-white/15 px-4 py-2.5 rounded-2xl">
-              <div data-i18n="allSizesLabel" class="text-[10px] uppercase tracking-widest text-copper-400 font-bold">All Sizes Available</div>
-              <div dir="ltr" class="font-display font-bold text-sm sm:text-base text-white">EU 39 • 40 • 41 • 42 • 43 • 44 • 45</div>
+          <div class="bg-white/15 backdrop-blur-md border border-white/30 rounded-2xl p-4 sm:p-6 text-center shrink-0 shadow-xl">
+            <div data-i18n="extraDiscount" class="text-xs uppercase font-bold text-amber-200">Extra Instant Discount</div>
+            <div class="text-3xl sm:text-4xl font-extrabold mt-1">10% OFF</div>
+            <div class="mt-2 flex items-center justify-center gap-2">
+              <span class="bg-white text-amzDeal font-extrabold text-xs sm:text-sm px-3 py-1 rounded">SKC10</span>
+              <button type="button" data-copy-code="SKC10" data-i18n="copyCode" class="bg-amzYellow hover:bg-amzYellowHover text-slate-900 font-bold text-xs px-3 py-1 rounded">Copy</button>
             </div>
-            <button id="heroSizeGuideBtn" data-i18n="sizeChart" class="bg-white text-jet hover:bg-copper-500 hover:text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shrink-0">
-              Size Chart
-            </button>
+            <div data-i18n="applyCheckout" class="text-[11px] text-white/80 mt-2">Apply at checkout • Min AED 50</div>
           </div>
         </div>
       </div>
+
+      <!-- Slide 2: Footwear Festival -->
+      <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-0 pointer-events-none bg-gradient-to-r from-[#131921] via-[#232f3e] to-[#7c2d12] text-white">
+        <div class="max-w-7xl mx-auto h-full px-10 sm:px-14 pt-6 sm:pt-10 pb-24 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div class="space-y-3 text-center sm:text-start max-w-xl">
+            <span data-i18n="slide2Badge" class="inline-block bg-amzOrange text-slate-900 text-xs font-extrabold uppercase px-3 py-1 rounded-sm">FOOTWEAR & SANDALS BOUTIQUE</span>
+            <h2 data-i18n="slide2Title" class="text-3xl sm:text-5xl font-extrabold leading-tight">Arabic Sandals, Sneakers & Comfort Chappals</h2>
+            <p data-i18n="slide2Sub" class="text-slate-200 text-xs sm:text-base">All EU sizes 39–46 in stock • Free Size Exchange • Pay safely via Cash on Delivery.</p>
+          </div>
+          <a href="#catalog" data-i18n="shopNow" class="bg-amzYellow hover:bg-amzYellowHover text-slate-900 font-extrabold text-sm px-7 py-3.5 rounded-full shadow-lg shrink-0">Shop Footwear →</a>
+        </div>
+      </div>
+
+      <!-- Slide 3: Free Delivery UAE -->
+      <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-0 pointer-events-none bg-gradient-to-r from-[#064e3b] via-[#047857] to-[#0f766e] text-white">
+        <div class="max-w-7xl mx-auto h-full px-10 sm:px-14 pt-6 sm:pt-10 pb-24 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div class="space-y-3 text-center sm:text-start max-w-xl">
+            <span data-i18n="slide3Badge" class="inline-block bg-white/20 text-white text-xs font-extrabold uppercase px-3 py-1 rounded-sm">EXPRESS UAE DELIVERY</span>
+            <h2 data-i18n="slide3Title" class="text-3xl sm:text-5xl font-extrabold leading-tight">FREE Delivery on Orders Above AED 150</h2>
+            <p data-i18n="slide3Sub" class="text-emerald-100 text-xs sm:text-base">Dubai • Sharjah • Ajman • Abu Dhabi • RAK • Fujairah • UAQ — 1 to 2 Working Days.</p>
+          </div>
+          <a href="#catalog" data-i18n="exploreAll" class="bg-white text-emerald-900 hover:bg-emerald-50 font-extrabold text-sm px-7 py-3.5 rounded-full shadow-lg shrink-0">Explore Deals →</a>
+        </div>
+      </div>
+
+      <!-- Bottom Fade into Marketplace Gray (Amazon signature effect) -->
+      <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-amzBg via-amzBg/70 to-transparent pointer-events-none"></div>
+
+      <!-- Carousel Arrows -->
+      <button id="prevSlideBtn" class="absolute left-2 top-1/3 z-10 w-10 h-16 rounded bg-black/25 hover:bg-black/50 text-white text-3xl flex items-center justify-center transition">‹</button>
+      <button id="nextSlideBtn" class="absolute right-2 top-1/3 z-10 w-10 h-16 rounded bg-black/25 hover:bg-black/50 text-white text-3xl flex items-center justify-center transition">›</button>
     </div>
   </section>
 
-  <!-- Feature Badges Bar -->
-  <section class="bg-white border-b border-stone-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 grid grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
-      <div class="flex items-center gap-3">
-        <span class="w-9 h-9 rounded-xl bg-orange-50 text-copper-600 flex items-center justify-center font-bold text-base shrink-0">🚚</span>
-        <div>
-          <div data-i18n="feat1Title" class="font-bold text-jet">Express UAE Shipping</div>
-          <div data-i18n="feat1Sub" class="text-stone-500">Dubai, Sharjah, Ajman & all UAE</div>
+  <!-- ==================== MAIN MARKETPLACE BODY ==================== -->
+  <main class="max-w-[1500px] w-full mx-auto px-3 sm:px-5 -mt-20 sm:-mt-28 relative z-10 space-y-6 flex-1">
+
+    <!-- 4-COLUMN OVERLAPPING DEAL CARDS (Amazon Signature 2x2 Cards) -->
+    <section id="dealShowcaseGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></section>
+
+    <!-- TODAY'S DEALS HORIZONTAL SCROLLER -->
+    <section id="dealsStripSection" class="bg-white p-4 sm:p-5 shadow-xs border border-slate-200 hidden">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-3">
+          <h2 data-i18n="todaysDealsHeading" class="font-extrabold text-lg sm:text-xl text-slate-900">Today's Deals</h2>
+          <span class="bg-amzDeal text-white text-[11px] font-bold px-2 py-0.5 rounded-sm" data-i18n="limitedTime">Limited time deals</span>
         </div>
+        <button id="seeAllDealsBtn" data-i18n="seeAllDeals" class="text-xs font-semibold text-[#007185] hover:text-amzDeal hover:underline">See all deals</button>
       </div>
-      <div class="flex items-center gap-3">
-        <span class="w-9 h-9 rounded-xl bg-orange-50 text-copper-600 flex items-center justify-center font-bold text-base shrink-0">👟</span>
+      <div id="dealsScroller" class="flex gap-3.5 overflow-x-auto pb-2 no-scrollbar"></div>
+    </section>
+
+    <!-- FULL CATALOG WITH FILTERS -->
+    <section id="catalog" class="grid lg:grid-cols-12 gap-5 items-start">
+
+      <!-- Left Filter Sidebar (Desktop) -->
+      <aside class="hidden lg:block lg:col-span-2 bg-white p-4 border border-slate-200 space-y-5 sticky top-28 text-xs">
         <div>
-          <div data-i18n="feat2Title" class="font-bold text-jet">Perfect Fit Guarantee</div>
-          <div data-i18n="feat2Sub" class="text-stone-500">Easy size exchange if needed</div>
+          <h3 data-i18n="departments" class="font-bold text-sm text-slate-900 mb-2">Department</h3>
+          <div id="sidebarCategories" class="space-y-1.5"></div>
         </div>
-      </div>
-      <div class="flex items-center gap-3">
-        <span class="w-9 h-9 rounded-xl bg-orange-50 text-copper-600 flex items-center justify-center font-bold text-base shrink-0">💵</span>
-        <div>
-          <div data-i18n="feat3Title" class="font-bold text-jet">Cash on Delivery</div>
-          <div data-i18n="feat3Sub" class="text-stone-500">Check & pay at your door</div>
+
+        <div class="border-t pt-4">
+          <h3 data-i18n="priceFilter" class="font-bold text-sm text-slate-900 mb-2">Price (AED)</h3>
+          <div class="space-y-1.5">
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="priceRange" value="all" checked class="accent-amzOrangeHover" /><span data-i18n="priceAll">All Prices</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="priceRange" value="under100" class="accent-amzOrangeHover" /><span data-i18n="priceUnder100">Under AED 100</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="priceRange" value="100to250" class="accent-amzOrangeHover" /><span data-i18n="price100to250">AED 100 to AED 250</span></label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="priceRange" value="above250" class="accent-amzOrangeHover" /><span data-i18n="priceAbove250">AED 250 & Above</span></label>
+          </div>
         </div>
-      </div>
-      <div class="flex items-center gap-3">
-        <span class="w-9 h-9 rounded-xl bg-orange-50 text-copper-600 flex items-center justify-center font-bold text-base shrink-0">✨</span>
-        <div>
-          <div data-i18n="feat4Title" class="font-bold text-jet">Comfort & Durability</div>
-          <div data-i18n="feat4Sub" class="text-stone-500">Soft cushioned sole quality</div>
+
+        <div class="border-t pt-4">
+          <h3 data-i18n="dealsFilter" class="font-bold text-sm text-slate-900 mb-2">Deals & Discounts</h3>
+          <label class="flex items-center gap-2 cursor-pointer font-medium text-amzDeal">
+            <input id="dealsOnlyCheck" type="checkbox" class="accent-amzDeal w-4 h-4" />
+            <span data-i18n="onlyDiscounted">Today's Deals Only</span>
+          </label>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Main Catalog -->
-  <main id="catalog" class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14 flex-1">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-      <div>
-        <span data-i18n="catalogKicker" class="text-xs font-extrabold uppercase tracking-[0.2em] text-copper-600">Step Up Your Pair</span>
-        <h2 data-i18n="catalogTitle" class="font-display text-2xl sm:text-4xl font-extrabold text-jet mt-1">Our Footwear Collection</h2>
-      </div>
-      <div class="flex items-center gap-3">
-        <span id="resultCount" class="text-xs font-medium text-stone-500"></span>
-        <select id="sortSelect" class="bg-white border border-stone-300 rounded-full px-4 py-2 text-xs font-bold text-jet focus:outline-none focus:border-copper-500">
-          <option value="newest" data-i18n="sortNewest">Sort: New Arrivals</option>
-          <option value="price-asc" data-i18n="sortLow">Price: Low to High</option>
-          <option value="price-desc" data-i18n="sortHigh">Price: High to Low</option>
-        </select>
-      </div>
-    </div>
+        <div class="border-t pt-4 space-y-1.5 text-[11px] text-slate-600">
+          <div class="font-bold text-slate-900 text-xs" data-i18n="whyShopUs">UAE Buyer Protection</div>
+          <div>✓ <span data-i18n="bp1">Cash on Delivery</span></div>
+          <div>✓ <span data-i18n="bp2">Free Size Exchange</span></div>
+          <div>✓ <span data-i18n="bp3">1–2 Day UAE Shipping</span></div>
+        </div>
+      </aside>
 
-    <!-- Category Filter Pills -->
-    <div id="categoryBar" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-2 mb-8"></div>
+      <!-- Products Column -->
+      <div class="lg:col-span-10 space-y-4">
+        <!-- Results & Sort Toolbar -->
+        <div class="bg-white px-4 py-3 border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-xs sm:text-sm">
+            <span id="resultSummary" class="font-semibold text-slate-800">Loading products...</span>
+            <button id="clearFiltersBtn" class="hidden ml-2 text-xs text-[#007185] hover:underline font-semibold">Reset Filters</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <!-- Mobile Quick Deals Filter -->
+            <button id="mobileDealsToggle" class="lg:hidden border border-slate-300 bg-slate-50 px-3 py-1.5 rounded-lg text-xs font-bold text-amzDeal">
+              🔥 Deals
+            </button>
+            <select id="sortSelect" class="bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none">
+              <option value="newest" data-i18n="sortFeatured">Sort by: Featured</option>
+              <option value="price-asc" data-i18n="sortLow">Price: Low to High</option>
+              <option value="price-desc" data-i18n="sortHigh">Price: High to Low</option>
+              <option value="discount" data-i18n="sortDiscount">Discount: High to Low</option>
+            </select>
+          </div>
+        </div>
 
-    <!-- Skeleton Loader -->
-    <div id="skeletonGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-      <div class="bg-white rounded-3xl border border-stone-200 p-3 space-y-3 animate-pulse">
-        <div class="aspect-square bg-stone-200 rounded-2xl"></div>
-        <div class="h-3 bg-stone-200 rounded w-1/3"></div>
-        <div class="h-4 bg-stone-200 rounded w-3/4"></div>
-        <div class="h-9 bg-stone-200 rounded-xl"></div>
-      </div>
-      <div class="bg-white rounded-3xl border border-stone-200 p-3 space-y-3 animate-pulse">
-        <div class="aspect-square bg-stone-200 rounded-2xl"></div>
-        <div class="h-3 bg-stone-200 rounded w-1/3"></div>
-        <div class="h-4 bg-stone-200 rounded w-3/4"></div>
-        <div class="h-9 bg-stone-200 rounded-xl"></div>
-      </div>
-      <div class="bg-white rounded-3xl border border-stone-200 p-3 space-y-3 animate-pulse hidden md:block">
-        <div class="aspect-square bg-stone-200 rounded-2xl"></div>
-        <div class="h-3 bg-stone-200 rounded w-1/3"></div>
-        <div class="h-4 bg-stone-200 rounded w-3/4"></div>
-        <div class="h-9 bg-stone-200 rounded-xl"></div>
-      </div>
-      <div class="bg-white rounded-3xl border border-stone-200 p-3 space-y-3 animate-pulse hidden lg:block">
-        <div class="aspect-square bg-stone-200 rounded-2xl"></div>
-        <div class="h-3 bg-stone-200 rounded w-1/3"></div>
-        <div class="h-4 bg-stone-200 rounded w-3/4"></div>
-        <div class="h-9 bg-stone-200 rounded-xl"></div>
-      </div>
-    </div>
+        <!-- Mobile Category Pills -->
+        <div id="mobileCategoryPills" class="flex lg:hidden gap-2 overflow-x-auto no-scrollbar pb-1"></div>
 
-    <!-- Empty State -->
-    <div id="productsStatus" class="hidden text-center py-16 bg-white rounded-3xl border border-stone-200 text-stone-500 text-sm"></div>
+        <!-- Skeleton Grid -->
+        <div id="skeletonGrid" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
+          <div class="bg-white p-3 border border-slate-200 space-y-3 animate-pulse"><div class="aspect-square bg-slate-200"></div><div class="h-4 bg-slate-200 w-3/4"></div><div class="h-5 bg-slate-200 w-1/2"></div><div class="h-8 bg-slate-200 rounded-full"></div></div>
+          <div class="bg-white p-3 border border-slate-200 space-y-3 animate-pulse"><div class="aspect-square bg-slate-200"></div><div class="h-4 bg-slate-200 w-3/4"></div><div class="h-5 bg-slate-200 w-1/2"></div><div class="h-8 bg-slate-200 rounded-full"></div></div>
+          <div class="bg-white p-3 border border-slate-200 space-y-3 animate-pulse hidden sm:block"><div class="aspect-square bg-slate-200"></div><div class="h-4 bg-slate-200 w-3/4"></div><div class="h-5 bg-slate-200 w-1/2"></div><div class="h-8 bg-slate-200 rounded-full"></div></div>
+          <div class="bg-white p-3 border border-slate-200 space-y-3 animate-pulse hidden xl:block"><div class="aspect-square bg-slate-200"></div><div class="h-4 bg-slate-200 w-3/4"></div><div class="h-5 bg-slate-200 w-1/2"></div><div class="h-8 bg-slate-200 rounded-full"></div></div>
+        </div>
 
-    <!-- Product Grid -->
-    <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6"></div>
+        <!-- Empty State -->
+        <div id="productsStatus" class="hidden bg-white p-12 border border-slate-200 text-center text-slate-500 text-sm"></div>
+
+        <!-- Amazon-Style Product Grid -->
+        <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4"></div>
+      </div>
+    </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="bg-jet text-stone-400 mt-14 border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-8 text-sm">
-      <div>
-        <div class="font-display font-extrabold text-white text-xl tracking-tight" id="footerStoreName">SKC FOOTWEAR</div>
-        <p data-i18n="footerDesc" class="text-xs leading-relaxed text-stone-400 mt-2 max-w-xs">
-          Your trusted UAE footwear destination for stylish sandals, chappals, sneakers & formal shoes at unbeatable prices.
-        </p>
-      </div>
-      <div>
-        <h4 data-i18n="helpPolicies" class="text-white font-display font-bold text-xs uppercase tracking-widest mb-3">Help & Policies</h4>
-        <div class="flex flex-col items-start gap-2 text-xs">
-          <button id="footerSizeGuideBtn" data-i18n="sizeGuide" class="hover:text-copper-400 transition">Footwear Size Guide</button>
-          <button data-policy="privacy" data-i18n="polPrivacy" class="hover:text-copper-400 transition">Privacy Policy</button>
-          <button data-policy="refund" data-i18n="polRefund" class="hover:text-copper-400 transition">Return & Size Exchange Policy</button>
-          <button data-policy="terms" data-i18n="polTerms" class="hover:text-copper-400 transition">Terms & Conditions</button>
-          <button data-policy="contact" data-i18n="polContact" class="hover:text-copper-400 transition">Contact Us</button>
+  <!-- ==================== AMAZON-STYLE FOOTER ==================== -->
+  <footer class="mt-14">
+    <a href="#" data-i18n="backToTop" class="block bg-[#37475a] hover:bg-[#485769] text-white text-center text-xs font-semibold py-3.5 transition">
+      Back to top
+    </a>
+    <div class="bg-amzNav text-slate-300 py-10 px-4">
+      <div class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-xs">
+        <div class="space-y-2">
+          <h4 data-i18n="ftCol1" class="text-white font-bold text-sm mb-2">Get to Know Us</h4>
+          <div id="footerAbout" class="text-slate-300 leading-relaxed">SKC.ae is your trusted UAE online marketplace for quality footwear, sandals, watches & lifestyle essentials.</div>
         </div>
-      </div>
-      <div>
-        <h4 data-i18n="paySupport" class="text-white font-display font-bold text-xs uppercase tracking-widest mb-3">Payment & Support</h4>
-        <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
-          <span data-i18n="codShort" class="px-2.5 py-1 rounded bg-white/10 text-white">Cash on Delivery</span>
-          <span class="px-2.5 py-1 rounded bg-white/10 text-white">Card / Apple Pay</span>
-          <span data-i18n="bankShort" class="px-2.5 py-1 rounded bg-white/10 text-white">UAE Bank Transfer</span>
+        <div class="space-y-2">
+          <h4 data-i18n="ftCol2" class="text-white font-bold text-sm mb-2">Shop With Us</h4>
+          <div><button id="ftOrdersBtn" data-i18n="myOrders" class="hover:underline">Your Orders</button></div>
+          <div><button id="ftSizeGuideBtn" data-i18n="sizeGuide" class="hover:underline">Footwear Size Guide</button></div>
+          <div><button id="ftDealsBtn" data-i18n="todaysDeals" class="hover:underline">Today's Deals</button></div>
         </div>
-        <div class="mt-4 text-xs space-y-1">
-          <div>WhatsApp: <span dir="ltr" id="footerPhone" class="text-stone-200 inline-block"></span></div>
-          <div>Email: <span dir="ltr" id="footerEmail" class="text-stone-200 inline-block"></span></div>
+        <div class="space-y-2">
+          <h4 data-i18n="ftCol3" class="text-white font-bold text-sm mb-2">Customer Policies</h4>
+          <div><button data-policy="privacy" data-i18n="polPrivacy" class="hover:underline">Privacy Policy</button></div>
+          <div><button data-policy="refund" data-i18n="polRefund" class="hover:underline">Return & Size Exchange</button></div>
+          <div><button data-policy="terms" data-i18n="polTerms" class="hover:underline">Terms & Conditions</button></div>
+          <div><button data-policy="contact" data-i18n="polContact" class="hover:underline">Contact Us</button></div>
+        </div>
+        <div class="space-y-2">
+          <h4 data-i18n="ftCol4" class="text-white font-bold text-sm mb-2">Payment & Support</h4>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <span class="bg-white/10 text-white px-2 py-0.5 rounded text-[11px]">COD</span>
+            <span class="bg-white/10 text-white px-2 py-0.5 rounded text-[11px]">Card / Apple Pay</span>
+            <span class="bg-white/10 text-white px-2 py-0.5 rounded text-[11px]">UAE Bank</span>
+          </div>
+          <div class="pt-2">WhatsApp: <span dir="ltr" id="footerPhone" class="text-white inline-block"></span></div>
+          <div>Email: <span dir="ltr" id="footerEmail" class="text-white inline-block"></span></div>
         </div>
       </div>
     </div>
-    <div class="border-t border-white/10 py-4 px-4 text-center text-[11px] text-stone-500">
-      © <span id="yearSpan"></span> <span id="copyrightStore">SKC FOOTWEAR</span> • <span data-i18n="footerCopy">United Arab Emirates • All Prices in AED</span>
+    <div class="bg-amzDark text-slate-400 text-center py-5 px-4 text-xs border-t border-slate-700/60">
+      <div class="font-extrabold text-white text-base mb-1"><span id="footerLogoName">SKC</span><span class="text-amzOrange">.ae</span></div>
+      <div>© <span id="yearSpan"></span> <span id="copyrightStore">SKC.ae</span> • <span data-i18n="footerCopy">United Arab Emirates • All Prices in AED</span></div>
     </div>
   </footer>
 
   <!-- Floating WhatsApp -->
   <a id="floatingWaBtn" target="_blank" rel="noopener"
-    class="fixed bottom-5 ltr:right-5 rtl:left-5 z-30 bg-[#25D366] hover:bg-[#1ebe5d] text-white px-4 py-3 rounded-full shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition hover:scale-105">
+    class="fixed bottom-5 ltr:right-5 rtl:left-5 z-30 bg-[#25D366] hover:bg-[#1ebe5d] text-white px-4 py-2.5 rounded-full shadow-xl text-xs font-bold flex items-center gap-2 transition hover:scale-105">
     <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.109-1.344-5.141-4.5-5.297-4.703-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.625-.391.828-.391s.406.016.594.016c.188 0 .438-.078.688.531.25.609.859 2.109.938 2.266.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.188-.328.406-.469.547-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.141.688-.078.188-.219.797-.922 1.016-1.25.219-.313.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z"/></svg>
     <span class="hidden sm:inline" data-i18n="whatsapp">WhatsApp</span>
   </a>
 
-  <!-- Toast -->
-  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-jet text-white text-xs font-bold px-5 py-3 rounded-full shadow-2xl border border-copper-500/40 hidden items-center gap-2">
-    <span class="text-copper-400">✓</span>
-    <span id="toastMsg">Added to bag</span>
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[70] bg-amzDark text-white text-xs font-bold px-5 py-3 rounded-full shadow-2xl border border-amzOrange/50 hidden items-center gap-2">
+    <span class="text-amzOrange">✓</span>
+    <span id="toastMsg">Added to Cart</span>
   </div>
 
-  <!-- Footwear Product Detail + Multi-Photo Gallery + Size Selector Modal -->
-  <div id="quickViewModal" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl w-full max-w-3xl overflow-hidden shadow-2xl grid sm:grid-cols-2 max-h-[92vh] overflow-y-auto relative">
-      <button id="closeQuickViewBtn" class="absolute top-3 ltr:right-3 rtl:left-3 z-20 w-9 h-9 rounded-full bg-white/95 hover:bg-jet hover:text-white shadow text-jet text-xl flex items-center justify-center transition">&times;</button>
-
-      <!-- Multi-Photo Gallery Side -->
-      <div class="bg-sand flex flex-col">
-        <div class="relative aspect-square w-full overflow-hidden bg-sand">
-          <img id="qvImage" src="" alt="" class="w-full h-full object-cover transition duration-300" />
-          <!-- Prev / Next Gallery Arrows -->
-          <button id="qvPrevImg" type="button" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-jet hover:text-white text-jet shadow flex items-center justify-center font-bold transition">‹</button>
-          <button id="qvNextImg" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-jet hover:text-white text-jet shadow flex items-center justify-center font-bold transition">›</button>
-          <span id="qvImgCounter" class="hidden absolute bottom-3 left-3 bg-jet/75 text-white text-[11px] font-bold px-2.5 py-1 rounded-full">1 / 1</span>
+  <!-- ==================== SIDE ALL-MENU DRAWER ==================== -->
+  <div id="sideMenuDrawer" class="fixed inset-0 bg-black/65 z-50 hidden">
+    <div class="bg-white w-80 max-w-[85vw] h-full flex flex-col shadow-2xl">
+      <div class="bg-amzNav text-white p-4 flex items-center justify-between">
+        <div class="font-bold text-base">👤 <span data-i18n="helloShopper">Hello, Welcome!</span></div>
+        <button id="closeSideMenuBtn" class="text-2xl leading-none">&times;</button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-4 space-y-4 text-sm">
+        <div>
+          <div class="font-bold text-slate-900 mb-2" data-i18n="shopByDept">Shop by Department</div>
+          <div id="sideMenuCategories" class="space-y-1"></div>
         </div>
-        <!-- Thumbnail Strip -->
-        <div id="qvThumbStrip" class="hidden p-3 bg-white border-t border-stone-200 flex gap-2 overflow-x-auto no-scrollbar"></div>
+        <div class="border-t pt-4 space-y-2">
+          <div class="font-bold text-slate-900" data-i18n="helpSettings">Help & Settings</div>
+          <button id="sideMenuOrdersBtn" data-i18n="myOrders" class="block w-full text-start py-1.5 hover:text-amzDeal">Your Orders</button>
+          <button id="sideMenuSizeBtn" data-i18n="sizeGuide" class="block w-full text-start py-1.5 hover:text-amzDeal">Footwear Size Guide</button>
+          <button id="sideMenuEmirateBtn" data-i18n="changeEmirate" class="block w-full text-start py-1.5 hover:text-amzDeal">Change Delivery Emirate</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== EMIRATE PICKER MODAL ==================== -->
+  <div id="emirateModal" class="fixed inset-0 bg-black/65 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-xl w-full max-w-sm overflow-hidden shadow-2xl">
+      <div class="bg-slate-100 px-5 py-3.5 border-b flex justify-between items-center">
+        <h3 data-i18n="chooseLocation" class="font-bold text-sm">Choose your UAE location</h3>
+        <button id="closeEmirateBtn" class="text-xl text-slate-500">&times;</button>
+      </div>
+      <div class="p-5 space-y-3 text-sm">
+        <p data-i18n="locationHint" class="text-xs text-slate-600">Select your Emirate for faster checkout and accurate delivery info.</p>
+        <select id="emiratePickerSelect" class="w-full border border-slate-300 rounded-lg px-3 py-2 bg-white">
+          <option value="Ajman">Ajman</option>
+          <option value="Dubai">Dubai</option>
+          <option value="Sharjah">Sharjah</option>
+          <option value="Abu Dhabi">Abu Dhabi</option>
+          <option value="Ras Al Khaimah">Ras Al Khaimah</option>
+          <option value="Fujairah">Fujairah</option>
+          <option value="Umm Al Quwain">Umm Al Quwain</option>
+        </select>
+        <button id="saveEmirateBtn" data-i18n="doneBtn" class="w-full bg-amzYellow hover:bg-amzYellowHover text-slate-900 font-bold py-2 rounded-lg text-xs">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MY ORDERS MODAL ==================== -->
+  <div id="myOrdersModal" class="fixed inset-0 bg-black/65 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-xl w-full max-w-lg max-h-[85vh] overflow-hidden flex flex-col shadow-2xl">
+      <div class="bg-amzNav text-white px-5 py-3.5 flex justify-between items-center">
+        <h3 data-i18n="myOrdersTitle" class="font-bold text-base">Your Recent Orders</h3>
+        <button id="closeMyOrdersBtn" class="text-2xl leading-none">&times;</button>
+      </div>
+      <div id="myOrdersList" class="p-5 overflow-y-auto space-y-3 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- ==================== PRODUCT QUICK VIEW MODAL ==================== -->
+  <div id="quickViewModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-xl w-full max-w-3xl overflow-hidden shadow-2xl grid sm:grid-cols-2 max-h-[92vh] overflow-y-auto relative">
+      <button id="closeQuickViewBtn" class="absolute top-2.5 ltr:right-2.5 rtl:left-2.5 z-20 w-8 h-8 rounded-full bg-white/95 hover:bg-slate-200 shadow text-slate-900 text-xl flex items-center justify-center">&times;</button>
+
+      <!-- Multi-Photo Gallery -->
+      <div class="bg-slate-50 flex flex-col border-b sm:border-b-0 sm:border-e border-slate-200">
+        <div class="relative aspect-square w-full overflow-hidden bg-white">
+          <img id="qvImage" src="" alt="" class="w-full h-full object-contain p-3" />
+          <button id="qvPrevImg" type="button" class="hidden absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-amzDark hover:text-white shadow flex items-center justify-center font-bold">‹</button>
+          <button id="qvNextImg" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 hover:bg-amzDark hover:text-white shadow flex items-center justify-center font-bold">›</button>
+          <span id="qvImgCounter" class="hidden absolute bottom-2 left-2 bg-black/70 text-white text-[11px] font-bold px-2 py-0.5 rounded">1/1</span>
+        </div>
+        <div id="qvThumbStrip" class="hidden p-2.5 bg-slate-50 border-t flex gap-2 overflow-x-auto no-scrollbar"></div>
       </div>
 
-      <!-- Product Details Side -->
-      <div class="p-6 flex flex-col justify-between gap-4">
-        <div>
-          <span id="qvCategory" class="text-[11px] font-extrabold uppercase tracking-widest text-copper-600"></span>
-          <h3 id="qvName" class="font-display text-2xl font-extrabold text-jet mt-1 leading-tight"></h3>
-          <div id="qvPrice" class="font-display text-2xl font-extrabold text-jet mt-2"></div>
-          <p id="qvDesc" class="text-xs sm:text-sm text-stone-600 mt-2.5 leading-relaxed"></p>
+      <!-- Details -->
+      <div class="p-5 flex flex-col justify-between gap-4">
+        <div class="space-y-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="qvBrand" class="text-xs font-semibold text-[#007185]"></span>
+            <span id="qvDealBadge" class="hidden bg-amzDeal text-white text-[10px] font-bold px-2 py-0.5 rounded-sm">Limited time deal</span>
+          </div>
+          <h3 id="qvName" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug"></h3>
+          <div id="qvRatingRow" class="text-xs text-amber-500 font-bold"></div>
 
-          <!-- EU Size Picker -->
-          <div class="mt-5">
-            <div class="flex items-center justify-between mb-2">
-              <span data-i18n="selectSizeEu" class="text-xs font-bold uppercase tracking-wider text-jet">Select Size (EU)</span>
-              <button type="button" id="qvSizeGuideLink" data-i18n="sizeChart" class="text-[11px] font-bold text-copper-600 underline">Size Chart</button>
+          <div class="border-y border-slate-200 py-2.5">
+            <div class="flex items-baseline gap-2 flex-wrap">
+              <span id="qvDiscountPct" class="hidden text-amzDeal text-xl font-normal"></span>
+              <span id="qvPrice" dir="ltr" class="text-2xl font-bold text-slate-900"></span>
             </div>
-            <div id="qvSizeGrid" dir="ltr" class="grid grid-cols-4 gap-2"></div>
+            <div id="qvOldPrice" dir="ltr" class="hidden text-xs text-slate-500 line-through mt-0.5"></div>
+            <div class="text-xs text-emerald-700 font-semibold mt-1" data-i18n="inStockFast">In Stock • Fast UAE Delivery</div>
+          </div>
+
+          <p id="qvDesc" class="text-xs text-slate-600 leading-relaxed"></p>
+
+          <!-- Smart Size Picker (Shown only if product has sizes or is footwear) -->
+          <div id="qvSizeBox" class="hidden pt-2">
+            <div class="flex items-center justify-between mb-1.5">
+              <span data-i18n="selectSize" class="text-xs font-bold text-slate-800">Select Size:</span>
+              <button type="button" id="qvSizeGuideLink" data-i18n="sizeChart" class="text-[11px] font-semibold text-[#007185] hover:underline">Size Chart</button>
+            </div>
+            <div id="qvSizeGrid" dir="ltr" class="grid grid-cols-4 gap-1.5"></div>
           </div>
         </div>
 
-        <div class="space-y-3 pt-3 border-t border-stone-100">
+        <div class="space-y-2 pt-2 border-t">
           <div class="flex items-center justify-between">
-            <span data-i18n="quantity" class="text-xs font-bold text-stone-600">Quantity</span>
-            <div class="flex items-center gap-3 border border-stone-300 rounded-full px-3 py-1">
-              <button id="qvDec" class="text-sm font-bold text-stone-600 hover:text-jet px-1">−</button>
-              <span id="qvQty" class="text-sm font-bold min-w-[20px] text-center">1</span>
-              <button id="qvInc" class="text-sm font-bold text-stone-600 hover:text-jet px-1">+</button>
+            <span data-i18n="qty" class="text-xs font-bold text-slate-700">Qty:</span>
+            <div class="flex items-center gap-3 border border-slate-300 rounded-lg px-2.5 py-1 bg-slate-50">
+              <button id="qvDec" class="text-sm font-bold px-1">−</button>
+              <span id="qvQty" class="text-sm font-bold min-w-[18px] text-center">1</span>
+              <button id="qvInc" class="text-sm font-bold px-1">+</button>
             </div>
           </div>
-          <button id="qvAddBtn" data-i18n="addToBag" class="w-full bg-jet hover:bg-copper-500 text-white py-3.5 rounded-xl font-display font-bold text-sm transition active:scale-95">
-            Add to Bag
+          <button id="qvAddBtn" data-i18n="addToCart" class="w-full bg-amzYellow hover:bg-amzYellowHover text-slate-900 py-2.5 rounded-full font-bold text-xs sm:text-sm shadow-xs transition">
+            Add to Cart
           </button>
-          <a id="qvWaBtn" target="_blank" rel="noopener" data-i18n="quickWaOrder" class="block w-full text-center bg-emerald-50 hover:bg-emerald-100 text-emerald-800 py-2.5 rounded-xl font-bold text-xs transition">
+          <button id="qvBuyNowBtn" data-i18n="buyNow" class="w-full bg-amzBuy hover:bg-amzBuyHover text-slate-900 py-2.5 rounded-full font-bold text-xs sm:text-sm shadow-xs transition">
+            Buy Now
+          </button>
+          <a id="qvWaBtn" target="_blank" rel="noopener" data-i18n="quickWaOrder" class="block w-full text-center border border-emerald-600 text-emerald-700 hover:bg-emerald-50 py-2 rounded-full font-bold text-xs transition">
             Quick Order on WhatsApp
           </a>
         </div>
@@ -368,165 +476,167 @@
     </div>
   </div>
 
-  <!-- Footwear Size Guide Modal -->
+  <!-- ==================== SIZE GUIDE MODAL ==================== -->
   <div id="sizeGuideModal" class="fixed inset-0 bg-black/70 z-[60] hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl">
-      <div class="flex justify-between items-center pb-3 border-b mb-4">
-        <h3 data-i18n="sizeGuideTitle" class="font-display font-extrabold text-xl text-jet">Footwear Size Guide</h3>
-        <button id="closeSizeGuideBtn" class="text-stone-500 text-2xl">&times;</button>
+    <div class="bg-white rounded-xl w-full max-w-md p-5 shadow-2xl">
+      <div class="flex justify-between items-center pb-3 border-b mb-3">
+        <h3 data-i18n="sizeGuide" class="font-bold text-base">Footwear Size Guide</h3>
+        <button id="closeSizeGuideBtn" class="text-slate-500 text-2xl">&times;</button>
       </div>
-      <p data-i18n="sizeGuideHint" class="text-xs text-stone-500 mb-3">Measure your foot length from heel to longest toe in centimeters (CM) to find your exact EU size.</p>
-      <div dir="ltr" class="overflow-hidden rounded-xl border border-stone-200 text-xs">
+      <div dir="ltr" class="overflow-hidden rounded-lg border border-slate-200 text-xs">
         <table class="w-full text-center">
-          <thead class="bg-jet text-white font-bold">
-            <tr><th class="py-2.5">EU</th><th class="py-2.5">UK</th><th class="py-2.5">US</th><th class="py-2.5">CM</th></tr>
+          <thead class="bg-amzNav text-white font-bold">
+            <tr><th class="py-2">EU</th><th class="py-2">UK</th><th class="py-2">US</th><th class="py-2">CM</th></tr>
           </thead>
-          <tbody class="divide-y divide-stone-200 font-medium">
-            <tr><td class="py-2 font-bold">39</td><td>5.5</td><td>6.5</td><td>24.5 cm</td></tr>
-            <tr class="bg-stone-50"><td class="py-2 font-bold">40</td><td>6.5</td><td>7.5</td><td>25.0 cm</td></tr>
-            <tr><td class="py-2 font-bold">41</td><td>7</td><td>8</td><td>25.5 cm</td></tr>
-            <tr class="bg-stone-50"><td class="py-2 font-bold">42</td><td>8</td><td>9</td><td>26.5 cm</td></tr>
-            <tr><td class="py-2 font-bold">43</td><td>9</td><td>10</td><td>27.0 cm</td></tr>
-            <tr class="bg-stone-50"><td class="py-2 font-bold">44</td><td>9.5</td><td>10.5</td><td>27.5 cm</td></tr>
-            <tr><td class="py-2 font-bold">45</td><td>10.5</td><td>11.5</td><td>28.5 cm</td></tr>
-            <tr class="bg-stone-50"><td class="py-2 font-bold">46</td><td>11.5</td><td>12.5</td><td>29.5 cm</td></tr>
+          <tbody class="divide-y divide-slate-200 font-medium">
+            <tr><td class="py-1.5 font-bold">39</td><td>5.5</td><td>6.5</td><td>24.5 cm</td></tr>
+            <tr class="bg-slate-50"><td class="py-1.5 font-bold">40</td><td>6.5</td><td>7.5</td><td>25.0 cm</td></tr>
+            <tr><td class="py-1.5 font-bold">41</td><td>7</td><td>8</td><td>25.5 cm</td></tr>
+            <tr class="bg-slate-50"><td class="py-1.5 font-bold">42</td><td>8</td><td>9</td><td>26.5 cm</td></tr>
+            <tr><td class="py-1.5 font-bold">43</td><td>9</td><td>10</td><td>27.0 cm</td></tr>
+            <tr class="bg-slate-50"><td class="py-1.5 font-bold">44</td><td>9.5</td><td>10.5</td><td>27.5 cm</td></tr>
+            <tr><td class="py-1.5 font-bold">45</td><td>10.5</td><td>11.5</td><td>28.5 cm</td></tr>
+            <tr class="bg-slate-50"><td class="py-1.5 font-bold">46</td><td>11.5</td><td>12.5</td><td>29.5 cm</td></tr>
           </tbody>
         </table>
       </div>
     </div>
   </div>
 
-  <!-- Slide-Over Cart Drawer -->
-  <div id="cartDrawer" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-40 hidden justify-end">
+  <!-- ==================== CART DRAWER ==================== -->
+  <div id="cartDrawer" class="fixed inset-0 bg-black/60 z-50 hidden justify-end">
     <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
-      <div class="p-5 border-b border-stone-200 flex justify-between items-center">
+      <div class="bg-amzNav text-white px-5 py-4 flex justify-between items-center">
         <div>
-          <h2 data-i18n="cartTitle" class="font-display font-extrabold text-xl text-jet">Your Footwear Bag</h2>
-          <p data-i18n="cartSub" class="text-[11px] text-stone-500">Free size exchange available</p>
+          <h2 data-i18n="shoppingCart" class="font-bold text-lg">Shopping Cart</h2>
+          <p data-i18n="cartSub" class="text-[11px] text-slate-300">Fast UAE Delivery • COD Available</p>
         </div>
-        <button id="closeCartBtn" class="w-8 h-8 rounded-full hover:bg-stone-100 text-stone-600 text-2xl flex items-center justify-center">&times;</button>
+        <button id="closeCartBtn" class="text-2xl leading-none">&times;</button>
       </div>
 
-      <div class="px-5 py-3 bg-stone-50 border-b border-stone-200 space-y-1.5">
-        <div id="freeDeliveryText" class="text-xs font-medium text-stone-700"></div>
-        <div class="w-full h-1.5 bg-stone-200 rounded-full overflow-hidden">
-          <div id="freeDeliveryBar" class="h-full bg-copper-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+      <!-- Free Shipping Progress -->
+      <div class="px-5 py-2.5 bg-slate-50 border-b space-y-1.5">
+        <div id="freeDeliveryText" class="text-xs font-medium text-slate-700"></div>
+        <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+          <div id="freeDeliveryBar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%"></div>
         </div>
       </div>
 
-      <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+      <div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
 
-      <div class="p-5 border-t border-stone-200 bg-stone-50 space-y-2 text-sm">
-        <div class="flex justify-between text-stone-600"><span data-i18n="subtotal">Subtotal</span><span id="cartSubtotal" class="font-semibold text-jet">AED 0.00</span></div>
-        <div class="flex justify-between text-stone-600"><span data-i18n="uaeDelivery">UAE Delivery</span><span id="cartDelivery" class="font-semibold text-jet">AED 0.00</span></div>
-        <div class="flex justify-between font-display font-extrabold text-lg pt-2.5 border-t border-stone-200 text-jet"><span data-i18n="total">Total</span><span id="cartTotal">AED 0.00</span></div>
-        <button id="proceedCheckoutBtn" data-i18n="checkoutBtn" class="w-full mt-3 bg-jet hover:bg-copper-500 text-white py-3.5 rounded-xl font-display font-bold text-sm tracking-wide transition disabled:opacity-40">
-          Proceed to Checkout →
+      <div class="p-4 border-t bg-slate-50 space-y-2 text-sm">
+        <div class="flex justify-between text-xs text-slate-600"><span data-i18n="subtotal">Subtotal</span><span id="cartSubtotal" class="font-semibold text-slate-900">AED 0.00</span></div>
+        <div class="flex justify-between text-xs text-slate-600"><span data-i18n="uaeDelivery">UAE Delivery</span><span id="cartDelivery" class="font-semibold text-slate-900">AED 0.00</span></div>
+        <div class="flex justify-between font-extrabold text-base pt-2 border-t text-slate-900"><span data-i18n="total">Total</span><span id="cartTotal">AED 0.00</span></div>
+        <button id="proceedCheckoutBtn" data-i18n="proceedCheckout" class="w-full mt-2 bg-amzYellow hover:bg-amzYellowHover text-slate-900 py-3 rounded-full font-bold text-sm shadow-xs transition disabled:opacity-40">
+          Proceed to Buy
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Checkout Modal -->
-  <div id="checkoutModal" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl w-full max-w-lg max-h-[92vh] overflow-y-auto p-6 sm:p-7 shadow-2xl">
-      <div class="flex justify-between items-center mb-5">
-        <div>
-          <h2 data-i18n="checkoutTitle" class="font-display font-extrabold text-2xl text-jet">Complete Your Order</h2>
-          <p data-i18n="checkoutSub" class="text-xs text-stone-500">Fast doorstep delivery across UAE</p>
-        </div>
-        <button id="closeCheckoutBtn" class="w-8 h-8 rounded-full hover:bg-stone-100 text-stone-600 text-2xl flex items-center justify-center">&times;</button>
+  <!-- ==================== CHECKOUT MODAL (WITH PROMO CODE) ==================== -->
+  <div id="checkoutModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-xl w-full max-w-lg max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-2xl">
+      <div class="flex justify-between items-center pb-3 border-b mb-4">
+        <h2 data-i18n="checkoutTitle" class="font-bold text-xl text-slate-900">Checkout</h2>
+        <button id="closeCheckoutBtn" class="text-slate-500 text-2xl">&times;</button>
       </div>
 
-      <form id="checkoutForm" class="space-y-3.5 text-sm">
+      <form id="checkoutForm" class="space-y-3 text-sm">
         <div>
-          <label data-i18n="lblName" class="block text-xs font-bold text-stone-700 mb-1">Full Name *</label>
-          <input id="custName" required type="text" placeholder="Enter your full name" class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-copper-500" />
+          <label data-i18n="lblName" class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
+          <input id="custName" required type="text" placeholder="Enter your full name" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-amzOrangeHover" />
         </div>
         <div class="grid sm:grid-cols-2 gap-3">
           <div>
-            <label data-i18n="lblPhone" class="block text-xs font-bold text-stone-700 mb-1">UAE Mobile / WhatsApp *</label>
-            <input id="custPhone" required type="tel" dir="ltr" placeholder="050 123 4567" class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-copper-500" />
+            <label data-i18n="lblPhone" class="block text-xs font-bold text-slate-700 mb-1">UAE Mobile / WhatsApp *</label>
+            <input id="custPhone" required type="tel" dir="ltr" placeholder="050 123 4567" class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-amzOrangeHover" />
           </div>
           <div>
-            <label data-i18n="lblEmirate" class="block text-xs font-bold text-stone-700 mb-1">Emirate *</label>
-            <select id="custEmirate" required class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 bg-white focus:outline-none focus:border-copper-500">
-              <option value="Dubai" data-en="Dubai" data-ar="دبي">Dubai</option>
-              <option value="Sharjah" data-en="Sharjah" data-ar="الشارقة">Sharjah</option>
-              <option value="Ajman" data-en="Ajman" data-ar="عجمان">Ajman</option>
-              <option value="Abu Dhabi" data-en="Abu Dhabi" data-ar="أبوظبي">Abu Dhabi</option>
-              <option value="Ras Al Khaimah" data-en="Ras Al Khaimah" data-ar="رأس الخيمة">Ras Al Khaimah</option>
-              <option value="Fujairah" data-en="Fujairah" data-ar="الفجيرة">Fujairah</option>
-              <option value="Umm Al Quwain" data-en="Umm Al Quwain" data-ar="أم القيوين">Umm Al Quwain</option>
+            <label data-i18n="lblEmirate" class="block text-xs font-bold text-slate-700 mb-1">Emirate *</label>
+            <select id="custEmirate" required class="w-full border border-slate-300 rounded-lg px-3 py-2 bg-white">
+              <option value="Ajman">Ajman</option>
+              <option value="Dubai">Dubai</option>
+              <option value="Sharjah">Sharjah</option>
+              <option value="Abu Dhabi">Abu Dhabi</option>
+              <option value="Ras Al Khaimah">Ras Al Khaimah</option>
+              <option value="Fujairah">Fujairah</option>
+              <option value="Umm Al Quwain">Umm Al Quwain</option>
             </select>
           </div>
         </div>
         <div>
-          <label data-i18n="lblAddress" class="block text-xs font-bold text-stone-700 mb-1">Delivery Address (Area, Building, Flat/Villa) *</label>
-          <textarea id="custAddress" required rows="2" placeholder="Al Rawda 3, Villa 12..." class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-copper-500"></textarea>
+          <label data-i18n="lblAddress" class="block text-xs font-bold text-slate-700 mb-1">Delivery Address (Area, Building, Flat/Villa) *</label>
+          <textarea id="custAddress" required rows="2" placeholder="Al Rawda 3, Villa 12..." class="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-amzOrangeHover"></textarea>
         </div>
 
+        <!-- Promo / Coupon Code Box -->
+        <div class="bg-slate-50 border border-slate-200 p-3 rounded-lg">
+          <label data-i18n="promoLbl" class="block text-xs font-bold text-slate-700 mb-1.5">Promo / Coupon Code (Try: SKC10)</label>
+          <div class="flex gap-2">
+            <input id="couponInput" type="text" placeholder="Enter code..." class="flex-1 border border-slate-300 bg-white rounded-lg px-3 py-1.5 text-xs uppercase" />
+            <button type="button" id="applyCouponBtn" data-i18n="applyBtn" class="bg-amzNav hover:bg-amzDark text-white text-xs font-bold px-4 py-1.5 rounded-lg">Apply</button>
+          </div>
+          <div id="couponStatus" class="text-[11px] mt-1 font-semibold hidden"></div>
+        </div>
+
+        <!-- Payment Methods -->
         <div>
-          <label data-i18n="lblPayment" class="block text-xs font-bold text-stone-700 mb-1.5">Payment Method *</label>
-          <div class="space-y-2">
-            <label class="flex items-center gap-3 p-3 rounded-xl border border-stone-200 cursor-pointer has-[:checked]:border-jet has-[:checked]:bg-stone-50">
-              <input type="radio" name="paymentMethod" value="Cash on Delivery (COD)" checked class="accent-jet w-4 h-4" />
-              <div class="text-xs">
-                <div data-i18n="payCodTitle" class="font-bold text-jet">Cash on Delivery (COD)</div>
-                <div data-i18n="payCodSub" class="text-stone-500">Pay cash when delivered</div>
-              </div>
+          <label data-i18n="lblPayment" class="block text-xs font-bold text-slate-700 mb-1.5">Payment Method *</label>
+          <div class="space-y-1.5 text-xs">
+            <label class="flex items-center gap-2.5 p-2.5 rounded-lg border border-slate-200 cursor-pointer has-[:checked]:border-amzBuy has-[:checked]:bg-amber-50/40">
+              <input type="radio" name="paymentMethod" value="Cash on Delivery (COD)" checked class="accent-amzBuy" />
+              <span data-i18n="payCod" class="font-bold">Cash on Delivery (COD) — Pay at Doorstep</span>
             </label>
-            <label class="flex items-center gap-3 p-3 rounded-xl border border-stone-200 cursor-pointer has-[:checked]:border-jet has-[:checked]:bg-stone-50">
-              <input type="radio" name="paymentMethod" value="Online Payment (Card / Apple Pay)" class="accent-jet w-4 h-4" />
-              <div class="text-xs">
-                <div data-i18n="payCardTitle" class="font-bold text-jet">Online Card / Apple Pay</div>
-                <div data-i18n="payCardSub" class="text-stone-500">Pay via secure online payment link</div>
-              </div>
+            <label class="flex items-center gap-2.5 p-2.5 rounded-lg border border-slate-200 cursor-pointer has-[:checked]:border-amzBuy has-[:checked]:bg-amber-50/40">
+              <input type="radio" name="paymentMethod" value="Online Payment (Card / Apple Pay)" class="accent-amzBuy" />
+              <span data-i18n="payCard" class="font-bold">Online Payment (Card / Apple Pay Link)</span>
             </label>
-            <label class="flex items-center gap-3 p-3 rounded-xl border border-stone-200 cursor-pointer has-[:checked]:border-jet has-[:checked]:bg-stone-50">
-              <input type="radio" name="paymentMethod" value="UAE Bank Transfer" class="accent-jet w-4 h-4" />
-              <div class="text-xs">
-                <div data-i18n="payBankTitle" class="font-bold text-jet">UAE Bank Transfer</div>
-                <div data-i18n="payBankSub" class="text-stone-500">Direct IBAN transfer</div>
-              </div>
+            <label class="flex items-center gap-2.5 p-2.5 rounded-lg border border-slate-200 cursor-pointer has-[:checked]:border-amzBuy has-[:checked]:bg-amber-50/40">
+              <input type="radio" name="paymentMethod" value="UAE Bank Transfer" class="accent-amzBuy" />
+              <span data-i18n="payBank" class="font-bold">UAE Bank Transfer (IBAN)</span>
             </label>
           </div>
         </div>
 
-        <div id="bankInfoBox" class="hidden bg-orange-50 border border-copper-400/40 p-3.5 rounded-xl text-xs space-y-1">
-          <div data-i18n="bankDetails" class="font-bold text-jet">Bank Transfer Details</div>
-          <div><span data-i18n="bankLbl">Bank</span>: <span id="bankNameDisplay" class="font-medium"></span></div>
-          <div class="flex items-center justify-between gap-2 pt-1">
+        <div id="bankInfoBox" class="hidden bg-amber-50 border border-amber-300 p-3 rounded-lg text-xs space-y-1">
+          <div class="font-bold">Bank: <span id="bankNameDisplay" class="font-normal"></span></div>
+          <div class="flex items-center justify-between gap-2">
             <span class="truncate">IBAN: <strong dir="ltr" id="ibanDisplay"></strong></span>
-            <button type="button" id="copyIbanBtn" data-i18n="copyIban" class="bg-jet text-white px-2.5 py-1 rounded-lg text-[11px] font-semibold shrink-0">Copy IBAN</button>
+            <button type="button" id="copyIbanBtn" class="bg-amzDark text-white px-2 py-1 rounded text-[11px] font-bold">Copy</button>
           </div>
         </div>
 
-        <div class="bg-jet text-white p-4 rounded-xl flex justify-between items-center">
-          <span data-i18n="totalPayable" class="text-xs text-stone-300">Total Payable</span>
-          <span id="checkoutTotalDisplay" class="font-display text-xl font-extrabold text-copper-400">AED 0.00</span>
+        <!-- Order Totals Summary -->
+        <div class="bg-slate-100 p-3.5 rounded-lg space-y-1 text-xs">
+          <div class="flex justify-between"><span data-i18n="subtotal">Subtotal</span><span id="chkSubtotal">AED 0.00</span></div>
+          <div id="chkDiscountRow" class="hidden flex justify-between text-emerald-700 font-bold"><span data-i18n="promoDiscount">Promo Discount</span><span id="chkDiscount">-AED 0.00</span></div>
+          <div class="flex justify-between"><span data-i18n="uaeDelivery">UAE Delivery</span><span id="chkDelivery">AED 0.00</span></div>
+          <div class="flex justify-between font-extrabold text-base text-amzDeal pt-2 border-t border-slate-300">
+            <span data-i18n="orderTotal">Order Total</span>
+            <span id="checkoutTotalDisplay">AED 0.00</span>
+          </div>
         </div>
 
-        <button id="placeOrderBtn" type="submit" data-i18n="confirmOrder" class="w-full bg-copper-500 hover:bg-copper-400 text-white py-3.5 rounded-xl font-display font-bold text-sm transition active:scale-95">
-          Confirm Order
+        <button id="placeOrderBtn" type="submit" data-i18n="placeOrder" class="w-full bg-amzYellow hover:bg-amzYellowHover text-slate-900 py-3 rounded-full font-extrabold text-sm shadow-sm transition">
+          Place Your Order
         </button>
       </form>
 
-      <!-- Order Success View -->
+      <!-- Order Success -->
       <div id="orderSuccessView" class="hidden text-center space-y-4 py-4">
         <div class="w-16 h-16 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto text-3xl font-bold">✓</div>
-        <h3 data-i18n="successTitle" class="font-display text-2xl font-extrabold text-jet">Order Confirmed!</h3>
-        <p class="text-sm text-stone-600"><span data-i18n="successSub">Order reference:</span> <strong id="successOrderId" class="text-jet"></strong></p>
+        <h3 data-i18n="orderPlaced" class="text-2xl font-extrabold text-slate-900">Order Placed, Thank You!</h3>
+        <p class="text-sm text-slate-600"><span data-i18n="orderRef">Order ID:</span> <strong id="successOrderId" class="text-slate-900"></strong></p>
         <div class="space-y-2.5 pt-2">
-          <a id="successPayLink" target="_blank" rel="noopener" data-i18n="completePayBtn"
-            class="hidden block w-full bg-jet hover:bg-stone-800 text-copper-400 py-3 rounded-xl font-bold text-sm">
+          <a id="successPayLink" target="_blank" rel="noopener" data-i18n="completePayBtn" class="hidden block w-full bg-amzBuy hover:bg-amzBuyHover text-slate-900 py-3 rounded-full font-bold text-sm">
             Complete Online Payment →
           </a>
-          <a id="successWaLink" target="_blank" rel="noopener" data-i18n="sendWaConfirm"
-            class="block w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white py-3 rounded-xl font-bold text-sm">
-            Send Order Confirmation on WhatsApp
+          <a id="successWaLink" target="_blank" rel="noopener" data-i18n="sendWaConfirm" class="block w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white py-3 rounded-full font-bold text-sm">
+            Confirm Order on WhatsApp
           </a>
-          <button id="doneOrderBtn" data-i18n="continueShop" class="w-full border border-stone-300 py-2.5 rounded-xl text-sm font-bold text-stone-700 hover:bg-stone-50">
+          <button id="doneOrderBtn" data-i18n="continueShop" class="w-full border border-slate-300 py-2.5 rounded-full text-sm font-bold text-slate-700 hover:bg-slate-50">
             Continue Shopping
           </button>
         </div>
@@ -536,12 +646,12 @@
 
   <!-- Policy Modal -->
   <div id="policyModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl w-full max-w-lg p-6 max-h-[85vh] overflow-y-auto shadow-2xl">
-      <div class="flex justify-between items-center mb-3 pb-3 border-b">
-        <h3 id="policyTitle" class="font-display font-extrabold text-xl"></h3>
-        <button id="closePolicyBtn" class="text-stone-500 text-2xl">&times;</button>
+    <div class="bg-white rounded-xl w-full max-w-lg p-5 max-h-[85vh] overflow-y-auto shadow-2xl">
+      <div class="flex justify-between items-center pb-3 border-b mb-3">
+        <h3 id="policyTitle" class="font-bold text-lg"></h3>
+        <button id="closePolicyBtn" class="text-slate-500 text-2xl">&times;</button>
       </div>
-      <div id="policyBody" class="text-sm text-stone-600 space-y-2.5 leading-relaxed"></div>
+      <div id="policyBody" class="text-sm text-slate-600 space-y-2 leading-relaxed"></div>
     </div>
   </div>
 
@@ -550,22 +660,23 @@
     import { getFirestore, collection, onSnapshot, addDoc, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     // ========================================================
-    // 1. നിങ്ങളുടെ ചെരുപ്പ് കടയുടെ വിവരങ്ങൾ ഇവിടെ മാറ്റുക
+    // 1. നിങ്ങളുടെ സ്റ്റോർ വിവരങ്ങൾ ഇവിടെ മാറ്റുക
     // ========================================================
     const STORE_CONFIG = {
-      storeName: "SKC FOOTWEAR",
-      storeNameAr: "إس كيه سي للأحذية",
-      taglineEn: "UAE Footwear Boutique",
-      taglineAr: "متجر الأحذية الإماراتي",
-      whatsappNumber: "971501234567", // '+' ഇടാതെ 971-ൽ തുടങ്ങുന്ന നിങ്ങളുടെ WhatsApp നമ്പർ
+      storeName: "SKC",
+      whatsappNumber: "971501234567", // '+' ഇടാതെ 971-ൽ തുടങ്ങുന്ന നിങ്ങളുടെ നമ്പർ
       email: "info@skcgroup.com",
       deliveryFee: 15,
       freeDeliveryMin: 150,
-      defaultSizes: ["39", "40", "41", "42", "43", "44", "45", "46"],
+      defaultFootwearSizes: ["39", "40", "41", "42", "43", "44", "45", "46"],
       paymentLink: "",                // Ziina അല്ലെങ്കിൽ Stripe ലിങ്ക് ഉണ്ടെങ്കിൽ
       bankName: "Your UAE Bank Name",
       iban: "AE000000000000000000000",
-      heroImage: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1400&q=85"
+      // കൂപ്പൺ കോഡുകൾ (percent അല്ലെങ്കിൽ flat AED)
+      coupons: {
+        "SKC10": { type: "percent", value: 10, minOrder: 50 },
+        "WELCOME20": { type: "flat", value: 20, minOrder: 150 }
+      }
     };
 
     // ========================================================
@@ -582,263 +693,183 @@
 
     const TRANSLATIONS = {
       en: {
-        langBtn: "العربية",
-        searchPh: "Search sandals, sneakers, slippers...",
-        sizeGuide: "Size Guide",
-        bag: "Bag",
-        heroBadge: "New 2026 UAE Footwear Drop",
-        heroTitleHtml: `WALK IN <span class="text-copper-400">COMFORT</span>.<br />STAND OUT IN STYLE.`,
-        heroSubtitle: "Handcrafted Arabic Sandals, everyday comfort chappals, trendy sneakers & formal footwear — delivered straight to your doorstep anywhere in the UAE with easy Cash on Delivery.",
-        shopBtn: "Shop Footwear →",
-        waOrderBtn: "Order on WhatsApp",
-        hl1Title: "7 Emirates", hl1Sub: "1–2 Day Delivery",
-        hl2Title: "Free Swap", hl2Sub: "Easy Size Exchange",
-        hl3Title: "100% COD", hl3Sub: "Pay at Doorstep",
-        allSizesLabel: "All Sizes Available",
-        sizeChart: "Size Chart",
-        feat1Title: "Express UAE Shipping", feat1Sub: "Dubai, Sharjah, Ajman & all UAE",
-        feat2Title: "Perfect Fit Guarantee", feat2Sub: "Easy size exchange if needed",
-        feat3Title: "Cash on Delivery", feat3Sub: "Check & pay at your door",
-        feat4Title: "Comfort & Durability", feat4Sub: "Soft cushioned sole quality",
-        catalogKicker: "Step Up Your Pair",
-        catalogTitle: "Our Footwear Collection",
-        sortNewest: "Sort: New Arrivals", sortLow: "Price: Low to High", sortHigh: "Price: High to Low",
-        allCat: "All",
-        pairSingle: "pair", pairPlural: "pairs",
-        uaePrice: "UAE Price", selectSize: "Select Size",
-        defaultDesc: "Soft cushioned sole with durable grip — crafted for all-day comfort across the UAE.",
-        emptyStore: "New footwear arrivals coming soon! Add pairs from your Admin Panel.",
-        noMatch: "No footwear matches your search.",
-        selectSizeEu: "Select Size (EU)",
-        quantity: "Quantity",
-        addToBag: "Add to Bag",
-        quickWaOrder: "Quick Order on WhatsApp",
-        sizeGuideTitle: "Footwear Size Guide",
-        sizeGuideHint: "Measure your foot length from heel to longest toe in centimeters (CM) to find your exact EU size.",
-        cartTitle: "Your Footwear Bag",
-        cartSub: "Free size exchange available",
-        cartEmpty: "Your footwear bag is empty",
-        subtotal: "Subtotal", uaeDelivery: "UAE Delivery", free: "FREE", total: "Total",
-        checkoutBtn: "Proceed to Checkout →",
-        remove: "Remove", sizeLbl: "Size",
-        checkoutTitle: "Complete Your Order", checkoutSub: "Fast doorstep delivery across UAE",
-        lblName: "Full Name *", phName: "Enter your full name",
-        lblPhone: "UAE Mobile / WhatsApp *",
-        lblEmirate: "Emirate *",
-        lblAddress: "Delivery Address (Area, Building, Flat/Villa) *", phAddress: "Al Rawda 3, Villa 12...",
-        lblPayment: "Payment Method *",
-        payCodTitle: "Cash on Delivery (COD)", payCodSub: "Pay cash when delivered",
-        payCardTitle: "Online Card / Apple Pay", payCardSub: "Pay via secure online payment link",
-        payBankTitle: "UAE Bank Transfer", payBankSub: "Direct IBAN transfer",
-        bankDetails: "Bank Transfer Details", bankLbl: "Bank", copyIban: "Copy IBAN", copied: "Copied!",
-        totalPayable: "Total Payable", confirmOrder: "Confirm Order", placing: "Placing Order...",
-        successTitle: "Order Confirmed!", successSub: "Order reference:",
-        completePayBtn: "Complete Online Payment →",
-        sendWaConfirm: "Send Order Confirmation on WhatsApp",
-        continueShop: "Continue Shopping",
-        footerDesc: "Your trusted UAE footwear destination for stylish sandals, chappals, sneakers & formal shoes at unbeatable prices.",
-        helpPolicies: "Help & Policies", paySupport: "Payment & Support",
-        polPrivacy: "Privacy Policy", polRefund: "Return & Size Exchange Policy", polTerms: "Terms & Conditions", polContact: "Contact Us",
-        codShort: "Cash on Delivery", bankShort: "UAE Bank Transfer",
-        footerCopy: "United Arab Emirates • All Prices in AED",
-        whatsapp: "WhatsApp",
-        marqueeItems: [
-          `✦ FREE UAE DELIVERY ABOVE <strong class="text-copper-400">AED ${STORE_CONFIG.freeDeliveryMin}</strong>`,
-          `✦ FREE SIZE EXCHANGE ACROSS UAE`,
-          `✦ CASH ON DELIVERY AVAILABLE`,
-          `✦ ARABIC SANDALS • SNEAKERS • FORMAL • CASUAL`
-        ],
-        freeShipInit: (min) => `Spend AED ${min} to unlock FREE UAE delivery.`,
-        freeShipDone: () => `<span class="text-emerald-700 font-bold">✓ You unlocked FREE UAE Delivery!</span>`,
-        freeShipLeft: (rem) => `Add <strong>AED ${rem}</strong> more for <strong>FREE UAE Delivery</strong>.`,
-        addedToast: (name, sz) => `Added ${name} (EU ${sz})`,
-        photosBadge: (n) => `${n} Photos`,
+        langLabel: "AR",
+        deliverTo: "Deliver to",
+        returns: "Returns", andOrders: "& Orders", cart: "Cart",
+        allMenu: "All", todaysDeals: "Today's Deals", sizeGuide: "Size Guide", myOrders: "My Orders",
+        saleTag: "MEGA SALE", saleTagSub: "Live Now • Up to 70% Off",
+        slide1Badge: "UAE MEGA SALE • LIMITED TIME",
+        slide1Title: "The Biggest Deals of the Season — Up to 70% Off",
+        slide1Sub: "Footwear, Arabic Sandals, Sneakers, Watches & Daily Essentials delivered across all 7 Emirates.",
+        extraDiscount: "Extra Instant Discount", copyCode: "Copy", applyCheckout: "Apply at checkout • Min AED 50",
+        slide2Badge: "FOOTWEAR & SANDALS BOUTIQUE",
+        slide2Title: "Arabic Sandals, Sneakers & Comfort Chappals",
+        slide2Sub: "All EU sizes 39–46 in stock • Free Size Exchange • Pay safely via Cash on Delivery.",
+        shopNow: "Shop Footwear →",
+        slide3Badge: "EXPRESS UAE DELIVERY",
+        slide3Title: "FREE Delivery on Orders Above AED 150",
+        slide3Sub: "Dubai • Sharjah • Ajman • Abu Dhabi • RAK • Fujairah • UAQ — 1 to 2 Working Days.",
+        exploreAll: "Explore Deals →",
+        todaysDealsHeading: "Today's Deals", limitedTime: "Limited time deals", seeAllDeals: "See all deals",
+        departments: "Department", priceFilter: "Price (AED)", priceAll: "All Prices",
+        priceUnder100: "Under AED 100", price100to250: "AED 100 to AED 250", priceAbove250: "AED 250 & Above",
+        dealsFilter: "Deals & Discounts", onlyDiscounted: "Today's Deals Only",
+        whyShopUs: "UAE Buyer Protection", bp1: "Cash on Delivery", bp2: "Free Size Exchange", bp3: "1–2 Day UAE Shipping",
+        sortFeatured: "Sort by: Featured", sortLow: "Price: Low to High", sortHigh: "Price: High to Low", sortDiscount: "Discount: High to Low",
+        addToCart: "Add to Cart", buyNow: "Buy Now", selectSize: "Select Size", sizeChart: "Size Chart",
+        inStockFast: "In Stock • Fast UAE Delivery", qty: "Qty:", quickWaOrder: "Quick Order on WhatsApp",
+        shoppingCart: "Shopping Cart", cartSub: "Fast UAE Delivery • COD Available",
+        subtotal: "Subtotal", uaeDelivery: "UAE Delivery", total: "Total", free: "FREE",
+        proceedCheckout: "Proceed to Buy", checkoutTitle: "Checkout",
+        lblName: "Full Name *", lblPhone: "UAE Mobile / WhatsApp *", lblEmirate: "Emirate *",
+        lblAddress: "Delivery Address (Area, Building, Flat/Villa) *",
+        promoLbl: "Promo / Coupon Code (Try: SKC10)", applyBtn: "Apply", promoDiscount: "Promo Discount",
+        lblPayment: "Payment Method *", payCod: "Cash on Delivery (COD) — Pay at Doorstep",
+        payCard: "Online Payment (Card / Apple Pay Link)", payBank: "UAE Bank Transfer (IBAN)",
+        orderTotal: "Order Total", placeOrder: "Place Your Order",
+        orderPlaced: "Order Placed, Thank You!", orderRef: "Order ID:",
+        completePayBtn: "Complete Online Payment →", sendWaConfirm: "Confirm Order on WhatsApp", continueShop: "Continue Shopping",
+        backToTop: "Back to top", ftCol1: "Get to Know Us", ftCol2: "Shop With Us", ftCol3: "Customer Policies", ftCol4: "Payment & Support",
+        polPrivacy: "Privacy Policy", polRefund: "Return & Size Exchange", polTerms: "Terms & Conditions", polContact: "Contact Us",
+        footerCopy: "United Arab Emirates • All Prices in AED", whatsapp: "WhatsApp",
+        helloShopper: "Hello, Welcome!", shopByDept: "Shop by Department", helpSettings: "Help & Settings",
+        changeEmirate: "Change Delivery Emirate", chooseLocation: "Choose your UAE location",
+        locationHint: "Select your Emirate for faster checkout and accurate delivery info.", doneBtn: "Done",
+        myOrdersTitle: "Your Recent Orders",
+        searchPh: "Search SKC.ae — footwear, sandals, watches, deals...",
+        freeDeliveryLbl: "FREE Delivery", fastDeliveryLbl: "Fast UAE Delivery",
+        limitedDealTag: "Limited time deal",
+        offText: (p) => `${p}% off`,
+        resultsText: (n) => `${n} results found`,
+        noProducts: "No products found matching your selection.",
+        noOrdersYet: "You haven't placed any orders on this device yet.",
+        card1Title: "Mega Sale | Top Deals", card2Title: "Footwear & Sandals Deals", card3Title: "New Arrivals & Best Sellers",
+        card4Title: "Shop Smart in UAE", seeMore: "See all deals",
         policies: {
-          privacy: ["Privacy Policy", `<p>We collect your name, UAE mobile number, and delivery address solely to process and deliver your footwear orders. Your information is kept strictly confidential.</p>`],
-          refund: ["Return & Size Exchange Policy", `<p>Need a different size? We offer easy size exchanges and returns within 7 days of delivery for unworn footwear in its original box/packaging. Online payment refunds take 5–7 business days.</p>`],
-          terms: ["Terms & Conditions", `<p>All prices are listed in UAE Dirhams (AED). Orders are verified via WhatsApp or call before dispatch. Standard delivery takes 1–2 working days across the UAE.</p>`],
-          contact: ["Contact Us", `<p><strong>Store:</strong> ${STORE_CONFIG.storeName}</p><p><strong>WhatsApp:</strong> +${STORE_CONFIG.whatsappNumber}</p><p><strong>Email:</strong> ${STORE_CONFIG.email}</p><p><strong>Location:</strong> United Arab Emirates</p>`]
+          privacy: ["Privacy Policy", `<p>We collect your name, UAE mobile number, and delivery address solely to process and deliver your orders safely.</p>`],
+          refund: ["Return & Size Exchange Policy", `<p>We offer hassle-free 7-day returns and free size exchanges for unworn items in original packaging across the UAE.</p>`],
+          terms: ["Terms & Conditions", `<p>All prices are in AED. Orders are confirmed via WhatsApp or call prior to dispatch. Standard UAE delivery takes 1–2 working days.</p>`],
+          contact: ["Contact Us", `<p><strong>Store:</strong> ${STORE_CONFIG.storeName}.ae</p><p><strong>WhatsApp:</strong> +${STORE_CONFIG.whatsappNumber}</p><p><strong>Email:</strong> ${STORE_CONFIG.email}</p><p><strong>Location:</strong> United Arab Emirates</p>`]
         }
       },
       ar: {
-        langBtn: "English",
-        searchPh: "ابحث عن نعال، صنادل، أحذية رياضية...",
-        sizeGuide: "دليل المقاسات",
-        bag: "الحقيبة",
-        heroBadge: "تشكيلة الإمارات الجديدة 2026",
-        heroTitleHtml: `امشِ <span class="text-copper-400">براحة</span>.<br />وتميّز بأناقتك.`,
-        heroSubtitle: "نعال عربية فاخرة، شبشب يومي مريح، أحذية رياضية ورسمية — توصيل سريع لباب منزلك في جميع إمارات الدولة مع خدمة الدفع عند الاستلام.",
-        shopBtn: "← تسوّق الآن",
-        waOrderBtn: "اطلب عبر واتساب",
-        hl1Title: "٧ إمارات", hl1Sub: "توصيل خلال ١–٢ يوم",
-        hl2Title: "استبدال مجاني", hl2Sub: "تبديل المقاس بسهولة",
-        hl3Title: "الدفع عند الاستلام", hl3Sub: "ادفع بأمان عند الباب",
-        allSizesLabel: "جميع المقاسات متوفرة",
-        sizeChart: "جدول المقاسات",
-        feat1Title: "توصيل سريع للإمارات", feat1Sub: "دبي، الشارقة، عجمان وكافة الإمارات",
-        feat2Title: "ضمان المقاس المناسب", feat2Sub: "استبدال سهل وسريع للمقاس",
-        feat3Title: "الدفع عند الاستلام", feat3Sub: "تأكد وادفع عند استلام الطلب",
-        feat4Title: "راحة وجودة عالية", feat4Sub: "نعل مريح ومتين للاستخدام اليومي",
-        catalogKicker: "اختر إطلالتك",
-        catalogTitle: "تشكيلة الأحذية والنعال",
-        sortNewest: "الترتيب: الأحدث", sortLow: "السعر: من الأقل للأعلى", sortHigh: "السعر: من الأعلى للأقل",
-        allCat: "الكل",
-        pairSingle: "منتج", pairPlural: "منتجات",
-        uaePrice: "السعر", selectSize: "اختر المقاس",
-        defaultDesc: "نعل مبطن ومريح بجودة عالية ومتانة ممتازة للاستخدام اليومي في الإمارات.",
-        emptyStore: "التشكيلة الجديدة قريباً! أضف المنتجات من لوحة التحكم.",
-        noMatch: "لم يتم العثور على منتجات مطابقة للبحث.",
-        selectSizeEu: "اختر المقاس (EU)",
-        quantity: "الكمية",
-        addToBag: "أضف إلى الحقيبة",
-        quickWaOrder: "طلب سريع عبر واتساب",
-        sizeGuideTitle: "دليل مقاسات الأحذية",
-        sizeGuideHint: "قم بقياس طول القدم من الكعب إلى أطول إصبع بالسنتيمتر (CM) لمعرفة مقاسك الأوروبي الدقيق.",
-        cartTitle: "حقيبة التسوق",
-        cartSub: "استبدال مجاني للمقاس",
-        cartEmpty: "حقيبة التسوق فارغة",
-        subtotal: "المجموع الفرعي", uaeDelivery: "توصيل الإمارات", free: "مجاني", total: "الإجمالي",
-        checkoutBtn: "← إتمام الطلب",
-        remove: "حذف", sizeLbl: "المقاس",
-        checkoutTitle: "إتمام الطلب", checkoutSub: "توصيل سريع لجميع إمارات الدولة",
-        lblName: "الاسم الكامل *", phName: "أدخل اسمك الكامل",
-        lblPhone: "رقم الهاتف / واتساب الإمارات *",
-        lblEmirate: "الإمارة *",
-        lblAddress: "عنوان التوصيل (المنطقة، البناية، الفيلا/الشقة) *", phAddress: "الروضة ٣، فيلا ١٢...",
-        lblPayment: "طريقة الدفع *",
-        payCodTitle: "الدفع عند الاستلام (COD)", payCodSub: "ادفع نقداً عند استلام الطلب",
-        payCardTitle: "الدفع أونلاين (بطاقة / Apple Pay)", payCardSub: "ادفع عبر رابط الدفع الإلكتروني الآمن",
-        payBankTitle: "تحويل بنكي داخل الإمارات", payBankSub: "تحويل مباشر عبر الآيبان IBAN",
-        bankDetails: "بيانات التحويل البنكي", bankLbl: "البنك", copyIban: "نسخ الآيبان", copied: "تم النسخ!",
-        totalPayable: "المبلغ الإجمالي", confirmOrder: "تأكيد الطلب", placing: "جاري تأكيد الطلب...",
-        successTitle: "تم تأكيد طلبك بنجاح!", successSub: "رقم الطلب:",
-        completePayBtn: "← إكمال الدفع الإلكتروني الآن",
-        sendWaConfirm: "إرسال تفاصيل الطلب عبر واتساب",
-        continueShop: "متابعة التسوق",
-        footerDesc: "وجهتك الموثوقة في الإمارات لأفخم النعال العربية والأحذية الرياضية والرسمية بأسعار مميزة.",
-        helpPolicies: "المساعدة والسياسات", paySupport: "الدفع والتواصل",
-        polPrivacy: "سياسة الخصوصية", polRefund: "سياسة الاسترجاع وتبديل المقاس", polTerms: "الشروط والأحكام", polContact: "اتصل بنا",
-        codShort: "الدفع عند الاستلام", bankShort: "تحويل بنكي",
-        footerCopy: "الإمارات العربية المتحدة • جميع الأسعار بالدرهم الإماراتي",
-        whatsapp: "واتساب",
-        marqueeItems: [
-          `✦ توصيل مجاني للطلبات فوق <strong class="text-copper-400">${STORE_CONFIG.freeDeliveryMin} درهم</strong>`,
-          `✦ استبدال مجاني للمقاس داخل الإمارات`,
-          `✦ خدمة الدفع عند الاستلام متوفرة`,
-          `✦ نعال عربية • أحذية رياضية • رسمية • يومية`
-        ],
-        freeShipInit: (min) => `تسوّق بقيمة ${min} درهم للحصول على توصيل مجاني في الإمارات.`,
-        freeShipDone: () => `<span class="text-emerald-700 font-bold">✓ لقد حصلت على توصيل مجاني!</span>`,
-        freeShipLeft: (rem) => `أضف <strong>${rem} درهم</strong> أخرى للحصول على <strong>توصيل مجاني</strong>.`,
-        addedToast: (name, sz) => `تمت إضافة ${name} (مقاس ${sz})`,
-        photosBadge: (n) => `${n} صور`,
+        langLabel: "EN",
+        deliverTo: "التوصيل إلى",
+        returns: "الإرجاع", andOrders: "والطلبات", cart: "العربة",
+        allMenu: "الكل", todaysDeals: "عروض اليوم", sizeGuide: "دليل المقاسات", myOrders: "طلباتي",
+        saleTag: "تخفيضات كبرى", saleTagSub: "متاحة الآن • خصم حتى 70%",
+        slide1Badge: "تخفيضات الإمارات الكبرى • لفترة محدودة",
+        slide1Title: "أقوى عروض الموسم — خصومات تصل إلى 70%",
+        slide1Sub: "أحذية، نعال عربية، ساعات ومستلزمات يومية مع توصيل سريع لجميع إمارات الدولة.",
+        extraDiscount: "خصم إضافي فوري", copyCode: "نسخ", applyCheckout: "استخدم الكود عند الدفع • الحد الأدنى 50 درهم",
+        slide2Badge: "بوتيك الأحذية والنعال",
+        slide2Title: "نعال عربية فاخرة وأحذية رياضية مريحة",
+        slide2Sub: "جميع المقاسات EU 39–46 متوفرة • استبدال مجاني للمقاس • الدفع عند الاستلام.",
+        shopNow: "← تسوّق الأحذية",
+        slide3Badge: "توصيل سريع داخل الإمارات",
+        slide3Title: "توصيل مجاني للطلبات فوق 150 درهم",
+        slide3Sub: "دبي • الشارقة • عجمان • أبوظبي • رأس الخيمة • الفجيرة • أم القيوين — خلال ١–٢ يوم عمل.",
+        exploreAll: "← استكشف العروض",
+        todaysDealsHeading: "عروض اليوم", limitedTime: "عروض لفترة محدودة", seeAllDeals: "عرض جميع العروض",
+        departments: "الأقسام", priceFilter: "السعر (درهم)", priceAll: "جميع الأسعار",
+        priceUnder100: "أقل من 100 درهم", price100to250: "من 100 إلى 250 درهم", priceAbove250: "250 درهم فأكثر",
+        dealsFilter: "العروض والخصومات", onlyDiscounted: "عروض اليوم فقط",
+        whyShopUs: "حماية المشتري في الإمارات", bp1: "الدفع عند الاستلام", bp2: "تبديل المقاس مجاناً", bp3: "توصيل خلال ١–٢ يوم",
+        sortFeatured: "الترتيب: المميزة", sortLow: "السعر: من الأقل للأعلى", sortHigh: "السعر: من الأعلى للأقل", sortDiscount: "الخصم: الأعلى أولاً",
+        addToCart: "أضف إلى العربة", buyNow: "اشترِ الآن", selectSize: "اختر المقاس", sizeChart: "جدول المقاسات",
+        inStockFast: "متوفر • توصيل سريع في الإمارات", qty: "الكمية:", quickWaOrder: "طلب سريع عبر واتساب",
+        shoppingCart: "عربة التسوق", cartSub: "توصيل سريع للإمارات • الدفع عند الاستلام",
+        subtotal: "المجموع الفرعي", uaeDelivery: "توصيل الإمارات", total: "الإجمالي", free: "مجاني",
+        proceedCheckout: "إتمام الشراء", checkoutTitle: "إتمام الطلب",
+        lblName: "الاسم الكامل *", lblPhone: "رقم الهاتف / واتساب الإمارات *", lblEmirate: "الإمارة *",
+        lblAddress: "عنوان التوصيل (المنطقة، البناية، الفيلا/الشقة) *",
+        promoLbl: "كود الخصم (جرّب: SKC10)", applyBtn: "تطبيق", promoDiscount: "خصم الكوبون",
+        lblPayment: "طريقة الدفع *", payCod: "الدفع عند الاستلام (COD)",
+        payCard: "الدفع أونلاين (بطاقة / Apple Pay)", payBank: "تحويل بنكي داخل الإمارات (IBAN)",
+        orderTotal: "إجمالي الطلب", placeOrder: "تأكيد الطلب الآن",
+        orderPlaced: "تم استلام طلبك بنجاح، شكراً لك!", orderRef: "رقم الطلب:",
+        completePayBtn: "← إكمال الدفع الإلكتروني", sendWaConfirm: "تأكيد الطلب عبر واتساب", continueShop: "متابعة التسوق",
+        backToTop: "العودة للأعلى", ftCol1: "اعرف المزيد عنا", ftCol2: "تسوّق معنا", ftCol3: "سياسات العملاء", ftCol4: "الدفع والتواصل",
+        polPrivacy: "سياسة الخصوصية", polRefund: "الاسترجاع وتبديل المقاس", polTerms: "الشروط والأحكام", polContact: "اتصل بنا",
+        footerCopy: "الإمارات العربية المتحدة • جميع الأسعار بالدرهم الإماراتي", whatsapp: "واتساب",
+        helloShopper: "مرحباً بك!", shopByDept: "تسوّق حسب القسم", helpSettings: "المساعدة والإعدادات",
+        changeEmirate: "تغيير إمارة التوصيل", chooseLocation: "اختر موقعك في الإمارات",
+        locationHint: "اختر الإمارة لتسهيل الدفع ومعرفة تفاصيل التوصيل.", doneBtn: "تم",
+        myOrdersTitle: "طلباتك الأخيرة",
+        searchPh: "ابحث في SKC.ae عن أحذية، نعال، ساعات، عروض...",
+        freeDeliveryLbl: "توصيل مجاني", fastDeliveryLbl: "توصيل سريع بالإمارات",
+        limitedDealTag: "عرض لفترة محدودة",
+        offText: (p) => `خصم ${p}%`,
+        resultsText: (n) => `تم العثور على ${n} منتج`,
+        noProducts: "لم يتم العثور على منتجات مطابقة.",
+        noOrdersYet: "لم تقم بأي طلبات على هذا الجهاز بعد.",
+        card1Title: "التخفيضات الكبرى | أقوى العروض", card2Title: "عروض الأحذية والنعال", card3Title: "وصل حديثاً والأكثر مبيعاً",
+        card4Title: "تسوّق بذكاء في الإمارات", seeMore: "عرض جميع العروض",
         policies: {
-          privacy: ["سياسة الخصوصية", `<p>نقوم بجمع الاسم ورقم الهاتف وعنوان التوصيل داخل الإمارات فقط لمعالجة وتوصيل طلباتكم بأمان وسرية تامة.</p>`],
-          refund: ["سياسة الاسترجاع وتبديل المقاس", `<p>هل تحتاج مقاساً آخر؟ نوفر خدمة تبديل المقاس أو الاسترجاع خلال ٧ أيام من الاستلام بشرط أن يكون الحذاء غير مستخدم وفي عبوته الأصلية.</p>`],
-          terms: ["الشروط والأحكام", `<p>جميع الأسعار بالدرهم الإماراتي (AED). يتم تأكيد الطلبات عبر واتساب أو الاتصال قبل الشحن. مدة التوصيل ١–٢ يوم عمل داخل الإمارات.</p>`],
-          contact: ["اتصل بنا", `<p><strong>المتجر:</strong> ${STORE_CONFIG.storeNameAr}</p><p><strong>واتساب:</strong> +${STORE_CONFIG.whatsappNumber}</p><p><strong>البريد الإلكتروني:</strong> ${STORE_CONFIG.email}</p><p><strong>الموقع:</strong> الإمارات العربية المتحدة</p>`]
+          privacy: ["سياسة الخصوصية", `<p>نجمع الاسم ورقم الهاتف وعنوان التوصيل في الإمارات فقط لمعالجة وتوصيل طلباتكم بسرية تامة.</p>`],
+          refund: ["سياسة الاسترجاع وتبديل المقاس", `<p>نوفر خدمة الاسترجاع أو تبديل المقاس مجاناً خلال ٧ أيام للمنتجات غير المستخدمة في عبوتها الأصلية.</p>`],
+          terms: ["الشروط والأحكام", `<p>جميع الأسعار بالدرهم الإماراتي (AED). يتم تأكيد الطلب عبر واتساب أو الاتصال قبل الشحن.</p>`],
+          contact: ["اتصل بنا", `<p><strong>المتجر:</strong> ${STORE_CONFIG.storeName}.ae</p><p><strong>واتساب:</strong> +${STORE_CONFIG.whatsappNumber}</p><p><strong>البريد الإلكتروني:</strong> ${STORE_CONFIG.email}</p><p><strong>الموقع:</strong> الإمارات العربية المتحدة</p>`]
         }
       }
     };
 
-    let currentLang = localStorage.getItem("skc_lang") || "en";
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
+    let currentLang = localStorage.getItem("skc_amz_lang") || "en";
+    let selectedEmirate = localStorage.getItem("skc_emirate") || "Ajman";
     let allProducts = [];
     let activeCategory = "All";
     let searchTerm = "";
     let sortBy = "newest";
-    let cart = JSON.parse(localStorage.getItem("uae_footwear_cart") || "[]");
+    let priceRange = "all";
+    let dealsOnly = false;
+    let appliedCoupon = null;
+    let cart = JSON.parse(localStorage.getItem("skc_amz_cart") || "[]");
+    let myOrders = JSON.parse(localStorage.getItem("skc_my_orders") || "[]");
+
     let currentQvProduct = null;
     let currentQvImages = [];
     let currentQvImgIdx = 0;
     let currentQvQty = 1;
-    let currentQvSize = STORE_CONFIG.defaultSizes[3] || "42";
+    let currentQvSize = "";
 
-    // Static fields
+    // Static Info Setup
+    document.getElementById("headerStoreName").textContent = STORE_CONFIG.storeName;
+    document.getElementById("footerLogoName").textContent = STORE_CONFIG.storeName;
+    document.getElementById("copyrightStore").textContent = `${STORE_CONFIG.storeName}.ae`;
     document.getElementById("footerPhone").textContent = `+${STORE_CONFIG.whatsappNumber}`;
     document.getElementById("footerEmail").textContent = STORE_CONFIG.email;
     document.getElementById("yearSpan").textContent = new Date().getFullYear();
     document.getElementById("bankNameDisplay").textContent = STORE_CONFIG.bankName;
     document.getElementById("ibanDisplay").textContent = STORE_CONFIG.iban;
-    if (STORE_CONFIG.heroImage) document.getElementById("heroShowcaseImg").src = STORE_CONFIG.heroImage;
+    document.getElementById("headerEmirateDisplay").textContent = `${selectedEmirate}, UAE`;
+    document.getElementById("custEmirate").value = selectedEmirate;
+    document.getElementById("emiratePickerSelect").value = selectedEmirate;
 
-    function getProductImages(p) {
-      if (Array.isArray(p.images) && p.images.length > 0) {
-        const clean = p.images.map(u => String(u || "").trim()).filter(Boolean);
-        if (clean.length > 0) return clean;
-      }
-      if (p.image && String(p.image).trim()) return [String(p.image).trim()];
-      return ["https://via.placeholder.com/500x500?text=Footwear"];
-    }
-
-    function getProductName(p) {
-      if (currentLang === "ar" && p.nameAr && p.nameAr.trim()) return p.nameAr.trim();
-      return p.name || "Footwear";
-    }
-
-    function applyLanguage(lang) {
-      currentLang = lang;
-      localStorage.setItem("skc_lang", lang);
-      const t = TRANSLATIONS[lang];
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-
-      const storeLabel = lang === "ar" ? STORE_CONFIG.storeNameAr : STORE_CONFIG.storeName;
-      document.title = `${storeLabel} — ${lang === "ar" ? STORE_CONFIG.taglineAr : STORE_CONFIG.taglineEn}`;
-      document.getElementById("headerStoreName").textContent = storeLabel;
-      document.getElementById("headerTagline").textContent = lang === "ar" ? STORE_CONFIG.taglineAr : STORE_CONFIG.taglineEn;
-      document.getElementById("footerStoreName").textContent = storeLabel;
-      document.getElementById("copyrightStore").textContent = storeLabel;
-      document.getElementById("langToggleBtn").textContent = t.langBtn;
-      document.getElementById("heroTitle").innerHTML = t.heroTitleHtml;
-
-      document.getElementById("searchInput").placeholder = t.searchPh;
-      document.getElementById("searchInputMobile").placeholder = t.searchPh;
-      document.getElementById("custName").placeholder = t.phName;
-      document.getElementById("custAddress").placeholder = t.phAddress;
-
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        const key = el.dataset.i18n;
-        if (t[key]) el.textContent = t[key];
+    // Hero Carousel Auto-Slide
+    let slideIdx = 0;
+    const slides = document.querySelectorAll(".hero-slide");
+    function showSlide(idx) {
+      slideIdx = (idx + slides.length) % slides.length;
+      slides.forEach((s, i) => {
+        s.classList.toggle("opacity-100", i === slideIdx);
+        s.classList.toggle("opacity-0", i !== slideIdx);
+        s.classList.toggle("pointer-events-none", i !== slideIdx);
       });
-
-      document.querySelectorAll("#custEmirate option").forEach(opt => {
-        opt.textContent = lang === "ar" ? opt.dataset.ar : opt.dataset.en;
-      });
-
-      const track = document.getElementById("marqueeTrack");
-      const itemsHtml = [...t.marqueeItems, ...t.marqueeItems].map(m => `<span>${m}</span>`).join("");
-      track.innerHTML = itemsHtml;
-
-      const waGreeting = lang === "ar" ? "مرحباً، أرغب في الاستفسار عن تشكيلة الأحذية لديكم." : "Hello, I would like to inquire about your footwear collection.";
-      const waBaseUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(waGreeting)}`;
-      document.getElementById("floatingWaBtn").href = waBaseUrl;
-      document.getElementById("heroWaBtn").href = waBaseUrl;
-
-      renderCategories();
-      renderProducts();
-      renderCart();
     }
+    document.getElementById("prevSlideBtn").onclick = () => showSlide(slideIdx - 1);
+    document.getElementById("nextSlideBtn").onclick = () => showSlide(slideIdx + 1);
+    setInterval(() => showSlide(slideIdx + 1), 6000);
 
-    document.getElementById("langToggleBtn").onclick = () => {
-      applyLanguage(currentLang === "en" ? "ar" : "en");
-    };
-
-    // Live Products Listener
-    const q = query(collection(db, "products"), orderBy("createdAt", "desc"));
-    onSnapshot(q, (snapshot) => {
-      document.getElementById("skeletonGrid").classList.add("hidden");
-      allProducts = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }))
-        .filter(p => p.inStock !== false);
-      renderCategories();
-      renderProducts();
-    }, (err) => {
-      document.getElementById("skeletonGrid").classList.add("hidden");
-      const status = document.getElementById("productsStatus");
-      status.classList.remove("hidden");
-      status.textContent = "Error loading footwear: " + err.message;
+    // Copy Promo Code from Hero Banner
+    document.querySelectorAll("[data-copy-code]").forEach(btn => {
+      btn.onclick = () => {
+        const code = btn.dataset.copyCode;
+        navigator.clipboard.writeText(code);
+        showToast(`Coupon "${code}" copied!`);
+      };
     });
 
     function escapeHtml(str = "") {
@@ -851,27 +882,226 @@
       toast.classList.remove("hidden");
       toast.classList.add("flex");
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        toast.classList.add("hidden");
-        toast.classList.remove("flex");
-      }, 2200);
+      window.__toastTimer = setTimeout(() => { toast.classList.add("hidden"); toast.classList.remove("flex"); }, 2200);
+    }
+
+    function getProductImages(p) {
+      if (Array.isArray(p.images) && p.images.length) {
+        const clean = p.images.map(u => String(u || "").trim()).filter(Boolean);
+        if (clean.length) return clean;
+      }
+      if (p.image && String(p.image).trim()) return [String(p.image).trim()];
+      return ["https://via.placeholder.com/500x500?text=Product"];
+    }
+
+    function getProductName(p) {
+      return (currentLang === "ar" && p.nameAr && p.nameAr.trim()) ? p.nameAr.trim() : (p.name || "Product");
+    }
+
+    function getDiscountPercent(p) {
+      const price = Number(p.price || 0);
+      const oldPrice = Number(p.oldPrice || 0);
+      if (oldPrice > price && price > 0) return Math.round(((oldPrice - price) / oldPrice) * 100);
+      return 0;
+    }
+
+    function getProductSizes(p) {
+      if (Array.isArray(p.sizes) && p.sizes.length) return p.sizes;
+      if (typeof p.sizes === "string" && p.sizes.trim()) {
+        return p.sizes.split(",").map(s => s.trim()).filter(Boolean);
+      }
+      const cat = (p.category || "").toLowerCase();
+      if (/shoe|sandal|slipper|chappal|footwear|sneaker|loafer|boot|heel/.test(cat)) {
+        return STORE_CONFIG.defaultFootwearSizes;
+      }
+      return [];
+    }
+
+    function renderStars(rating = 4.6) {
+      const r = Math.min(5, Math.max(1, Number(rating) || 4.6));
+      const full = Math.floor(r);
+      return "★".repeat(full) + (r - full >= 0.4 ? "★" : "☆") + "☆".repeat(Math.max(0, 4 - full));
+    }
+
+    function formatAmzPrice(num) {
+      const [whole, dec] = Number(num || 0).toFixed(2).split(".");
+      return `<span class="text-xs align-top font-semibold mr-0.5">AED</span><span class="text-xl font-extrabold">${whole}</span><span class="text-xs align-top font-semibold">.${dec}</span>`;
+    }
+
+    // Load Live Products from Firestore
+    const q = query(collection(db, "products"), orderBy("createdAt", "desc"));
+    onSnapshot(q, (snapshot) => {
+      document.getElementById("skeletonGrid").classList.add("hidden");
+      allProducts = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }))
+        .filter(p => p.inStock !== false);
+      renderAllViews();
+    }, (err) => {
+      document.getElementById("skeletonGrid").classList.add("hidden");
+      const st = document.getElementById("productsStatus");
+      st.classList.remove("hidden");
+      st.textContent = "Error loading products: " + err.message;
+    });
+
+    function renderAllViews() {
+      renderCategories();
+      renderDealShowcaseCards();
+      renderDealsStrip();
+      renderProducts();
+    }
+
+    // 4-Column Amazon Overlapping Showcase Cards
+    function renderDealShowcaseCards() {
+      const t = TRANSLATIONS[currentLang];
+      const grid = document.getElementById("dealShowcaseGrid");
+      const deals = allProducts.filter(p => getDiscountPercent(p) > 0 || p.isDeal);
+      const footwear = allProducts.filter(p => /shoe|sandal|slipper|chappal|footwear|sneaker|loafer|boot|heel/i.test(p.category || ""));
+
+      function makeQuadCard(title, items, filterAction) {
+        const displayItems = items.slice(0, 4);
+        let bodyHtml = "";
+        if (displayItems.length > 0) {
+          bodyHtml = `<div class="grid grid-cols-2 gap-2.5 flex-1">
+            ${displayItems.map(p => {
+              const disc = getDiscountPercent(p);
+              return `
+                <div data-card-open="${p.id}" class="cursor-pointer group">
+                  <div class="aspect-square bg-slate-50 rounded overflow-hidden border border-slate-100 relative">
+                    <img src="${getProductImages(p)[0]}" class="w-full h-full object-cover group-hover:scale-105 transition" loading="lazy" />
+                    ${disc > 0 ? `<span class="absolute top-1 left-1 bg-amzDeal text-white text-[10px] font-bold px-1.5 py-0.5 rounded-xs">${t.offText(disc)}</span>` : ""}
+                  </div>
+                  <div class="text-[11px] font-medium text-slate-700 truncate mt-1">${escapeHtml(getProductName(p))}</div>
+                </div>`;
+            }).join("")}
+          </div>`;
+        } else {
+          bodyHtml = `<div class="flex-1 flex items-center justify-center bg-slate-50 rounded text-xs text-slate-400 p-6 text-center">Add products from Admin Panel to showcase here</div>`;
+        }
+
+        return `
+          <div class="amz-card p-4 shadow-sm flex flex-col justify-between gap-3">
+            <h3 class="font-extrabold text-base sm:text-lg text-slate-900 leading-tight">${title}</h3>
+            ${bodyHtml}
+            <button data-quad-action="${filterAction}" class="text-start text-xs font-semibold text-[#007185] hover:text-amzDeal hover:underline pt-1">${t.seeMore}</button>
+          </div>`;
+      }
+
+      const promoCard = `
+        <div class="amz-card p-4 shadow-sm flex flex-col justify-between gap-3 bg-gradient-to-b from-amber-50/70 to-white">
+          <div class="space-y-2.5">
+            <h3 class="font-extrabold text-base sm:text-lg text-slate-900 leading-tight">${t.card4Title}</h3>
+            <div class="bg-amzDeal text-white p-3 rounded-lg text-center">
+              <div class="text-[11px] uppercase font-bold text-amber-200">${t.extraDiscount}</div>
+              <div class="text-2xl font-extrabold">10% OFF</div>
+              <div class="mt-1.5 flex items-center justify-center gap-1.5">
+                <span class="bg-white text-amzDeal font-extrabold text-xs px-2.5 py-0.5 rounded">SKC10</span>
+                <button type="button" data-copy-code="SKC10" class="bg-amzYellow text-slate-900 font-bold text-[11px] px-2.5 py-0.5 rounded">${t.copyCode}</button>
+              </div>
+            </div>
+            <ul class="text-xs text-slate-700 space-y-1.5 pt-1 font-medium">
+              <li>✓ ${t.bp1}</li>
+              <li>✓ ${t.bp2}</li>
+              <li>✓ ${t.bp3}</li>
+            </ul>
+          </div>
+          <a href="#catalog" class="block text-center bg-amzYellow hover:bg-amzYellowHover text-slate-900 font-bold text-xs py-2.5 rounded-full shadow-xs">${t.exploreAll}</a>
+        </div>`;
+
+      grid.innerHTML =
+        makeQuadCard(t.card1Title, deals.length ? deals : allProducts, "deals") +
+        makeQuadCard(t.card2Title, footwear.length ? footwear : allProducts.slice(0, 4), "footwear") +
+        makeQuadCard(t.card3Title, allProducts, "all") +
+        promoCard;
+
+      grid.querySelectorAll("[data-card-open]").forEach(el => {
+        el.onclick = () => {
+          const prod = allProducts.find(x => x.id === el.dataset.cardOpen);
+          if (prod) openQuickView(prod);
+        };
+      });
+      grid.querySelectorAll("[data-copy-code]").forEach(btn => {
+        btn.onclick = () => { navigator.clipboard.writeText(btn.dataset.copyCode); showToast(`Coupon "${btn.dataset.copyCode}" copied!`); };
+      });
+      grid.querySelectorAll("[data-quad-action]").forEach(btn => {
+        btn.onclick = () => {
+          if (btn.dataset.quadAction === "deals") { dealsOnly = true; document.getElementById("dealsOnlyCheck").checked = true; }
+          else { dealsOnly = false; document.getElementById("dealsOnlyCheck").checked = false; activeCategory = "All"; }
+          renderProducts();
+          document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+        };
+      });
+    }
+
+    // Horizontal Today's Deals Strip
+    function renderDealsStrip() {
+      const t = TRANSLATIONS[currentLang];
+      const section = document.getElementById("dealsStripSection");
+      const scroller = document.getElementById("dealsScroller");
+      const deals = allProducts.filter(p => getDiscountPercent(p) > 0 || p.isDeal);
+      if (deals.length === 0) {
+        section.classList.add("hidden");
+        return;
+      }
+      section.classList.remove("hidden");
+      scroller.innerHTML = deals.slice(0, 12).map(p => {
+        const disc = getDiscountPercent(p);
+        return `
+          <div data-deal-open="${p.id}" class="w-44 sm:w-52 shrink-0 border border-slate-200 rounded-lg p-2.5 hover:shadow-md transition cursor-pointer bg-white flex flex-col">
+            <div class="aspect-square bg-slate-50 rounded overflow-hidden mb-2">
+              <img src="${getProductImages(p)[0]}" class="w-full h-full object-contain p-1.5" loading="lazy" />
+            </div>
+            <div class="flex items-center gap-1.5 mb-1">
+              ${disc > 0 ? `<span class="bg-amzDeal text-white text-[10px] font-bold px-1.5 py-0.5 rounded-xs">${t.offText(disc)}</span>` : ""}
+              <span class="text-amzDeal text-[10px] font-bold truncate">${t.limitedDealTag}</span>
+            </div>
+            <div class="text-xs font-semibold text-slate-900 line-clamp-2 flex-1">${escapeHtml(getProductName(p))}</div>
+            <div dir="ltr" class="mt-1.5 flex items-baseline gap-1.5">
+              <span class="font-extrabold text-sm text-slate-900">AED ${Number(p.price).toFixed(0)}</span>
+              ${p.oldPrice > p.price ? `<span class="text-[11px] text-slate-400 line-through">AED ${Number(p.oldPrice).toFixed(0)}</span>` : ""}
+            </div>
+          </div>`;
+      }).join("");
+
+      scroller.querySelectorAll("[data-deal-open]").forEach(el => {
+        el.onclick = () => {
+          const prod = allProducts.find(x => x.id === el.dataset.dealOpen);
+          if (prod) openQuickView(prod);
+        };
+      });
     }
 
     function renderCategories() {
-      const t = TRANSLATIONS[currentLang];
-      const cats = ["All", ...new Set(allProducts.map(p => p.category || "Footwear"))];
-      const bar = document.getElementById("categoryBar");
-      bar.innerHTML = "";
-      cats.forEach(cat => {
-        const btn = document.createElement("button");
-        btn.textContent = cat === "All" ? t.allCat : cat;
-        btn.className = `px-5 py-2.5 rounded-full text-xs font-bold whitespace-nowrap transition ${
-          activeCategory === cat
-            ? "bg-jet text-white shadow-md"
-            : "bg-white border border-stone-200 text-stone-700 hover:border-jet hover:text-jet"
-        }`;
-        btn.onclick = () => { activeCategory = cat; renderCategories(); renderProducts(); };
-        bar.appendChild(btn);
+      const cats = ["All", ...new Set(allProducts.map(p => p.category || "General"))];
+      const select = document.getElementById("searchCategorySelect");
+      select.innerHTML = cats.map(c => `<option value="${escapeHtml(c)}" ${activeCategory === c ? "selected" : ""}>${c === "All" ? (currentLang === "ar" ? "الكل" : "All") : escapeHtml(c)}</option>`).join("");
+
+      const subNav = document.getElementById("subNavCategories");
+      subNav.innerHTML = cats.filter(c => c !== "All").slice(0, 7).map(c =>
+        `<button data-cat="${escapeHtml(c)}" class="px-2.5 py-1 rounded border border-transparent hover:border-white whitespace-nowrap ${activeCategory === c ? "text-amzOrange font-bold" : ""}">${escapeHtml(c)}</button>`
+      ).join("");
+
+      const sidebar = document.getElementById("sidebarCategories");
+      sidebar.innerHTML = cats.map(c =>
+        `<button data-cat="${escapeHtml(c)}" class="block w-full text-start py-0.5 hover:text-amzDeal ${activeCategory === c ? "font-extrabold text-amzDeal" : "text-slate-700"}">${c === "All" ? (currentLang === "ar" ? "جميع الأقسام" : "All Departments") : escapeHtml(c)}</button>`
+      ).join("");
+
+      const mobilePills = document.getElementById("mobileCategoryPills");
+      mobilePills.innerHTML = cats.map(c =>
+        `<button data-cat="${escapeHtml(c)}" class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border ${activeCategory === c ? "bg-amzNav text-white border-amzNav" : "bg-white text-slate-700 border-slate-300"}">${c === "All" ? (currentLang === "ar" ? "الكل" : "All") : escapeHtml(c)}</button>`
+      ).join("");
+
+      const sideDrawerCats = document.getElementById("sideMenuCategories");
+      sideDrawerCats.innerHTML = cats.map(c =>
+        `<button data-cat="${escapeHtml(c)}" class="block w-full text-start py-1.5 hover:text-amzDeal ${activeCategory === c ? "font-bold text-amzDeal" : ""}">${c === "All" ? (currentLang === "ar" ? "جميع الأقسام" : "All Departments") : escapeHtml(c)}</button>`
+      ).join("");
+
+      document.querySelectorAll("[data-cat]").forEach(btn => {
+        btn.onclick = () => {
+          activeCategory = btn.dataset.cat;
+          renderCategories();
+          renderProducts();
+          document.getElementById("sideMenuDrawer").classList.add("hidden");
+          document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+        };
       });
     }
 
@@ -879,107 +1109,121 @@
       const t = TRANSLATIONS[currentLang];
       const grid = document.getElementById("productGrid");
       const status = document.getElementById("productsStatus");
+
       let filtered = allProducts.filter(p => {
-        const matchCat = activeCategory === "All" || (p.category || "Footwear") === activeCategory;
+        const matchCat = activeCategory === "All" || (p.category || "General") === activeCategory;
         const matchSearch = (p.name || "").toLowerCase().includes(searchTerm)
           || (p.nameAr || "").toLowerCase().includes(searchTerm)
+          || (p.brand || "").toLowerCase().includes(searchTerm)
+          || (p.category || "").toLowerCase().includes(searchTerm)
           || (p.description || "").toLowerCase().includes(searchTerm);
-        return matchCat && matchSearch;
+        const price = Number(p.price || 0);
+        const matchPrice = priceRange === "all"
+          || (priceRange === "under100" && price < 100)
+          || (priceRange === "100to250" && price >= 100 && price <= 250)
+          || (priceRange === "above250" && price > 250);
+        const matchDeal = !dealsOnly || getDiscountPercent(p) > 0 || p.isDeal;
+        return matchCat && matchSearch && matchPrice && matchDeal;
       });
 
       if (sortBy === "price-asc") filtered.sort((a, b) => Number(a.price) - Number(b.price));
       else if (sortBy === "price-desc") filtered.sort((a, b) => Number(b.price) - Number(a.price));
+      else if (sortBy === "discount") filtered.sort((a, b) => getDiscountPercent(b) - getDiscountPercent(a));
 
-      document.getElementById("resultCount").textContent = `${filtered.length} ${filtered.length === 1 ? t.pairSingle : t.pairPlural}`;
+      const hasFilters = activeCategory !== "All" || searchTerm || priceRange !== "all" || dealsOnly;
+      document.getElementById("clearFiltersBtn").classList.toggle("hidden", !hasFilters);
+      document.getElementById("resultSummary").textContent = t.resultsText(filtered.length);
+
       grid.innerHTML = "";
-
       if (filtered.length === 0) {
         status.classList.remove("hidden");
-        status.textContent = allProducts.length === 0 ? t.emptyStore : t.noMatch;
+        status.textContent = t.noProducts;
         return;
       }
       status.classList.add("hidden");
 
       filtered.forEach(p => {
         const imgs = getProductImages(p);
-        const primaryImg = imgs[0];
-        const hoverImg = imgs.length > 1 ? imgs[1] : null;
-        const displayName = getProductName(p);
-
+        const disc = getDiscountPercent(p);
+        const sizes = getProductSizes(p);
+        const isFreeDel = Number(p.price) >= STORE_CONFIG.freeDeliveryMin;
         const card = document.createElement("div");
-        card.className = "group bg-white rounded-3xl border border-stone-200/90 overflow-hidden hover:shadow-xl hover:border-stone-300 transition duration-300 flex flex-col";
+        card.className = "bg-white border border-slate-200 rounded-md overflow-hidden hover:shadow-lg transition flex flex-col";
         card.innerHTML = `
-          <div data-view="${p.id}" class="relative aspect-square bg-sand overflow-hidden cursor-pointer">
-            <img src="${primaryImg}" alt="${escapeHtml(displayName)}"
-              onerror="this.src='https://via.placeholder.com/500x500?text=Footwear'"
-              class="w-full h-full object-cover transition duration-500 ${hoverImg ? 'group-hover:opacity-0' : 'group-hover:scale-105'}" loading="lazy" />
-            ${hoverImg ? `<img src="${hoverImg}" alt="${escapeHtml(displayName)}" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 group-hover:scale-105 transition duration-500" loading="lazy" />` : ""}
-            <span class="absolute top-3 ltr:left-3 rtl:right-3 bg-jet/85 backdrop-blur-xs text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
-              ${escapeHtml(p.category || "Footwear")}
-            </span>
-            ${imgs.length > 1 ? `<span class="absolute bottom-2.5 ltr:right-2.5 rtl:left-2.5 bg-white/90 text-jet text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs">📷 ${t.photosBadge(imgs.length)}</span>` : ""}
+          <div data-view="${p.id}" class="relative aspect-square bg-slate-50 overflow-hidden cursor-pointer group">
+            <img src="${imgs[0]}" alt="${escapeHtml(getProductName(p))}"
+              onerror="this.src='https://via.placeholder.com/400x400?text=Product'"
+              class="w-full h-full object-contain p-2 transition duration-300 group-hover:scale-105" loading="lazy" />
+            ${disc > 0 ? `<span class="absolute top-2 ltr:left-2 rtl:right-2 bg-amzDeal text-white text-[10px] font-extrabold px-2 py-0.5 rounded-xs">${t.offText(disc)}</span>` : ""}
+            ${imgs.length > 1 ? `<span class="absolute bottom-2 ltr:right-2 rtl:left-2 bg-black/65 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">📷 ${imgs.length}</span>` : ""}
           </div>
-          <div class="p-3.5 sm:p-4 flex flex-col flex-1">
-            <h3 data-view="${p.id}" class="font-display font-bold text-sm sm:text-base text-jet line-clamp-2 cursor-pointer group-hover:text-copper-600 transition">
-              ${escapeHtml(displayName)}
+          <div class="p-3 flex flex-col flex-1 gap-1.5">
+            ${p.brand ? `<div class="text-[11px] font-semibold text-slate-500 uppercase tracking-wide truncate">${escapeHtml(p.brand)}</div>` : ""}
+            <h3 data-view="${p.id}" class="text-xs sm:text-sm font-semibold text-slate-900 hover:text-amzDeal line-clamp-2 cursor-pointer leading-snug">
+              ${escapeHtml(getProductName(p))}
             </h3>
-            <p class="text-xs text-stone-500 mt-1 line-clamp-2 flex-1">${escapeHtml(p.description || t.defaultDesc)}</p>
-            <div class="mt-3 pt-3 border-t border-stone-100 flex items-center justify-between gap-2">
-              <div>
-                <div class="text-[10px] uppercase text-stone-400 font-bold">${t.uaePrice}</div>
-                <div dir="ltr" class="font-display font-extrabold text-sm sm:text-base text-jet">AED ${Number(p.price).toFixed(2)}</div>
-              </div>
-              <button data-select="${p.id}" class="bg-jet hover:bg-copper-500 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition active:scale-95">
-                ${t.selectSize}
+            <div class="flex items-center gap-1 text-xs">
+              <span class="text-amber-500 tracking-tighter">${renderStars(p.rating)}</span>
+              <span class="text-[11px] text-[#007185] font-medium">(${p.rating || "4.7"})</span>
+            </div>
+            ${(disc > 0 || p.isDeal) ? `<span class="inline-block w-fit bg-amzDeal text-white text-[10px] font-bold px-1.5 py-0.5 rounded-xs">${t.limitedDealTag}</span>` : ""}
+            <div dir="ltr" class="pt-0.5 flex items-baseline gap-1.5 flex-wrap">
+              <div class="text-slate-900">${formatAmzPrice(p.price)}</div>
+              ${p.oldPrice > p.price ? `<span class="text-xs text-slate-500 line-through">AED ${Number(p.oldPrice).toFixed(0)}</span>` : ""}
+            </div>
+            <div class="text-[11px] ${isFreeDel ? "text-emerald-700 font-bold" : "text-slate-600"}">
+              ${isFreeDel ? `✓ ${t.freeDeliveryLbl}` : t.fastDeliveryLbl}
+            </div>
+            <div class="mt-auto pt-2 flex flex-col gap-1.5">
+              <button data-cart="${p.id}" class="w-full bg-amzYellow hover:bg-amzYellowHover text-slate-900 text-xs font-bold py-2 rounded-full transition">
+                ${sizes.length ? t.selectSize : t.addToCart}
+              </button>
+              <button data-buy="${p.id}" class="w-full bg-amzBuy hover:bg-amzBuyHover text-slate-900 text-xs font-bold py-1.5 rounded-full transition">
+                ${t.buyNow}
               </button>
             </div>
           </div>
         `;
-        card.querySelectorAll(`[data-view="${p.id}"], [data-select="${p.id}"]`).forEach(el => {
-          el.onclick = () => openQuickView(p);
-        });
+        card.querySelectorAll(`[data-view="${p.id}"]`).forEach(el => el.onclick = () => openQuickView(p));
+        card.querySelector(`[data-cart="${p.id}"]`).onclick = () => {
+          if (sizes.length) openQuickView(p);
+          else addToCart(p, "", 1);
+        };
+        card.querySelector(`[data-buy="${p.id}"]`).onclick = () => {
+          if (sizes.length) openQuickView(p);
+          else { addToCart(p, "", 1, false); openCheckoutModal(); }
+        };
         grid.appendChild(card);
       });
     }
 
-    // Quick View + Multi-Photo Gallery
+    // Quick View Modal
     const qvModal = document.getElementById("quickViewModal");
     function renderQvGallery() {
-      const mainImg = document.getElementById("qvImage");
-      mainImg.src = currentQvImages[currentQvImgIdx] || "https://via.placeholder.com/500x500?text=Footwear";
-
-      const hasMulti = currentQvImages.length > 1;
-      document.getElementById("qvPrevImg").classList.toggle("hidden", !hasMulti);
-      document.getElementById("qvNextImg").classList.toggle("hidden", !hasMulti);
-      const counter = document.getElementById("qvImgCounter");
-      counter.classList.toggle("hidden", !hasMulti);
-      counter.textContent = `${currentQvImgIdx + 1} / ${currentQvImages.length}`;
+      document.getElementById("qvImage").src = currentQvImages[currentQvImgIdx];
+      const multi = currentQvImages.length > 1;
+      document.getElementById("qvPrevImg").classList.toggle("hidden", !multi);
+      document.getElementById("qvNextImg").classList.toggle("hidden", !multi);
+      const cnt = document.getElementById("qvImgCounter");
+      cnt.classList.toggle("hidden", !multi);
+      cnt.textContent = `${currentQvImgIdx + 1}/${currentQvImages.length}`;
 
       const strip = document.getElementById("qvThumbStrip");
-      strip.classList.toggle("hidden", !hasMulti);
+      strip.classList.toggle("hidden", !multi);
       strip.innerHTML = "";
-      if (hasMulti) {
+      if (multi) {
         currentQvImages.forEach((url, idx) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = `w-16 h-16 rounded-xl overflow-hidden border-2 shrink-0 transition ${
-            idx === currentQvImgIdx ? "border-copper-500 scale-95" : "border-transparent opacity-70 hover:opacity-100"
-          }`;
-          btn.innerHTML = `<img src="${url}" class="w-full h-full object-cover" />`;
-          btn.onclick = () => { currentQvImgIdx = idx; renderQvGallery(); };
-          strip.appendChild(btn);
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = `w-14 h-14 rounded border-2 bg-white overflow-hidden shrink-0 ${idx === currentQvImgIdx ? "border-amzBuy" : "border-slate-200"}`;
+          b.innerHTML = `<img src="${url}" class="w-full h-full object-contain p-0.5" />`;
+          b.onclick = () => { currentQvImgIdx = idx; renderQvGallery(); };
+          strip.appendChild(b);
         });
       }
     }
-
-    document.getElementById("qvPrevImg").onclick = () => {
-      currentQvImgIdx = (currentQvImgIdx - 1 + currentQvImages.length) % currentQvImages.length;
-      renderQvGallery();
-    };
-    document.getElementById("qvNextImg").onclick = () => {
-      currentQvImgIdx = (currentQvImgIdx + 1) % currentQvImages.length;
-      renderQvGallery();
-    };
+    document.getElementById("qvPrevImg").onclick = () => { currentQvImgIdx = (currentQvImgIdx - 1 + currentQvImages.length) % currentQvImages.length; renderQvGallery(); };
+    document.getElementById("qvNextImg").onclick = () => { currentQvImgIdx = (currentQvImgIdx + 1) % currentQvImages.length; renderQvGallery(); };
 
     function openQuickView(p) {
       const t = TRANSLATIONS[currentLang];
@@ -987,45 +1231,54 @@
       currentQvImages = getProductImages(p);
       currentQvImgIdx = 0;
       currentQvQty = 1;
-      const sizes = Array.isArray(p.sizes) && p.sizes.length ? p.sizes : STORE_CONFIG.defaultSizes;
-      currentQvSize = sizes.includes("42") ? "42" : sizes[0];
+      const sizes = getProductSizes(p);
+      currentQvSize = sizes.length ? (sizes.includes("42") ? "42" : sizes[0]) : "";
 
-      document.getElementById("qvCategory").textContent = p.category || "Footwear";
+      const disc = getDiscountPercent(p);
+      document.getElementById("qvBrand").textContent = p.brand || p.category || "SKC Store";
+      document.getElementById("qvDealBadge").classList.toggle("hidden", !(disc > 0 || p.isDeal));
       document.getElementById("qvName").textContent = getProductName(p);
+      document.getElementById("qvRatingRow").textContent = `${renderStars(p.rating)}  ${p.rating || "4.7"} / 5`;
+
+      const discEl = document.getElementById("qvDiscountPct");
+      discEl.classList.toggle("hidden", disc === 0);
+      discEl.textContent = `-${disc}%`;
+
       document.getElementById("qvPrice").textContent = `AED ${Number(p.price).toFixed(2)}`;
-      document.getElementById("qvDesc").textContent = p.description || t.defaultDesc;
+      const oldEl = document.getElementById("qvOldPrice");
+      oldEl.classList.toggle("hidden", !(p.oldPrice > p.price));
+      oldEl.textContent = `List Price: AED ${Number(p.oldPrice || 0).toFixed(2)}`;
+
+      document.getElementById("qvDesc").textContent = p.description || "Genuine high-quality product with fast doorstep delivery across all UAE Emirates.";
       document.getElementById("qvQty").textContent = "1";
 
+      const sizeBox = document.getElementById("qvSizeBox");
+      sizeBox.classList.toggle("hidden", sizes.length === 0);
+      if (sizes.length) renderQvSizes(sizes);
+
       renderQvGallery();
-      renderSizeButtons(sizes);
       updateQvWaLink();
       qvModal.classList.remove("hidden");
       qvModal.classList.add("flex");
     }
 
-    function renderSizeButtons(sizes) {
+    function renderQvSizes(sizes) {
       const grid = document.getElementById("qvSizeGrid");
       grid.innerHTML = "";
       sizes.forEach(sz => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.textContent = sz;
-        btn.className = `py-2 rounded-xl text-xs font-bold border transition ${
-          currentQvSize === sz
-            ? "bg-jet text-white border-jet shadow-sm"
-            : "bg-white text-jet border-stone-300 hover:border-jet"
-        }`;
-        btn.onclick = () => { currentQvSize = sz; renderSizeButtons(sizes); updateQvWaLink(); };
-        grid.appendChild(btn);
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = sz;
+        b.className = `py-1.5 rounded-lg text-xs font-bold border ${currentQvSize === sz ? "border-amzBuy bg-amber-50 text-slate-900 ring-1 ring-amzBuy" : "border-slate-300 bg-white hover:bg-slate-50"}`;
+        b.onclick = () => { currentQvSize = sz; renderQvSizes(sizes); updateQvWaLink(); };
+        grid.appendChild(b);
       });
     }
 
     function updateQvWaLink() {
       if (!currentQvProduct) return;
-      const name = getProductName(currentQvProduct);
-      const msg = currentLang === "ar"
-        ? `مرحباً، أرغب بطلب:\n*${name}*\nالمقاس: EU ${currentQvSize}\nالكمية: ${currentQvQty}\nالسعر: AED ${(Number(currentQvProduct.price) * currentQvQty).toFixed(2)}`
-        : `Hello, I want to order:\n*${name}*\nSize: EU ${currentQvSize}\nQuantity: ${currentQvQty}\nPrice: AED ${(Number(currentQvProduct.price) * currentQvQty).toFixed(2)}`;
+      const szLine = currentQvSize ? `\nSize: ${currentQvSize}` : "";
+      const msg = `Hello, I want to order:\n*${getProductName(currentQvProduct)}*${szLine}\nQty: ${currentQvQty}\nTotal: AED ${(Number(currentQvProduct.price) * currentQvQty).toFixed(2)}`;
       document.getElementById("qvWaBtn").href = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
     }
 
@@ -1034,154 +1287,265 @@
     document.getElementById("qvAddBtn").onclick = () => {
       if (currentQvProduct) {
         addToCart(currentQvProduct, currentQvSize, currentQvQty);
-        qvModal.classList.add("hidden");
-        qvModal.classList.remove("flex");
+        qvModal.classList.add("hidden"); qvModal.classList.remove("flex");
         openCart();
+      }
+    };
+    document.getElementById("qvBuyNowBtn").onclick = () => {
+      if (currentQvProduct) {
+        addToCart(currentQvProduct, currentQvSize, currentQvQty, false);
+        qvModal.classList.add("hidden"); qvModal.classList.remove("flex");
+        openCheckoutModal();
       }
     };
     document.getElementById("closeQuickViewBtn").onclick = () => { qvModal.classList.add("hidden"); qvModal.classList.remove("flex"); };
     qvModal.onclick = (e) => { if (e.target === qvModal) { qvModal.classList.add("hidden"); qvModal.classList.remove("flex"); } };
 
-    // Size Guide Modal
-    const sizeGuideModal = document.getElementById("sizeGuideModal");
-    function openSizeGuide() { sizeGuideModal.classList.remove("hidden"); sizeGuideModal.classList.add("flex"); }
-    function closeSizeGuide() { sizeGuideModal.classList.add("hidden"); sizeGuideModal.classList.remove("flex"); }
-    ["openSizeGuideHeader", "heroSizeGuideBtn", "footerSizeGuideBtn", "qvSizeGuideLink"].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.onclick = openSizeGuide;
-    });
-    document.getElementById("closeSizeGuideBtn").onclick = closeSizeGuide;
-    sizeGuideModal.onclick = (e) => { if (e.target === sizeGuideModal) closeSizeGuide(); };
-
-    // Cart Logic
-    function addToCart(product, size, qty = 1) {
-      const t = TRANSLATIONS[currentLang];
+    // Cart & Coupon Logic
+    function addToCart(product, size = "", qty = 1, notify = true) {
       const key = `${product.id}__${size}`;
-      const thumb = getProductImages(product)[0];
       const existing = cart.find(i => i.key === key);
       if (existing) existing.qty += qty;
-      else cart.push({ key, id: product.id, name: product.name, nameAr: product.nameAr || "", size, price: Number(product.price), image: thumb, qty });
+      else cart.push({ key, id: product.id, name: product.name, nameAr: product.nameAr || "", size, price: Number(product.price), image: getProductImages(product)[0], qty });
       saveCart();
-      showToast(t.addedToast(getProductName(product), size));
+      if (notify) showToast(`Added "${getProductName(product)}" to Cart`);
     }
 
     function saveCart() {
-      localStorage.setItem("uae_footwear_cart", JSON.stringify(cart));
+      localStorage.setItem("skc_amz_cart", JSON.stringify(cart));
       renderCart();
     }
 
     function getCartTotals() {
       const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      const deliveryFee = subtotal === 0 || subtotal >= STORE_CONFIG.freeDeliveryMin ? 0 : STORE_CONFIG.deliveryFee;
-      return { subtotal, deliveryFee, total: subtotal + deliveryFee };
+      let discount = 0;
+      if (appliedCoupon && subtotal >= (appliedCoupon.minOrder || 0)) {
+        discount = appliedCoupon.type === "percent" ? (subtotal * appliedCoupon.value) / 100 : Math.min(subtotal, appliedCoupon.value);
+      }
+      const afterDiscount = Math.max(0, subtotal - discount);
+      const deliveryFee = afterDiscount === 0 || afterDiscount >= STORE_CONFIG.freeDeliveryMin ? 0 : STORE_CONFIG.deliveryFee;
+      return { subtotal, discount, deliveryFee, total: afterDiscount + deliveryFee };
     }
 
     function renderCart() {
       const t = TRANSLATIONS[currentLang];
-      const totalItems = cart.reduce((s, i) => s + i.qty, 0);
-      document.getElementById("cartCount").textContent = totalItems;
-      const { subtotal, deliveryFee, total } = getCartTotals();
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("cartCount").textContent = count;
+      const { subtotal, discount, deliveryFee, total } = getCartTotals();
 
       const pct = Math.min(100, (subtotal / STORE_CONFIG.freeDeliveryMin) * 100);
       document.getElementById("freeDeliveryBar").style.width = `${pct}%`;
-      const progressText = document.getElementById("freeDeliveryText");
-      if (subtotal === 0) progressText.textContent = t.freeShipInit(STORE_CONFIG.freeDeliveryMin);
-      else if (subtotal >= STORE_CONFIG.freeDeliveryMin) progressText.innerHTML = t.freeShipDone();
-      else progressText.innerHTML = t.freeShipLeft((STORE_CONFIG.freeDeliveryMin - subtotal).toFixed(2));
+      const fText = document.getElementById("freeDeliveryText");
+      if (subtotal === 0) fText.textContent = `Orders over AED ${STORE_CONFIG.freeDeliveryMin} qualify for FREE UAE Delivery.`;
+      else if (subtotal >= STORE_CONFIG.freeDeliveryMin) fText.innerHTML = `<span class="text-emerald-700 font-bold">✓ Your order qualifies for FREE UAE Delivery!</span>`;
+      else fText.innerHTML = `Add <strong>AED ${(STORE_CONFIG.freeDeliveryMin - subtotal).toFixed(2)}</strong> more for <strong>FREE UAE Delivery</strong>.`;
 
-      const container = document.getElementById("cartItems");
-      container.innerHTML = "";
+      const box = document.getElementById("cartItems");
+      box.innerHTML = "";
       if (cart.length === 0) {
-        container.innerHTML = `
-          <div class="text-center py-14 text-stone-400">
-            <div class="text-3xl mb-2">👟</div>
-            <div class="text-sm font-medium text-stone-500">${t.cartEmpty}</div>
-          </div>`;
+        box.innerHTML = `<div class="text-center py-12 text-slate-400 text-sm">Your shopping cart is empty.</div>`;
       } else {
         cart.forEach((item, idx) => {
-          const itemLabel = currentLang === "ar" && item.nameAr ? item.nameAr : item.name;
           const row = document.createElement("div");
-          row.className = "flex gap-3.5 items-center pb-4 border-b border-stone-100";
+          row.className = "flex gap-3 items-center pb-3 border-b border-slate-200";
           row.innerHTML = `
-            <img src="${item.image || 'https://via.placeholder.com/80'}" class="w-16 h-16 rounded-xl object-cover bg-sand shrink-0" />
+            <img src="${item.image}" class="w-16 h-16 rounded border bg-slate-50 object-contain p-1 shrink-0" />
             <div class="flex-1 min-w-0">
-              <div class="font-bold text-sm text-jet truncate">${escapeHtml(itemLabel)}</div>
-              <div class="text-[11px] font-bold text-stone-500 mt-0.5">${t.sizeLbl}: <span dir="ltr" class="text-jet bg-stone-100 px-1.5 py-0.5 rounded inline-block">EU ${escapeHtml(item.size)}</span></div>
-              <div dir="ltr" class="text-xs text-copper-600 font-extrabold mt-1">AED ${item.price.toFixed(2)}</div>
+              <div class="font-bold text-xs text-slate-900 truncate">${escapeHtml(currentLang === "ar" && item.nameAr ? item.nameAr : item.name)}</div>
+              ${item.size ? `<div class="text-[11px] text-slate-500">Size: <strong class="text-slate-800">${escapeHtml(item.size)}</strong></div>` : ""}
+              <div dir="ltr" class="text-xs font-extrabold text-amzDeal mt-0.5">AED ${item.price.toFixed(2)}</div>
               <div class="flex items-center gap-2 mt-1.5">
-                <button data-dec="${idx}" class="w-6 h-6 rounded-full border border-stone-300 text-xs font-bold hover:bg-stone-100">−</button>
-                <span class="text-xs font-bold min-w-[16px] text-center">${item.qty}</span>
-                <button data-inc="${idx}" class="w-6 h-6 rounded-full border border-stone-300 text-xs font-bold hover:bg-stone-100">+</button>
-                <button data-rem="${idx}" class="ltr:ml-auto rtl:mr-auto text-[11px] text-red-500 hover:underline font-semibold">${t.remove}</button>
+                <button data-dec="${idx}" class="w-6 h-6 rounded border bg-slate-100 text-xs font-bold">−</button>
+                <span class="text-xs font-bold">${item.qty}</span>
+                <button data-inc="${idx}" class="w-6 h-6 rounded border bg-slate-100 text-xs font-bold">+</button>
+                <button data-rem="${idx}" class="ltr:ml-auto rtl:mr-auto text-[11px] text-[#007185] hover:underline font-semibold">Delete</button>
               </div>
-            </div>
-          `;
+            </div>`;
           row.querySelector(`[data-dec="${idx}"]`).onclick = () => { if (cart[idx].qty > 1) cart[idx].qty--; else cart.splice(idx, 1); saveCart(); };
           row.querySelector(`[data-inc="${idx}"]`).onclick = () => { cart[idx].qty++; saveCart(); };
           row.querySelector(`[data-rem="${idx}"]`).onclick = () => { cart.splice(idx, 1); saveCart(); };
-          container.appendChild(row);
+          box.appendChild(row);
         });
       }
 
       document.getElementById("cartSubtotal").textContent = `AED ${subtotal.toFixed(2)}`;
       document.getElementById("cartDelivery").textContent = deliveryFee === 0 ? t.free : `AED ${deliveryFee.toFixed(2)}`;
       document.getElementById("cartTotal").textContent = `AED ${total.toFixed(2)}`;
-      document.getElementById("checkoutTotalDisplay").textContent = `AED ${total.toFixed(2)}`;
       document.getElementById("proceedCheckoutBtn").disabled = cart.length === 0;
+
+      // Checkout Summary sync
+      document.getElementById("chkSubtotal").textContent = `AED ${subtotal.toFixed(2)}`;
+      document.getElementById("chkDiscountRow").classList.toggle("hidden", discount === 0);
+      document.getElementById("chkDiscount").textContent = `-AED ${discount.toFixed(2)}`;
+      document.getElementById("chkDelivery").textContent = deliveryFee === 0 ? t.free : `AED ${deliveryFee.toFixed(2)}`;
+      document.getElementById("checkoutTotalDisplay").textContent = `AED ${total.toFixed(2)}`;
     }
 
-    // Drawer & Modal Controls
+    // Apply Coupon
+    document.getElementById("applyCouponBtn").onclick = () => {
+      const code = document.getElementById("couponInput").value.trim().toUpperCase();
+      const status = document.getElementById("couponStatus");
+      status.classList.remove("hidden", "text-emerald-700", "text-red-600");
+      const found = STORE_CONFIG.coupons[code];
+      const { subtotal } = getCartTotals();
+      if (!found) {
+        appliedCoupon = null;
+        status.classList.add("text-red-600");
+        status.textContent = "Invalid promo code.";
+      } else if (subtotal < (found.minOrder || 0)) {
+        appliedCoupon = null;
+        status.classList.add("text-red-600");
+        status.textContent = `Minimum order AED ${found.minOrder} required for ${code}.`;
+      } else {
+        appliedCoupon = { code, ...found };
+        status.classList.add("text-emerald-700");
+        status.textContent = `✓ Code "${code}" applied!`;
+      }
+      renderCart();
+    };
+
+    // Modals & Drawers
     const cartDrawer = document.getElementById("cartDrawer");
     const checkoutModal = document.getElementById("checkoutModal");
     function openCart() { cartDrawer.classList.remove("hidden"); cartDrawer.classList.add("flex"); }
     function closeCart() { cartDrawer.classList.add("hidden"); cartDrawer.classList.remove("flex"); }
+    function openCheckoutModal() {
+      closeCart();
+      document.getElementById("custEmirate").value = selectedEmirate;
+      document.getElementById("checkoutForm").classList.remove("hidden");
+      document.getElementById("orderSuccessView").classList.add("hidden");
+      renderCart();
+      checkoutModal.classList.remove("hidden");
+      checkoutModal.classList.add("flex");
+    }
 
     document.getElementById("openCartBtn").onclick = openCart;
     document.getElementById("closeCartBtn").onclick = closeCart;
     cartDrawer.onclick = (e) => { if (e.target === cartDrawer) closeCart(); };
-
-    document.getElementById("proceedCheckoutBtn").onclick = () => {
-      closeCart();
-      document.getElementById("checkoutForm").classList.remove("hidden");
-      document.getElementById("orderSuccessView").classList.add("hidden");
-      checkoutModal.classList.remove("hidden");
-      checkoutModal.classList.add("flex");
-    };
+    document.getElementById("proceedCheckoutBtn").onclick = openCheckoutModal;
     document.getElementById("closeCheckoutBtn").onclick = () => { checkoutModal.classList.add("hidden"); checkoutModal.classList.remove("flex"); };
     document.getElementById("doneOrderBtn").onclick = () => { checkoutModal.classList.add("hidden"); checkoutModal.classList.remove("flex"); };
 
-    document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
-      radio.addEventListener("change", (e) => {
-        document.getElementById("bankInfoBox").classList.toggle("hidden", e.target.value !== "UAE Bank Transfer");
-      });
+    document.querySelectorAll('input[name="paymentMethod"]').forEach(r => {
+      r.addEventListener("change", (e) => document.getElementById("bankInfoBox").classList.toggle("hidden", e.target.value !== "UAE Bank Transfer"));
     });
+    document.getElementById("copyIbanBtn").onclick = () => { navigator.clipboard.writeText(STORE_CONFIG.iban); showToast("IBAN Copied!"); };
 
-    document.getElementById("copyIbanBtn").onclick = () => {
-      const t = TRANSLATIONS[currentLang];
-      navigator.clipboard.writeText(STORE_CONFIG.iban);
-      document.getElementById("copyIbanBtn").textContent = t.copied;
-      setTimeout(() => document.getElementById("copyIbanBtn").textContent = t.copyIban, 1500);
+    // Emirate Picker
+    const emirateModal = document.getElementById("emirateModal");
+    const openEmirate = () => { emirateModal.classList.remove("hidden"); emirateModal.classList.add("flex"); };
+    const closeEmirate = () => { emirateModal.classList.add("hidden"); emirateModal.classList.remove("flex"); };
+    document.getElementById("openEmirateBtn").onclick = openEmirate;
+    document.getElementById("sideMenuEmirateBtn").onclick = () => { document.getElementById("sideMenuDrawer").classList.add("hidden"); openEmirate(); };
+    document.getElementById("closeEmirateBtn").onclick = closeEmirate;
+    document.getElementById("saveEmirateBtn").onclick = () => {
+      selectedEmirate = document.getElementById("emiratePickerSelect").value;
+      localStorage.setItem("skc_emirate", selectedEmirate);
+      document.getElementById("headerEmirateDisplay").textContent = `${selectedEmirate}, UAE`;
+      document.getElementById("custEmirate").value = selectedEmirate;
+      closeEmirate();
+      showToast(`Delivery location set to ${selectedEmirate}`);
     };
 
-    ["searchInput", "searchInputMobile"].forEach(id => {
-      document.getElementById(id).addEventListener("input", (e) => {
-        searchTerm = e.target.value.trim().toLowerCase();
-        renderProducts();
-      });
+    // Side Menu
+    const sideMenu = document.getElementById("sideMenuDrawer");
+    document.getElementById("openSideMenuBtn").onclick = () => sideMenu.classList.remove("hidden");
+    document.getElementById("closeSideMenuBtn").onclick = () => sideMenu.classList.add("hidden");
+    sideMenu.onclick = (e) => { if (e.target === sideMenu) sideMenu.classList.add("hidden"); };
+
+    // Size Guide
+    const sizeGuideModal = document.getElementById("sizeGuideModal");
+    const openSizeGuide = () => { sizeGuideModal.classList.remove("hidden"); sizeGuideModal.classList.add("flex"); };
+    ["navSizeGuideBtn", "ftSizeGuideBtn", "qvSizeGuideLink", "sideMenuSizeBtn"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.onclick = () => { sideMenu.classList.add("hidden"); openSizeGuide(); };
     });
+    document.getElementById("closeSizeGuideBtn").onclick = () => { sizeGuideModal.classList.add("hidden"); sizeGuideModal.classList.remove("flex"); };
+
+    // My Recent Orders Modal
+    const myOrdersModal = document.getElementById("myOrdersModal");
+    function openMyOrders() {
+      const t = TRANSLATIONS[currentLang];
+      const list = document.getElementById("myOrdersList");
+      if (myOrders.length === 0) {
+        list.innerHTML = `<div class="text-center py-8 text-slate-400">${t.noOrdersYet}</div>`;
+      } else {
+        list.innerHTML = myOrders.map(o => `
+          <div class="border border-slate-200 rounded-lg p-3 space-y-1.5 bg-slate-50">
+            <div class="flex justify-between font-bold text-slate-900">
+              <span>${escapeHtml(o.orderId)}</span>
+              <span class="text-amzDeal">AED ${Number(o.total).toFixed(2)}</span>
+            </div>
+            <div class="text-[11px] text-slate-500">${escapeHtml(o.date)} • ${escapeHtml(o.emirate)} • ${escapeHtml(o.paymentMethod)}</div>
+            <ul class="list-disc pl-4 text-slate-700">${(o.items || []).map(i => `<li>${escapeHtml(i.name)} × ${i.qty}</li>`).join("")}</ul>
+            <a href="https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(`Hi, I want to check the status of my order ${o.orderId}.`)}" target="_blank" class="inline-block mt-1 bg-[#25D366] text-white font-bold px-3 py-1 rounded text-[11px]">Track on WhatsApp</a>
+          </div>
+        `).join("");
+      }
+      myOrdersModal.classList.remove("hidden");
+      myOrdersModal.classList.add("flex");
+    }
+    ["openMyOrdersBtn", "navMyOrdersMobile", "ftOrdersBtn", "sideMenuOrdersBtn"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.onclick = () => { sideMenu.classList.add("hidden"); openMyOrders(); };
+    });
+    document.getElementById("closeMyOrdersBtn").onclick = () => { myOrdersModal.classList.add("hidden"); myOrdersModal.classList.remove("flex"); };
+
+    // Search, Sort, Filters
+    function triggerSearch(val) {
+      searchTerm = val.trim().toLowerCase();
+      renderProducts();
+      document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+    }
+    document.getElementById("searchCategorySelect").onchange = (e) => { activeCategory = e.target.value; renderCategories(); renderProducts(); };
+    document.getElementById("searchInput").addEventListener("input", (e) => { searchTerm = e.target.value.trim().toLowerCase(); renderProducts(); });
+    document.getElementById("searchInputMobile").addEventListener("input", (e) => { searchTerm = e.target.value.trim().toLowerCase(); renderProducts(); });
+    document.getElementById("searchBtn").onclick = () => triggerSearch(document.getElementById("searchInput").value);
+    document.getElementById("searchBtnMobile").onclick = () => triggerSearch(document.getElementById("searchInputMobile").value);
     document.getElementById("sortSelect").onchange = (e) => { sortBy = e.target.value; renderProducts(); };
+    document.querySelectorAll('input[name="priceRange"]').forEach(r => r.onchange = (e) => { priceRange = e.target.value; renderProducts(); });
+    document.getElementById("dealsOnlyCheck").onchange = (e) => { dealsOnly = e.target.checked; renderProducts(); };
+    document.getElementById("mobileDealsToggle").onclick = () => {
+      dealsOnly = !dealsOnly;
+      document.getElementById("dealsOnlyCheck").checked = dealsOnly;
+      document.getElementById("mobileDealsToggle").classList.toggle("bg-amzDeal", dealsOnly);
+      document.getElementById("mobileDealsToggle").classList.toggle("text-white", dealsOnly);
+      renderProducts();
+    };
+    ["navDealsBtn", "seeAllDealsBtn", "ftDealsBtn"].forEach(id => {
+      document.getElementById(id).onclick = () => {
+        dealsOnly = true; document.getElementById("dealsOnlyCheck").checked = true;
+        renderProducts();
+        document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+      };
+    });
+    document.getElementById("clearFiltersBtn").onclick = () => {
+      activeCategory = "All"; searchTerm = ""; priceRange = "all"; dealsOnly = false;
+      document.getElementById("searchInput").value = "";
+      document.getElementById("searchInputMobile").value = "";
+      document.getElementById("dealsOnlyCheck").checked = false;
+      document.querySelector('input[name="priceRange"][value="all"]').checked = true;
+      renderCategories(); renderProducts();
+    };
 
     // Submit Order
     document.getElementById("checkoutForm").onsubmit = async (e) => {
       e.preventDefault();
-      const t = TRANSLATIONS[currentLang];
       const btn = document.getElementById("placeOrderBtn");
       btn.disabled = true;
-      btn.textContent = t.placing;
+      btn.textContent = "Processing...";
 
       const selectedPayment = document.querySelector('input[name="paymentMethod"]:checked').value;
-      const { subtotal, deliveryFee, total } = getCartTotals();
-      const orderId = "ORD-" + Date.now().toString().slice(-6);
+      const { subtotal, discount, deliveryFee, total } = getCartTotals();
+      const orderId = "SKC-" + Date.now().toString().slice(-6);
+      const orderItems = cart.map(i => ({
+        id: i.id,
+        name: i.size ? `${i.name} (Size ${i.size})` : i.name,
+        size: i.size || "",
+        price: i.price,
+        qty: i.qty
+      }));
+
       const orderData = {
         orderId,
         customerName: document.getElementById("custName").value.trim(),
@@ -1189,13 +1553,9 @@
         emirate: document.getElementById("custEmirate").value,
         address: document.getElementById("custAddress").value.trim(),
         paymentMethod: selectedPayment,
-        items: cart.map(i => ({
-          id: i.id,
-          name: `${i.name} (Size EU ${i.size})`,
-          size: i.size,
-          price: i.price,
-          qty: i.qty
-        })),
+        coupon: appliedCoupon ? appliedCoupon.code : "",
+        discount,
+        items: orderItems,
         subtotal,
         deliveryFee,
         total,
@@ -1206,21 +1566,27 @@
       try {
         await addDoc(collection(db, "orders"), orderData);
 
-        const itemLines = orderData.items.map(i => `- ${i.name} x${i.qty} (AED ${(i.price * i.qty).toFixed(2)})`).join("\n");
-        const waText = `New Footwear Order ${orderId}\nName: ${orderData.customerName}\nPhone: ${orderData.phone}\nEmirate: ${orderData.emirate}\nAddress: ${orderData.address}\nPayment: ${orderData.paymentMethod}\n\nItems:\n${itemLines}\n\nTotal: AED ${total.toFixed(2)}`;
+        // Save in local device for "Returns & Orders"
+        myOrders.unshift({ orderId, date: new Date().toLocaleDateString(), emirate: orderData.emirate, paymentMethod: selectedPayment, items: orderItems, total });
+        localStorage.setItem("skc_my_orders", JSON.stringify(myOrders.slice(0, 15)));
+
+        const itemLines = orderItems.map(i => `- ${i.name} x${i.qty} (AED ${(i.price * i.qty).toFixed(2)})`).join("\n");
+        const couponText = appliedCoupon ? `\nPromo Code: ${appliedCoupon.code} (-AED ${discount.toFixed(2)})` : "";
+        const waText = `New Order ${orderId}\nName: ${orderData.customerName}\nPhone: ${orderData.phone}\nEmirate: ${orderData.emirate}\nAddress: ${orderData.address}\nPayment: ${selectedPayment}${couponText}\n\nItems:\n${itemLines}\n\nTotal: AED ${total.toFixed(2)}`;
 
         document.getElementById("successOrderId").textContent = orderId;
         document.getElementById("successWaLink").href = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(waText)}`;
-
-        const payLinkBtn = document.getElementById("successPayLink");
-        if (orderData.paymentMethod.includes("Online") && STORE_CONFIG.paymentLink) {
-          payLinkBtn.href = STORE_CONFIG.paymentLink;
-          payLinkBtn.classList.remove("hidden");
+        const payBtn = document.getElementById("successPayLink");
+        if (selectedPayment.includes("Online") && STORE_CONFIG.paymentLink) {
+          payBtn.href = STORE_CONFIG.paymentLink;
+          payBtn.classList.remove("hidden");
         } else {
-          payLinkBtn.classList.add("hidden");
+          payBtn.classList.add("hidden");
         }
 
-        cart = [];
+        cart = []; appliedCoupon = null;
+        document.getElementById("couponInput").value = "";
+        document.getElementById("couponStatus").classList.add("hidden");
         saveCart();
         document.getElementById("checkoutForm").reset();
         document.getElementById("bankInfoBox").classList.add("hidden");
@@ -1230,9 +1596,30 @@
         alert("Order failed: " + err.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = t.confirmOrder;
+        btn.textContent = TRANSLATIONS[currentLang].placeOrder;
       }
     };
+
+    // Language Switcher
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem("skc_amz_lang", lang);
+      const t = TRANSLATIONS[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.getElementById("langLabel").textContent = t.langLabel;
+      document.getElementById("searchInput").placeholder = t.searchPh;
+      document.getElementById("searchInputMobile").placeholder = t.searchPh;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.dataset.i18n;
+        if (t[k]) el.textContent = t[k];
+      });
+      const waGreet = lang === "ar" ? "مرحباً، أحتاج مساعدة بخصوص التسوق من متجر SKC.ae." : "Hello, I need help shopping at SKC.ae.";
+      document.getElementById("floatingWaBtn").href = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(waGreet)}`;
+      renderAllViews();
+      renderCart();
+    }
+    document.getElementById("langToggleBtn").onclick = () => applyLanguage(currentLang === "en" ? "ar" : "en");
 
     // Policies
     const policyModal = document.getElementById("policyModal");
