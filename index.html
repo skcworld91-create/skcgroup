@@ -1,1806 +1,487 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Emirates Luxe — UAE Online Store</title>
-  <meta name="description" content="Curated Luxury Perfumes, Electronics, Watches & Lifestyle delivered across all 7 Emirates in the UAE. Cash on Delivery & Secure Online Payment available." />
-
-  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
+  <title>SKC GROUP — UAE Online Store</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              dark: '#0f172a',
-              emerald: '#065f46',
-              gold: '#d97706',
-              cream: '#fafaf9',
-            }
-          }
-        }
-      }
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  </style>
 </head>
-<body class="bg-stone-50 text-slate-800 font-sans antialiased overflow-x-hidden selection:bg-emerald-800 selection:text-white">
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
 
-  <!-- ==================== STICKY TOP ANNOUNCEMENT BAR ==================== -->
-  <div class="bg-slate-950 text-amber-200 text-xs sm:text-sm py-2.5 px-4 text-center font-medium tracking-wide border-b border-slate-800">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-      <span id="announcementText">Free UAE Delivery on orders above AED 150</span>
-      <span class="hidden sm:inline text-slate-600">|</span>
-      <span class="text-emerald-400">Cash on Delivery Across All 7 Emirates</span>
-    </div>
+  <!-- Top Bar -->
+  <div class="bg-emerald-900 text-emerald-50 text-xs py-2 px-4 text-center">
+    Free UAE Delivery on orders above <span id="freeShipBanner">AED 150</span> • Cash on Delivery Available
   </div>
 
-  <!-- ==================== STICKY NAVIGATION HEADER ==================== -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 sm:h-20 gap-3 sm:gap-6">
-
-        <!-- Brand Logo & Store Name -->
-        <a href="#" class="flex items-center gap-2.5 shrink-0 group">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-900 via-emerald-950 to-emerald-800 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
-            <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />
-            </svg>
-          </div>
-          <div>
-            <span id="headerStoreName" class="block font-display font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 leading-none">Emirates Luxe</span>
-            <span class="block text-[11px] text-emerald-700 font-semibold tracking-widest uppercase mt-0.5">UAE Official Store</span>
-          </div>
-        </a>
-
-        <!-- Desktop Search Bar -->
-        <div class="hidden md:flex flex-1 max-w-lg relative">
-          <svg class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-          <input
-            type="text"
-            id="searchInputDesktop"
-            placeholder="Search Oud, watches, earbuds, gifts..."
-            class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-slate-100/90 border border-slate-200 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15 transition-all"
-          />
-        </div>
-
-        <!-- Right Action Buttons -->
-        <div class="flex items-center gap-2 sm:gap-3">
-          <a href="#productsSection" class="hidden lg:inline-flex items-center px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors">
-            Shop
-          </a>
-          <button onclick="openPolicyModal('contact')" class="hidden sm:inline-flex items-center px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors">
-            Contact
-          </button>
-
-          <!-- Cart Trigger Button -->
-          <button
-            onclick="openCartDrawer()"
-            aria-label="Open shopping cart"
-            class="relative inline-flex items-center gap-2.5 bg-slate-900 hover:bg-emerald-900 text-white px-4 py-2.5 rounded-xl font-semibold text-sm shadow-sm transition-all active:scale-95"
-          >
-            <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-            </svg>
-            <span class="hidden sm:inline">Cart</span>
-            <span id="headerCartCount" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold">0</span>
-          </button>
-        </div>
+  <!-- Header -->
+  <header class="bg-white border-b sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <a href="#" class="font-bold text-xl tracking-tight text-emerald-900" id="headerStoreName">SKC GROUP</a>
+      <div class="flex-1 max-w-md hidden sm:block">
+        <input id="searchInput" type="text" placeholder="Search products..."
+          class="w-full bg-slate-100 rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
       </div>
-
-      <!-- Mobile Search Bar -->
-      <div class="md:hidden pb-3">
-        <div class="relative">
-          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-          <input
-            type="text"
-            id="searchInputMobile"
-            placeholder="Search products in UAE..."
-            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15 transition-all"
-          />
-        </div>
-      </div>
+      <button id="openCartBtn" class="relative bg-emerald-800 hover:bg-emerald-900 text-white px-4 py-2 rounded-full text-sm font-medium flex items-center gap-2">
+        <span>Cart</span>
+        <span id="cartCount" class="bg-amber-400 text-slate-900 font-bold text-xs px-2 py-0.5 rounded-full">0</span>
+      </button>
+    </div>
+    <div class="px-4 pb-3 sm:hidden">
+      <input id="searchInputMobile" type="text" placeholder="Search products..."
+        class="w-full bg-slate-100 rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
     </div>
   </header>
 
-  <!-- ==================== HERO BANNER ==================== -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-4">
-    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 text-white shadow-xl border border-slate-800">
-      <!-- Subtle Decorative Accents -->
-      <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-amber-500/10 blur-3xl pointer-events-none"></div>
-      <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none"></div>
-
-      <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center p-6 sm:p-10 lg:p-14">
-        <div class="lg:col-span-7 space-y-5">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-amber-300 text-xs font-semibold tracking-wider uppercase">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            Fast Delivery • Dubai, Abu Dhabi, Sharjah & All Emirates
-          </div>
-
-          <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white">
-            Everyday Luxury, Delivered <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-amber-500">Across the UAE</span>
-          </h1>
-
-          <p id="heroTagline" class="text-slate-300 text-sm sm:text-base lg:text-lg max-w-xl leading-relaxed">
-            Discover handpicked Royal Oud perfumes, smart tech gadgets, luxury timepieces, and Arabian home essentials at honest AED prices.
-          </p>
-
-          <div class="flex flex-wrap items-center gap-3 pt-2">
-            <a
-              href="#productsSection"
-              class="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-amber-500/20 transition-all active:scale-95 text-sm sm:text-base"
-            >
-              Shop Now
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-              </svg>
-            </a>
-            <button
-              onclick="openDirectWhatsApp()"
-              class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold px-6 py-3.5 rounded-xl transition-all active:scale-95 text-sm sm:text-base"
-            >
-              <svg class="w-5 h-5 text-emerald-400" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.125 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.109-1.344-5.141-4.5-5.297-4.703-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.313.625-.391.828-.391.203 0 .422.016.609.016.188 0 .453-.078.703.531.266.625.891 2.172.969 2.328.078.156.125.344.031.547-.094.203-.156.328-.313.5-.156.172-.328.391-.469.516-.156.156-.313.328-.141.641.172.313.781 1.297 1.688 2.094 1.156 1.031 2.141 1.359 2.453 1.516.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.406-.266.688-.156.281.109 1.781.844 2.094 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
-              </svg>
-              Order on WhatsApp
-            </button>
-          </div>
-        </div>
-
-        <!-- Hero Right Showcase Card -->
-        <div class="lg:col-span-5">
-          <div class="grid grid-cols-2 gap-3 sm:gap-4">
-            <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 space-y-2">
-              <div class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
-              </div>
-              <p class="font-display font-bold text-white text-sm sm:text-base">Cash on Delivery</p>
-              <p class="text-xs text-slate-300 leading-relaxed">Inspect and pay safely at your doorstep anywhere in UAE.</p>
-            </div>
-            <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 space-y-2">
-              <div class="w-10 h-10 rounded-xl bg-emerald-400/20 text-emerald-300 flex items-center justify-center">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
-              </div>
-              <p class="font-display font-bold text-white text-sm sm:text-base">1-2 Day Delivery</p>
-              <p class="text-xs text-slate-300 leading-relaxed">Express courier dispatch across all 7 Emirates.</p>
-            </div>
-            <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 space-y-2">
-              <div class="w-10 h-10 rounded-xl bg-sky-400/20 text-sky-300 flex items-center justify-center">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
-                </svg>
-              </div>
-              <p class="font-display font-bold text-white text-sm sm:text-base">Apple Pay & Cards</p>
-              <p class="text-xs text-slate-300 leading-relaxed">Instant online checkout via Ziina, Stripe & UAE Bank IBAN.</p>
-            </div>
-            <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 space-y-2">
-              <div class="w-10 h-10 rounded-xl bg-rose-400/20 text-rose-300 flex items-center justify-center">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                </svg>
-              </div>
-              <p class="font-display font-bold text-white text-sm sm:text-base">7-Day Easy Return</p>
-              <p class="text-xs text-slate-300 leading-relaxed">Hassle-free exchange & WhatsApp customer support.</p>
-            </div>
-          </div>
-        </div>
-      </div>
+  <!-- Hero -->
+  <section class="bg-gradient-to-r from-emerald-900 to-teal-800 text-white py-10 px-4">
+    <div class="max-w-6xl mx-auto">
+      <span class="inline-block bg-white/15 text-xs font-medium px-3 py-1 rounded-full mb-3">Fast Delivery Across All 7 Emirates</span>
+      <h1 class="text-3xl sm:text-4xl font-bold mb-2">Quality Products Delivered to Your Doorstep</h1>
+      <p class="text-emerald-100 text-sm sm:text-base max-w-xl">Shop with confidence across Dubai, Sharjah, Ajman, Abu Dhabi and all UAE Emirates. Pay via COD, Card, or Bank Transfer.</p>
     </div>
   </section>
 
-  <!-- ==================== PRODUCTS CATALOG SECTION ==================== -->
-  <main id="productsSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-
-    <!-- Section Header + Category Pills + Sort -->
-    <div class="flex flex-col gap-5 mb-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Curated Collection</span>
-          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Featured UAE Products</h2>
-        </div>
-
-        <!-- Sort Dropdown & Results Count -->
-        <div class="flex items-center justify-between sm:justify-end gap-3">
-          <span id="productCountLabel" class="text-xs sm:text-sm text-slate-500 font-medium">Showing 8 products</span>
-          <select
-            id="sortSelect"
-            aria-label="Sort products"
-            class="bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-700 shadow-sm focus:outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15 cursor-pointer"
-          >
-            <option value="featured">Sort: Featured</option>
-            <option value="price-asc">Price: Low to High</option>
-            <option value="price-desc">Price: High to Low</option>
-            <option value="rating-desc">Top Rated</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- Category Filter Pills -->
-      <div id="categoryFilterBar" class="flex items-center gap-2 overflow-x-auto pb-1">
-        <!-- Rendered dynamically via JavaScript -->
-      </div>
-    </div>
-
-    <!-- Product Cards Grid -->
-    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-      <!-- Rendered dynamically via JavaScript -->
-    </div>
-
-    <!-- Empty Filter State -->
-    <div id="emptyState" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-slate-200/80 shadow-sm">
-      <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-100 flex items-center justify-center text-slate-400 mb-4">
-        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
-        </svg>
-      </div>
-      <h3 class="font-display text-lg font-bold text-slate-900">No matching products found</h3>
-      <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">Try searching with a different keyword or reset the category filters to explore our full UAE collection.</p>
-      <button onclick="resetFilters()" class="mt-5 inline-flex items-center gap-2 bg-slate-900 hover:bg-emerald-900 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition-colors">
-        Reset Filters
-      </button>
-    </div>
+  <!-- Main Content -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-8 flex-1">
+    <div id="categoryBar" class="flex gap-2 overflow-x-auto pb-4 mb-4"></div>
+    <div id="productsStatus" class="text-center py-12 text-slate-500">Loading products...</div>
+    <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6"></div>
   </main>
 
-  <!-- ==================== TRUST & COMPLIANCE FOOTER ==================== -->
-  <footer class="bg-slate-950 text-slate-300 border-t border-slate-800 mt-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
-
-        <!-- Column 1: Store Info -->
-        <div class="space-y-4">
-          <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-emerald-900 flex items-center justify-center">
-              <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
-              </svg>
-            </div>
-            <span id="footerStoreName" class="font-display font-extrabold text-xl text-white">Emirates Luxe</span>
-          </div>
-          <p class="text-sm text-slate-400 leading-relaxed">
-            Your trusted UAE online destination for authentic Oud perfumes, smart electronics, watches, and home essentials with express delivery across all 7 Emirates.
-          </p>
-          <div class="text-xs text-slate-400 space-y-1">
-            <p id="footerLocation">Dubai & Ajman, United Arab Emirates</p>
-            <p id="footerEmail">support@emiratesluxe.ae</p>
-          </div>
-        </div>
-
-        <!-- Column 2: Shop Categories -->
-        <div>
-          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Categories</h4>
-          <ul class="space-y-2.5 text-sm">
-            <li><button onclick="selectCategoryAndScroll('Perfumes & Oud')" class="hover:text-amber-300 transition-colors">Perfumes & Oud</button></li>
-            <li><button onclick="selectCategoryAndScroll('Electronics')" class="hover:text-amber-300 transition-colors">Electronics</button></li>
-            <li><button onclick="selectCategoryAndScroll('Watches')" class="hover:text-amber-300 transition-colors">Watches</button></li>
-            <li><button onclick="selectCategoryAndScroll('Home & Lifestyle')" class="hover:text-amber-300 transition-colors">Home & Lifestyle</button></li>
-          </ul>
-        </div>
-
-        <!-- Column 3: Payment Gateway Compliance & Policies -->
-        <div>
-          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Policies & Support</h4>
-          <ul class="space-y-2.5 text-sm">
-            <li><button onclick="openPolicyModal('privacy')" class="hover:text-amber-300 transition-colors">Privacy Policy</button></li>
-            <li><button onclick="openPolicyModal('refund')" class="hover:text-amber-300 transition-colors">Return & Refund Policy</button></li>
-            <li><button onclick="openPolicyModal('terms')" class="hover:text-amber-300 transition-colors">Terms & Conditions</button></li>
-            <li><button onclick="openPolicyModal('contact')" class="hover:text-amber-300 transition-colors">Contact Us</button></li>
-          </ul>
-        </div>
-
-        <!-- Column 4: UAE Delivery & Payment Badges -->
-        <div class="space-y-4">
-          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider">Accepted Payments</h4>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-bold text-white tracking-wider">VISA</span>
-            <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-bold text-amber-300 tracking-wider">Mastercard</span>
-            <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-bold text-white tracking-wider">Apple Pay</span>
-            <span class="px-3 py-1.5 rounded-lg bg-emerald-950 border border-emerald-800 text-xs font-bold text-emerald-300">Cash on Delivery</span>
-            <span class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-bold text-slate-300">UAE Bank IBAN</span>
-          </div>
-          <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 text-xs text-slate-400 leading-relaxed">
-            <span class="text-emerald-400 font-semibold block mb-0.5">All 7 Emirates Covered</span>
-            Dubai • Abu Dhabi • Sharjah • Ajman • RAK • Fujairah • UAQ
-          </div>
-        </div>
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300 py-8 px-4 mt-12">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-sm">
+      <div>
+        <div class="font-bold text-white text-base" id="footerStoreName">SKC GROUP</div>
+        <p class="text-xs text-slate-400 mt-1">United Arab Emirates • All prices in AED</p>
       </div>
-
-      <!-- Bottom Copyright -->
-      <div class="border-t border-slate-800/80 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-        <p>&copy; <span id="copyrightYear">2026</span> <span id="copyrightStoreName">Emirates Luxe</span>. All rights reserved. Prices in AED.</p>
-        <p>Secure SSL Checkout • UAE Customer Support via WhatsApp</p>
+      <div class="flex flex-wrap gap-4 text-xs">
+        <button data-policy="privacy" class="hover:text-white underline">Privacy Policy</button>
+        <button data-policy="refund" class="hover:text-white underline">Return & Refund Policy</button>
+        <button data-policy="terms" class="hover:text-white underline">Terms & Conditions</button>
+        <button data-policy="contact" class="hover:text-white underline">Contact Us</button>
       </div>
     </div>
   </footer>
 
-  <!-- ==================== FLOATING WHATSAPP CHAT BUTTON ==================== -->
-  <button
-    onclick="openDirectWhatsApp()"
-    aria-label="Chat with us on WhatsApp"
-    class="fixed bottom-5 right-5 z-40 group flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-3.5 rounded-full shadow-2xl shadow-emerald-900/40 transition-all hover:scale-105 active:scale-95"
-  >
-    <span class="relative flex h-3 w-3">
-      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-200 opacity-75"></span>
-      <span class="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
-    </span>
-    <svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24">
-      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.125 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.109-1.344-5.141-4.5-5.297-4.703-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.313.625-.391.828-.391.203 0 .422.016.609.016.188 0 .453-.078.703.531.266.625.891 2.172.969 2.328.078.156.125.344.031.547-.094.203-.156.328-.313.5-.156.172-.328.391-.469.516-.156.156-.313.328-.141.641.172.313.781 1.297 1.688 2.094 1.156 1.031 2.141 1.359 2.453 1.516.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.406-.266.688-.156.281.109 1.781.844 2.094 1 .313.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
-    </svg>
-    <span class="hidden sm:inline font-bold text-sm pr-1">WhatsApp Help</span>
-  </button>
+  <!-- Floating WhatsApp Button -->
+  <a id="floatingWaBtn" target="_blank" rel="noopener"
+    class="fixed bottom-5 right-5 z-30 bg-green-600 hover:bg-green-700 text-white px-4 py-3 rounded-full shadow-lg text-sm font-semibold flex items-center gap-2">
+    WhatsApp
+  </a>
 
-  <!-- ==================== SLIDE-OVER SHOPPING CART DRAWER ==================== -->
-  <div id="cartDrawerWrapper" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label="Shopping Cart">
-    <!-- Overlay -->
-    <div onclick="closeCartDrawer()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity"></div>
+  <!-- Cart Drawer -->
+  <div id="cartDrawer" class="fixed inset-0 bg-black/50 z-40 hidden justify-end">
+    <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
+      <div class="p-4 border-b flex justify-between items-center">
+        <h2 class="font-bold text-lg">Your Cart</h2>
+        <button id="closeCartBtn" class="text-slate-500 hover:text-slate-900 text-2xl leading-none">&times;</button>
+      </div>
+      <div class="px-4 py-2 bg-emerald-50 text-xs text-emerald-900 border-b" id="freeDeliveryProgress"></div>
+      <div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+      <div class="p-4 border-t bg-slate-50 space-y-2 text-sm">
+        <div class="flex justify-between"><span>Subtotal</span><span id="cartSubtotal">AED 0</span></div>
+        <div class="flex justify-between"><span>UAE Delivery</span><span id="cartDelivery">AED 0</span></div>
+        <div class="flex justify-between font-bold text-base pt-2 border-t"><span>Total</span><span id="cartTotal">AED 0</span></div>
+        <button id="proceedCheckoutBtn" class="w-full mt-3 bg-emerald-800 hover:bg-emerald-900 text-white py-3 rounded-xl font-semibold disabled:opacity-50">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+  </div>
 
-    <!-- Drawer Panel -->
-    <div id="cartDrawerPanel" class="fixed inset-y-0 right-0 w-full max-w-md bg-white shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300 ease-out">
-      <!-- Drawer Header -->
-      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+  <!-- Checkout Modal -->
+  <div id="checkoutModal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="font-bold text-xl">Complete Your Order</h2>
+        <button id="closeCheckoutBtn" class="text-slate-500 hover:text-slate-900 text-2xl">&times;</button>
+      </div>
+
+      <form id="checkoutForm" class="space-y-3 text-sm">
         <div>
-          <h3 class="font-display font-extrabold text-lg text-slate-900">Your Shopping Cart</h3>
-          <p id="cartDrawerSubtitle" class="text-xs text-slate-500">0 items selected</p>
+          <label class="block font-medium mb-1">Full Name *</label>
+          <input id="custName" required type="text" placeholder="Enter your name" class="w-full border rounded-lg px-3 py-2" />
         </div>
-        <button onclick="closeCartDrawer()" aria-label="Close cart" class="p-2 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-200/70 transition-colors">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- Free UAE Shipping Progress Bar -->
-      <div id="freeShippingBox" class="px-5 py-3.5 bg-emerald-50/70 border-b border-emerald-100">
-        <p id="freeShippingText" class="text-xs font-semibold text-emerald-900 mb-2">
-          Add AED 150 more to unlock FREE UAE Delivery!
-        </p>
-        <div class="w-full h-2 bg-emerald-200/70 rounded-full overflow-hidden">
-          <div id="freeShippingBar" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width: 0%"></div>
-        </div>
-      </div>
-
-      <!-- Cart Items List -->
-      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4">
-        <!-- Rendered dynamically via JavaScript -->
-      </div>
-
-      <!-- Cart Totals & Checkout Footer -->
-      <div id="cartFooter" class="p-5 border-t border-slate-200 bg-slate-50 space-y-3">
-        <div class="space-y-1.5 text-sm">
-          <div class="flex justify-between text-slate-600">
-            <span>Subtotal</span>
-            <span id="cartSubtotal" class="font-semibold text-slate-900">AED 0.00</span>
-          </div>
-          <div class="flex justify-between text-slate-600">
-            <span>UAE Delivery</span>
-            <span id="cartShipping" class="font-semibold text-slate-900">AED 15.00</span>
-          </div>
-          <div class="flex justify-between text-base font-extrabold text-slate-900 pt-2 border-t border-slate-200">
-            <span>Grand Total</span>
-            <span id="cartGrandTotal" class="text-emerald-800">AED 0.00</span>
-          </div>
-        </div>
-
-        <button
-          onclick="openCheckoutModal()"
-          class="w-full py-3.5 px-5 rounded-xl bg-slate-900 hover:bg-emerald-900 text-white font-bold text-sm shadow-lg transition-all active:scale-[0.98] flex items-center justify-center gap-2"
-        >
-          <span>Proceed to Checkout</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-          </svg>
-        </button>
-
-        <button
-          onclick="clearCart()"
-          class="w-full py-2 text-xs font-semibold text-slate-400 hover:text-rose-600 transition-colors"
-        >
-          Clear Cart
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== PRODUCT QUICK VIEW MODAL ==================== -->
-  <div id="quickViewModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true">
-    <div onclick="closeQuickView()" class="fixed inset-0 bg-slate-950/65 backdrop-blur-sm"></div>
-    <div class="relative z-10 w-full max-w-3xl bg-white rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
-      <button onclick="closeQuickView()" aria-label="Close quick view" class="absolute top-4 right-4 z-20 p-2 rounded-full bg-white/90 hover:bg-slate-100 text-slate-700 shadow-md transition-colors">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
-      <div id="quickViewContent" class="overflow-y-auto grid grid-cols-1 md:grid-cols-2">
-        <!-- Rendered dynamically via JavaScript -->
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== UAE CHECKOUT MODAL ==================== -->
-  <div id="checkoutModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true">
-    <div onclick="closeCheckoutModal()" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm"></div>
-
-    <div class="relative z-10 w-full max-w-2xl bg-white rounded-3xl shadow-2xl overflow-hidden max-h-[94vh] flex flex-col">
-      <!-- Modal Header -->
-      <div class="px-5 sm:px-6 py-4 bg-slate-900 text-white flex items-center justify-between shrink-0">
         <div>
-          <h3 id="checkoutModalTitle" class="font-display font-extrabold text-lg">UAE Express Checkout</h3>
-          <p class="text-xs text-slate-300">Fast delivery across all 7 Emirates • Secure options</p>
+          <label class="block font-medium mb-1">UAE Mobile / WhatsApp Number *</label>
+          <input id="custPhone" required type="tel" placeholder="050 123 4567" class="w-full border rounded-lg px-3 py-2" />
         </div>
-        <button onclick="closeCheckoutModal()" aria-label="Close checkout" class="p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+        <div>
+          <label class="block font-medium mb-1">Emirate *</label>
+          <select id="custEmirate" required class="w-full border rounded-lg px-3 py-2 bg-white">
+            <option value="Dubai">Dubai</option>
+            <option value="Sharjah">Sharjah</option>
+            <option value="Ajman">Ajman</option>
+            <option value="Abu Dhabi">Abu Dhabi</option>
+            <option value="Ras Al Khaimah">Ras Al Khaimah</option>
+            <option value="Fujairah">Fujairah</option>
+            <option value="Umm Al Quwain">Umm Al Quwain</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-medium mb-1">Delivery Address (Area, Building, Flat/Villa) *</label>
+          <textarea id="custAddress" required rows="2" placeholder="Al Rawda 3, Villa 12..." class="w-full border rounded-lg px-3 py-2"></textarea>
+        </div>
+        <div>
+          <label class="block font-medium mb-1">Payment Method *</label>
+          <select id="custPayment" class="w-full border rounded-lg px-3 py-2 bg-white">
+            <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
+            <option value="Online Payment (Card / Apple Pay)">Online Payment (Card / Apple Pay)</option>
+            <option value="UAE Bank Transfer">UAE Bank Transfer</option>
+          </select>
+        </div>
+
+        <!-- Bank Info Box -->
+        <div id="bankInfoBox" class="hidden bg-slate-100 p-3 rounded-lg text-xs space-y-1">
+          <div class="font-semibold">Bank Transfer Details:</div>
+          <div>Bank: <span id="bankNameDisplay"></span></div>
+          <div class="flex items-center justify-between gap-2">
+            <span>IBAN: <strong id="ibanDisplay"></strong></span>
+            <button type="button" id="copyIbanBtn" class="bg-slate-800 text-white px-2 py-1 rounded text-xs">Copy IBAN</button>
+          </div>
+        </div>
+
+        <div class="bg-emerald-50 p-3 rounded-lg flex justify-between font-bold text-emerald-950">
+          <span>Total Payable</span>
+          <span id="checkoutTotalDisplay">AED 0</span>
+        </div>
+
+        <button id="placeOrderBtn" type="submit" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white py-3 rounded-xl font-semibold">
+          Confirm Order
         </button>
-      </div>
-
-      <!-- Checkout Scrollable Body -->
-      <div class="overflow-y-auto p-5 sm:p-6 space-y-6">
-
-        <!-- VIEW 1: CHECKOUT FORM -->
-        <form id="checkoutFormView" onsubmit="handleCheckoutSubmit(event)" novalidate class="space-y-6">
-
-          <!-- Inline Order Summary Pill -->
-          <div class="p-4 rounded-2xl bg-stone-50 border border-slate-200 space-y-2">
-            <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-500">
-              <span>Order Summary</span>
-              <span id="checkoutItemCountBadge" class="text-emerald-700">0 items</span>
-            </div>
-            <div id="checkoutSummaryItems" class="space-y-1.5 text-sm text-slate-700 max-h-32 overflow-y-auto pr-1">
-              <!-- Populated dynamically -->
-            </div>
-            <div class="pt-2 border-t border-slate-200 flex items-center justify-between text-sm">
-              <span class="text-slate-600">UAE Delivery: <strong id="checkoutShippingLabel" class="text-slate-900">AED 15</strong></span>
-              <span class="text-base font-extrabold text-slate-900">Total: <span id="checkoutGrandTotalLabel" class="text-emerald-800">AED 0</span></span>
-            </div>
-          </div>
-
-          <!-- Form Error Banner (replaces alert()) -->
-          <div id="checkoutErrorBox" class="hidden p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-medium"></div>
-
-          <!-- Customer Details -->
-          <div class="space-y-4">
-            <h4 class="font-display font-bold text-slate-900 text-base flex items-center gap-2">
-              <span class="w-6 h-6 rounded-full bg-slate-900 text-white text-xs flex items-center justify-center">1</span>
-              Delivery Details (UAE)
-            </h4>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div>
-                <label for="custName" class="block text-xs font-semibold text-slate-700 mb-1.5">Full Name *</label>
-                <input type="text" id="custName" required placeholder="e.g. Ahmed Al Mansoori" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15" />
-              </div>
-
-              <div>
-                <label for="custPhone" class="block text-xs font-semibold text-slate-700 mb-1.5">Mobile / WhatsApp (+971) *</label>
-                <div class="flex">
-                  <span class="inline-flex items-center px-3 rounded-l-xl border border-r-0 border-slate-300 bg-slate-100 text-slate-600 text-sm font-semibold">+971</span>
-                  <input type="tel" id="custPhone" required placeholder="50 123 4567" class="w-full px-3.5 py-2.5 rounded-r-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15" />
-                </div>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div>
-                <label for="custEmirate" class="block text-xs font-semibold text-slate-700 mb-1.5">Emirate *</label>
-                <select id="custEmirate" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15">
-                  <option value="Dubai">Dubai</option>
-                  <option value="Abu Dhabi">Abu Dhabi</option>
-                  <option value="Sharjah">Sharjah</option>
-                  <option value="Ajman">Ajman</option>
-                  <option value="Ras Al Khaimah">Ras Al Khaimah</option>
-                  <option value="Fujairah">Fujairah</option>
-                  <option value="Umm Al Quwain">Umm Al Quwain</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="custArea" class="block text-xs font-semibold text-slate-700 mb-1.5">Area / Building / Villa *</label>
-                <input type="text" id="custArea" required placeholder="e.g. Al Barsha 1, Bldg 4, Flat 202" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15" />
-              </div>
-            </div>
-
-            <div>
-              <label for="custNotes" class="block text-xs font-semibold text-slate-700 mb-1.5">Order Notes (Optional)</label>
-              <input type="text" id="custNotes" placeholder="Preferred delivery time, gift wrap note, landmark..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15" />
-            </div>
-          </div>
-
-          <!-- Payment Method Selection -->
-          <div class="space-y-3">
-            <h4 class="font-display font-bold text-slate-900 text-base flex items-center gap-2">
-              <span class="w-6 h-6 rounded-full bg-slate-900 text-white text-xs flex items-center justify-center">2</span>
-              Select Payment Method
-            </h4>
-
-            <div class="space-y-2.5">
-              <!-- Option A: Cash on Delivery -->
-              <label class="block cursor-pointer">
-                <input type="radio" name="paymentMethod" value="COD" checked onchange="handlePaymentMethodChange()" class="peer sr-only" />
-                <div class="p-4 rounded-2xl border-2 border-slate-200 peer-checked:border-emerald-700 peer-checked:bg-emerald-50/40 transition-all flex items-start gap-3">
-                  <div class="w-5 h-5 mt-0.5 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0">
-                    <div class="w-2.5 h-2.5 rounded-full bg-emerald-700 opacity-0 peer-checked:opacity-100"></div>
-                  </div>
-                  <div class="flex-1">
-                    <div class="flex items-center justify-between gap-2">
-                      <span class="font-bold text-sm text-slate-900">Cash on Delivery (COD)</span>
-                      <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800">Most Popular</span>
-                    </div>
-                    <p class="text-xs text-slate-500 mt-1">Pay in cash when your order arrives at your doorstep. Instant confirmation via WhatsApp.</p>
-                  </div>
-                </div>
-              </label>
-
-              <!-- Option B: Online Card / Apple Pay (Ziina / Stripe) -->
-              <label class="block cursor-pointer">
-                <input type="radio" name="paymentMethod" value="ONLINE" onchange="handlePaymentMethodChange()" class="peer sr-only" />
-                <div class="p-4 rounded-2xl border-2 border-slate-200 peer-checked:border-emerald-700 peer-checked:bg-emerald-50/40 transition-all flex items-start gap-3">
-                  <div class="w-5 h-5 mt-0.5 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0">
-                    <div class="w-2.5 h-2.5 rounded-full bg-emerald-700 opacity-0 peer-checked:opacity-100"></div>
-                  </div>
-                  <div class="flex-1">
-                    <div class="flex items-center justify-between gap-2">
-                      <span class="font-bold text-sm text-slate-900">Online Card / Apple Pay</span>
-                      <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">Ziina / Stripe</span>
-                    </div>
-                    <p class="text-xs text-slate-500 mt-1">Pay securely online using Visa, Mastercard, or Apple Pay via our verified payment link, then confirm on WhatsApp.</p>
-                  </div>
-                </div>
-              </label>
-
-              <!-- Option C: UAE Bank Transfer -->
-              <label class="block cursor-pointer">
-                <input type="radio" name="paymentMethod" value="BANK" onchange="handlePaymentMethodChange()" class="peer sr-only" />
-                <div class="p-4 rounded-2xl border-2 border-slate-200 peer-checked:border-emerald-700 peer-checked:bg-emerald-50/40 transition-all flex items-start gap-3">
-                  <div class="w-5 h-5 mt-0.5 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0">
-                    <div class="w-2.5 h-2.5 rounded-full bg-emerald-700 opacity-0 peer-checked:opacity-100"></div>
-                  </div>
-                  <div class="flex-1">
-                    <div class="flex items-center justify-between gap-2">
-                      <span class="font-bold text-sm text-slate-900">UAE Bank Transfer (IBAN)</span>
-                      <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-200 text-slate-700">Zero Fee</span>
-                    </div>
-                    <p class="text-xs text-slate-500 mt-1">Transfer directly to our UAE bank account and share your receipt on WhatsApp for priority dispatch.</p>
-                  </div>
-                </div>
-              </label>
-            </div>
-
-            <!-- Live UAE Bank Transfer Details Box (Visible when BANK selected) -->
-            <div id="bankDetailsPreview" class="hidden p-4 rounded-2xl bg-slate-900 text-slate-100 space-y-2.5 text-xs sm:text-sm">
-              <div class="flex items-center justify-between">
-                <span class="text-amber-300 font-bold uppercase tracking-wider text-xs">UAE Bank Transfer Info</span>
-                <button type="button" onclick="copyBankIBAN()" class="px-3 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors">
-                  Copy IBAN
-                </button>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-slate-300">
-                <p>Bank: <strong id="cfgBankName" class="text-white"></strong></p>
-                <p>Account Name: <strong id="cfgAccountName" class="text-white"></strong></p>
-              </div>
-              <div class="p-2.5 rounded-xl bg-slate-800 border border-slate-700 font-mono text-xs sm:text-sm text-emerald-300 break-all">
-                IBAN: <span id="cfgBankIBAN"></span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Submit Checkout Button -->
-          <button
-            type="submit"
-            id="checkoutSubmitBtn"
-            class="w-full py-4 px-6 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm sm:text-base shadow-lg shadow-emerald-900/20 transition-all active:scale-[0.98]"
-          >
-            Place COD Order via WhatsApp
-          </button>
-        </form>
-
-        <!-- VIEW 2: ORDER CONFIRMATION SCREEN -->
-        <div id="orderConfirmationView" class="hidden text-center space-y-5 py-2">
-          <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center">
-            <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
-          </div>
-
-          <div>
-            <span class="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-mono text-xs font-bold mb-2">
-              Order ID: <span id="confirmOrderId"></span>
-            </span>
-            <h4 class="font-display text-2xl font-extrabold text-slate-900">Order Ready to Confirm!</h4>
-            <p id="confirmSubtitle" class="text-sm text-slate-600 mt-1 max-w-md mx-auto">
-              Complete the quick step below so our UAE fulfillment team dispatches your order right away.
-            </p>
-          </div>
-
-          <!-- Order Summary Box -->
-          <div id="confirmOrderDetailsBox" class="text-left p-4 rounded-2xl bg-stone-50 border border-slate-200 text-xs sm:text-sm space-y-1.5">
-            <!-- Populated dynamically -->
-          </div>
-
-          <!-- Dynamic Action Buttons (Payment Link / Copy IBAN / WhatsApp) -->
-          <div id="confirmActionButtons" class="space-y-3 pt-1">
-            <!-- Populated dynamically -->
-          </div>
-
-          <button
-            type="button"
-            onclick="finishAndContinueShopping()"
-            class="text-sm font-semibold text-slate-500 hover:text-slate-900 underline underline-offset-4 pt-2"
-          >
-            Continue Shopping
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== LEGAL / POLICY / CONTACT MODAL ==================== -->
-  <div id="policyModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true">
-    <div onclick="closePolicyModal()" class="fixed inset-0 bg-slate-950/65 backdrop-blur-sm"></div>
-    <div class="relative z-10 w-full max-w-2xl bg-white rounded-3xl shadow-2xl overflow-hidden max-h-[88vh] flex flex-col">
-      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
-        <h3 id="policyModalTitle" class="font-display font-extrabold text-lg text-slate-900">Policy</h3>
-        <button onclick="closePolicyModal()" aria-label="Close modal" class="p-2 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-200/70 transition-colors">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-      <div id="policyModalBody" class="p-6 overflow-y-auto text-sm text-slate-600 space-y-4 leading-relaxed">
-        <!-- Populated dynamically -->
-      </div>
-      <div class="px-6 py-3.5 border-t border-slate-200 bg-slate-50 flex justify-end">
-        <button onclick="closePolicyModal()" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-emerald-900 text-white font-semibold text-sm transition-colors">
-          Close
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
-  <div id="toastContainer" class="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-[60] flex flex-col items-center gap-2 pointer-events-none w-[90%] max-w-sm"></div>
-
-  <!-- ==================== APPLICATION SCRIPT ==================== -->
-  <script>
-    /* ============================================================================
-       1. EASY STORE CUSTOMIZATION CONFIG (EDIT THESE VALUES FOR YOUR UAE STORE)
-       ============================================================================ */
-    const STORE_CONFIG = {
-      storeName: "SKC GROUP",
-      tagline: "SKC GROUP UAE AND INDIA.",
-      whatsappNumber: "971566656169", // Replace with your UAE WhatsApp number (NO '+' sign, e.g., 971501234567)
-      supportEmail: "skcgroup786@gmail.com",
-      storeLocation: "Dubai & Ajman, United Arab Emirates",
-      workingHours: "Mon - Sun: 9:00 AM - 10:00 PM GST",
-      currency: "AED",
-      freeShippingThreshold: 150, // Orders >= AED 150 get FREE UAE Delivery
-      shippingFee: 15,            // Flat UAE delivery fee for orders below threshold
-      // Paste your Ziina Business or Stripe Payment Link URL here:
-      defaultPaymentLink: "https://pay.ziina.com/your-store-payment-link",
-      bankDetails: {
-        bankName: "Emirates NBD",
-        accountName: "Emirates Luxe General Trading LLC",
-        iban: "AE070260001012345678901"
-      }
-    };
-
-    /* ============================================================================
-       2. PRODUCT CATALOG (ADD, EDIT, OR REMOVE YOUR PRODUCTS HERE)
-       ============================================================================ */
-    const PRODUCTS = [
-      {
-        id: "prod-oud-01",
-        name: "Royal Oud Al Malaki EDP (100ml)",
-        category: "Perfumes & Oud",
-        price: 189,
-        originalPrice: 260,
-        rating: 4.9,
-        reviews: 128,
-        badge: "UAE Best Seller",
-        image: "images/newgood.jpg",
-        description: "A long-lasting Arabian Eau de Parfum crafted with aged Cambodian Oud, warm saffron, Damascus rose, and velvety amber. Designed for UAE evenings and special occasions.",
-        specs: ["100ml Eau de Parfum", "12+ Hours Longevity", "Luxury Gift Box Included"],
-        paymentLink: "" // Optional: leave blank to use STORE_CONFIG.defaultPaymentLink
-      },
-      {
-        id: "prod-elec-01",
-        name: "Pro ANC Wireless Earbuds Gen 3",
-        category: "Electronics",
-        price: 145,
-        originalPrice: 210,
-        rating: 4.8,
-        reviews: 94,
-        badge: "Hot Deal",
-        image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=800&q=80",
-        description: "Experience studio-grade spatial audio with 42dB Active Noise Cancellation, crystal-clear dual mic calls, and up to 36 hours total battery life with USB-C fast charging.",
-        specs: ["Active Noise Cancellation", "36h Total Playtime", "IPX5 Sweat & Dust Resistant"],
-        paymentLink: ""
-      },
-      {
-        id: "prod-watch-01",
-        name: "Desert Gold Chronograph Watch",
-        category: "Watches",
-        price: 349,
-        originalPrice: 480,
-        rating: 4.9,
-        reviews: 67,
-        badge: "Limited Edition",
-        image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=800&q=80",
-        description: "Brushed stainless steel timepiece with sapphire-coated crystal glass, precision Japanese quartz chronograph movement, and 5ATM water resistance.",
-        specs: ["Japanese Quartz Movement", "Scratch-Resistant Glass", "1-Year UAE Warranty"],
-        paymentLink: ""
-      },
-      {
-        id: "prod-home-01",
-        name: "Portable Electric Bakhoor & Oud Burner",
-        category: "Home & Lifestyle",
-        price: 85,
-        originalPrice: 125,
-        rating: 4.7,
-        reviews: 152,
-        badge: "Top Pick",
-        image: "https://images.unsplash.com/photo-1602928321679-560bb453f190?auto=format&fit=crop&w=800&q=80",
-        description: "Smart flameless rechargeable Bakhoor burner ideal for your home, Majlis, office, or car. Heats Oud wood evenly in seconds with built-in auto safety shut-off.",
-        specs: ["USB-C Rechargeable", "Fits Car Cup Holder", "Includes Tweezers & Brush"],
-        paymentLink: ""
-      },
-      {
-        id: "prod-oud-02",
-        name: "Amber & Musk Heritage Gift Set",
-        category: "Perfumes & Oud",
-        price: 225,
-        originalPrice: 295,
-        rating: 4.9,
-        reviews: 83,
-        badge: "Gift Ready",
-        image: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80",
-        description: "An opulent two-piece fragrance box combining concentrated White Musk oil (12ml) and Golden Amber spray (75ml). Perfect for Eid, weddings, and corporate gifting.",
-        specs: ["75ml Spray + 12ml Attar Oil", "Alcohol-Free Musk Oil", "Premium Velvet Box"],
-        paymentLink: ""
-      },
-      {
-        id: "prod-elec-02",
-        name: "MagSafe 3-in-1 Fast Charging Station",
-        category: "Electronics",
-        price: 129,
-        originalPrice: 175,
-        rating: 4.6,
-        reviews: 112,
-        badge: "New Arrival",
-        image: "https://images.unsplash.com/photo-1586816879360-004f5b0c51e3?auto=format&fit=crop&w=800&q=80",
-        description: "Declutter your bedside or office desk. Simultaneously fast-charge your iPhone (15W), Apple Watch, and AirPods with foldable travel-friendly aluminum design.",
-        specs: ["15W Magnetic Fast Charge", "Foldable Travel Design", "UAE 3-Pin Adapter Included"],
-        paymentLink: ""
-      },
-      {
-        id: "prod-watch-02",
-        name: "Midnight Classic Leather Watch",
-        category: "Watches",
-        price: 279,
-        originalPrice: 360,
-        rating: 4.8,
-        reviews: 49,
-        badge: "Trending",
-        image: "https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=800&q=80",
-        description: "Ultra-slim dress watch featuring a deep matte midnight dial, rose-gold indices, and genuine Italian full-grain leather strap for effortless everyday elegance.",
-        specs: ["Ultra-Slim 7mm Case", "Genuine Leather Strap", "Presentation Gift Case"],
-        paymentLink: ""
-      },
-      {
-        id: "prod-home-02",
-        name: "Artisan Arabic Gahwa Coffee Set (8 Pcs)",
-        category: "Home & Lifestyle",
-        price: 165,
-        originalPrice: 220,
-        rating: 4.9,
-        reviews: 76,
-        badge: "Majlis Essential",
-        image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80",
-        description: "Hand-finished matte porcelain Arabic coffee cups (6 Finjans) paired with an insulated thermal Dallah and gold-rimmed serving tray.",
-        specs: ["1L Thermal Dallah", "6 Porcelain Finjan Cups", "Gold-Trim Serving Tray"],
-        paymentLink: ""
-      }
-    ];
-
-    /* ============================================================================
-       3. APPLICATION STATE & STORAGE HELPERS
-       ============================================================================ */
-    const CART_STORAGE_KEY = "uae_ecom_cart_v1";
-
-    let state = {
-      cart: [],
-      selectedCategory: "All",
-      searchQuery: "",
-      sortBy: "featured",
-      lastOrder: null
-    };
-
-    /**
-     * Safely loads cart items from localStorage with try/catch fallback.
-     */
-    function loadCartFromStorage() {
-      try {
-        const raw = localStorage.getItem(CART_STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) {
-            state.cart = parsed.filter(item =>
-              item && item.id && item.qty > 0 && PRODUCTS.some(p => p.id === item.id)
-            );
-          }
-        }
-      } catch (err) {
-        console.warn("Could not read cart from localStorage:", err);
-        state.cart = [];
-      }
-    }
-
-    /**
-     * Safely saves cart items to localStorage.
-     */
-    function saveCartToStorage() {
-      try {
-        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(state.cart));
-      } catch (err) {
-        console.warn("Could not save cart to localStorage:", err);
-      }
-    }
-
-    /* ============================================================================
-       4. UTILITY FUNCTIONS (FORMATTING, CLIPBOARD, TOAST, FALLBACK IMAGES)
-       ============================================================================ */
-
-    /**
-     * Formats numbers into AED currency strings (e.g., "AED 189.00").
-     */
-    function formatPrice(amount) {
-      return `${STORE_CONFIG.currency} ${Number(amount).toFixed(2)}`;
-    }
-
-    /**
-     * Calculates discount percentage between original and current price.
-     */
-    function getDiscountPercent(price, originalPrice) {
-      if (!originalPrice || originalPrice <= price) return 0;
-      return Math.round(((originalPrice - price) / originalPrice) * 100);
-    }
-
-    /**
-     * Generates a clean placeholder fallback URL if an external image fails to load.
-     */
-    function getFallbackImage(productName) {
-      const label = encodeURIComponent(productName.slice(0, 22));
-      return `https://placehold.co/600x600/e2e8f0/1e293b?text=${label}`;
-    }
-
-    /**
-     * Copies text to clipboard using document.execCommand('copy') for iFrame compatibility.
-     */
-    function copyTextToClipboard(text, successMsg) {
-      try {
-        const textarea = document.createElement("textarea");
-        textarea.value = text;
-        textarea.setAttribute("readonly", "");
-        textarea.style.position = "fixed";
-        textarea.style.left = "-9999px";
-        document.body.appendChild(textarea);
-        textarea.select();
-        textarea.setSelectionRange(0, 99999);
-        const copied = document.execCommand("copy");
-        document.body.removeChild(textarea);
-        if (copied) {
-          showToast(successMsg || "Copied to clipboard!", "success");
-        } else {
-          showToast("Please copy manually.", "error");
-        }
-      } catch (err) {
-        console.error("Copy failed:", err);
-        showToast("Unable to copy automatically.", "error");
-      }
-    }
-
-    /**
-     * Displays a sleek non-blocking toast notification (never uses alert()).
-     */
-    function showToast(message, type = "success") {
-      const container = document.getElementById("toastContainer");
-      const toast = document.createElement("div");
-      const bgClass = type === "error"
-        ? "bg-rose-600 text-white"
-        : type === "info"
-        ? "bg-slate-800 text-white"
-        : "bg-slate-900 text-white border border-emerald-500/40";
-
-      toast.className = `${bgClass} px-4 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-semibold flex items-center gap-2.5 transition-all duration-300 opacity-0 translate-y-2 pointer-events-auto`;
-      toast.innerHTML = `
-        <span class="w-2 h-2 rounded-full ${type === "error" ? "bg-white" : "bg-emerald-400"} shrink-0"></span>
-        <span>${escapeHtml(message)}</span>
-      `;
-      container.appendChild(toast);
-
-      requestAnimationFrame(() => {
-        toast.classList.remove("opacity-0", "translate-y-2");
-      });
-
-      setTimeout(() => {
-        toast.classList.add("opacity-0", "translate-y-2");
-        setTimeout(() => toast.remove(), 300);
-      }, 2800);
-    }
-
-    /**
-     * Prevents XSS by escaping user-supplied strings before injecting into HTML.
-     */
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-    }
-
-    /* ============================================================================
-       5. STOREFRONT RENDERING (CONFIG, CATEGORIES, PRODUCTS)
-       ============================================================================ */
-
-    /**
-     * Applies STORE_CONFIG details across the DOM.
-     */
-    function applyStoreConfig() {
-      document.title = `${STORE_CONFIG.storeName} — UAE Online Store`;
-      document.getElementById("announcementText").textContent =
-        `Free UAE Delivery on orders above ${STORE_CONFIG.currency} ${STORE_CONFIG.freeShippingThreshold}`;
-      document.getElementById("headerStoreName").textContent = STORE_CONFIG.storeName;
-      document.getElementById("footerStoreName").textContent = STORE_CONFIG.storeName;
-      document.getElementById("copyrightStoreName").textContent = STORE_CONFIG.storeName;
-      document.getElementById("heroTagline").textContent = STORE_CONFIG.tagline;
-      document.getElementById("footerLocation").textContent = STORE_CONFIG.storeLocation;
-      document.getElementById("footerEmail").textContent = STORE_CONFIG.supportEmail;
-      document.getElementById("copyrightYear").textContent = new Date().getFullYear();
-
-      // Bank details inside Checkout
-      document.getElementById("cfgBankName").textContent = STORE_CONFIG.bankDetails.bankName;
-      document.getElementById("cfgAccountName").textContent = STORE_CONFIG.bankDetails.accountName;
-      document.getElementById("cfgBankIBAN").textContent = STORE_CONFIG.bankDetails.iban;
-    }
-
-    /**
-     * Renders category filter pills based on unique categories in PRODUCTS.
-     */
-    function renderCategoryPills() {
-      const categories = ["All", ...new Set(PRODUCTS.map(p => p.category))];
-      const bar = document.getElementById("categoryFilterBar");
-
-      bar.innerHTML = categories.map(cat => {
-        const isActive = state.selectedCategory === cat;
-        const classes = isActive
-          ? "bg-slate-900 text-white border-slate-900 shadow-sm"
-          : "bg-white text-slate-700 border-slate-200 hover:border-emerald-700 hover:text-emerald-800";
-        return `
-          <button
-            onclick="setCategory('${cat.replace(/'/g, "\\'")}')"
-            class="shrink-0 px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-all active:scale-95 ${classes}"
-          >
-            ${escapeHtml(cat)}
-          </button>
-        `;
-      }).join("");
-    }
-
-    /**
-     * Filters, sorts, and renders the product grid.
-     */
-    function renderProducts() {
-      const grid = document.getElementById("productGrid");
-      const emptyState = document.getElementById("emptyState");
-      const countLabel = document.getElementById("productCountLabel");
-
-      // Filter by category & search query
-      let filtered = PRODUCTS.filter(p => {
-        const matchesCat = state.selectedCategory === "All" || p.category === state.selectedCategory;
-        const q = state.searchQuery.trim().toLowerCase();
-        const matchesSearch = !q ||
-          p.name.toLowerCase().includes(q) ||
-          p.category.toLowerCase().includes(q) ||
-          p.description.toLowerCase().includes(q);
-        return matchesCat && matchesSearch;
-      });
-
-      // Sort results
-      if (state.sortBy === "price-asc") {
-        filtered.sort((a, b) => a.price - b.price);
-      } else if (state.sortBy === "price-desc") {
-        filtered.sort((a, b) => b.price - a.price);
-      } else if (state.sortBy === "rating-desc") {
-        filtered.sort((a, b) => b.rating - a.rating);
-      }
-
-      countLabel.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? "product" : "products"}`;
-
-      if (filtered.length === 0) {
-        grid.innerHTML = "";
-        emptyState.classList.remove("hidden");
-        return;
-      }
-
-      emptyState.classList.add("hidden");
-
-      grid.innerHTML = filtered.map(product => {
-        const discount = getDiscountPercent(product.price, product.originalPrice);
-        const cartItem = state.cart.find(item => item.id === product.id);
-        const inCartQty = cartItem ? cartItem.qty : 0;
-        const fallback = getFallbackImage(product.name);
-
-        return `
-          <article class="group bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-slate-300/80 transition-all duration-300 flex flex-col overflow-hidden">
-            <!-- Product Image Container -->
-            <div class="relative aspect-square bg-slate-100 overflow-hidden cursor-pointer" onclick="openQuickView('${product.id}')">
-              <img
-                src="${product.image}"
-                alt="${escapeHtml(product.name)}"
-                loading="lazy"
-                onerror="this.onerror=null;this.src='${fallback}';"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              <!-- Badges Top Left -->
-              <div class="absolute top-3 left-3 flex flex-col gap-1.5">
-                ${discount > 0 ? `<span class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-extrabold shadow-sm">-${discount}%</span>` : ""}
-                ${product.badge ? `<span class="px-2.5 py-1 rounded-lg bg-slate-900/85 backdrop-blur-sm text-amber-300 text-[11px] font-bold">${escapeHtml(product.badge)}</span>` : ""}
-              </div>
-
-              <!-- Quick View Pill -->
-              <button
-                type="button"
-                onclick="event.stopPropagation(); openQuickView('${product.id}')"
-                class="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-white/95 hover:bg-slate-900 hover:text-white text-slate-800 text-xs font-bold shadow-md transition-colors"
-              >
-                Quick View
-              </button>
-            </div>
-
-            <!-- Product Body -->
-            <div class="p-4 sm:p-5 flex-1 flex flex-col">
-              <div class="flex items-center justify-between gap-2 mb-1.5">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">${escapeHtml(product.category)}</span>
-                <div class="flex items-center gap-1 text-xs font-semibold text-slate-600">
-                  <svg class="w-3.5 h-3.5 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
-                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
-                  </svg>
-                  <span>${product.rating}</span>
-                  <span class="text-slate-400">(${product.reviews})</span>
-                </div>
-              </div>
-
-              <h3
-                onclick="openQuickView('${product.id}')"
-                class="font-display font-bold text-slate-900 text-base leading-snug cursor-pointer hover:text-emerald-800 transition-colors line-clamp-2"
-              >
-                ${escapeHtml(product.name)}
-              </h3>
-
-              <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
-                ${escapeHtml(product.description)}
-              </p>
-
-              <!-- Price & Add to Cart -->
-              <div class="mt-auto pt-4 flex items-end justify-between gap-2">
-                <div>
-                  <span class="block font-display font-extrabold text-lg text-slate-900 leading-none">
-                    ${STORE_CONFIG.currency} ${product.price}
-                  </span>
-                  ${product.originalPrice > product.price ? `
-                    <span class="block text-xs text-slate-400 line-through mt-1">
-                      ${STORE_CONFIG.currency} ${product.originalPrice}
-                    </span>
-                  ` : ""}
-                </div>
-
-                <button
-                  type="button"
-                  onclick="addToCart('${product.id}', 1)"
-                  class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all active:scale-95 ${
-                    inCartQty > 0
-                      ? "bg-emerald-700 hover:bg-emerald-800 text-white shadow-sm"
-                      : "bg-slate-900 hover:bg-emerald-900 text-white shadow-sm"
-                  }"
-                >
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-                  </svg>
-                  <span>${inCartQty > 0 ? `In Cart (${inCartQty})` : "Add to Cart"}</span>
-                </button>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    function setCategory(category) {
-      state.selectedCategory = category;
-      renderCategoryPills();
-      renderProducts();
-    }
-
-    function selectCategoryAndScroll(category) {
-      setCategory(category);
-      document.getElementById("productsSection").scrollIntoView({ behavior: "smooth" });
-    }
-
-    function resetFilters() {
-      state.selectedCategory = "All";
-      state.searchQuery = "";
-      state.sortBy = "featured";
-      document.getElementById("searchInputDesktop").value = "";
-      document.getElementById("searchInputMobile").value = "";
-      document.getElementById("sortSelect").value = "featured";
-      renderCategoryPills();
-      renderProducts();
-    }
-
-    /* ============================================================================
-       6. QUICK VIEW MODAL LOGIC
-       ============================================================================ */
-    function openQuickView(productId) {
-      const product = PRODUCTS.find(p => p.id === productId);
-      if (!product) return;
-
-      const discount = getDiscountPercent(product.price, product.originalPrice);
-      const fallback = getFallbackImage(product.name);
-
-      const content = document.getElementById("quickViewContent");
-      content.innerHTML = `
-        <div class="bg-slate-100 relative min-h-[260px] md:min-h-full">
-          <img
-            src="${product.image}"
-            alt="${escapeHtml(product.name)}"
-            onerror="this.onerror=null;this.src='${fallback}';"
-            class="w-full h-full object-cover"
-          />
-          ${discount > 0 ? `<span class="absolute top-4 left-4 px-3 py-1 rounded-xl bg-rose-600 text-white text-xs font-extrabold shadow-md">Save ${discount}%</span>` : ""}
-        </div>
-
-        <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">${escapeHtml(product.category)}</span>
-              <span class="text-xs font-semibold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-lg">★ ${product.rating} (${product.reviews} reviews)</span>
-            </div>
-
-            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 leading-tight">${escapeHtml(product.name)}</h3>
-
-            <div class="flex items-baseline gap-2.5">
-              <span class="font-display text-2xl font-extrabold text-emerald-800">${formatPrice(product.price)}</span>
-              ${product.originalPrice > product.price ? `<span class="text-sm text-slate-400 line-through">${formatPrice(product.originalPrice)}</span>` : ""}
-            </div>
-
-            <p class="text-sm text-slate-600 leading-relaxed">${escapeHtml(product.description)}</p>
-
-            ${product.specs && product.specs.length ? `
-              <ul class="space-y-1.5 pt-2">
-                ${product.specs.map(spec => `
-                  <li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700 font-medium">
-                    <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                    </svg>
-                    <span>${escapeHtml(spec)}</span>
-                  </li>
-                `).join("")}
-              </ul>
-            ` : ""}
-          </div>
-
-          <div class="space-y-2.5 pt-3 border-t border-slate-100">
-            <button
-              type="button"
-              onclick="addToCart('${product.id}', 1); closeQuickView(); openCartDrawer();"
-              class="w-full py-3.5 px-5 rounded-xl bg-slate-900 hover:bg-emerald-900 text-white font-bold text-sm shadow-md transition-all active:scale-95"
-            >
-              Add to Cart — ${formatPrice(product.price)}
-            </button>
-            <button
-              type="button"
-              onclick="quickWhatsAppProduct('${product.id}')"
-              class="w-full py-3 px-5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-sm transition-colors"
-            >
-              Ask / Order Quickly on WhatsApp
-            </button>
-          </div>
-        </div>
-      `;
-
-      document.getElementById("quickViewModal").classList.remove("hidden");
-    }
-
-    function closeQuickView() {
-      document.getElementById("quickViewModal").classList.add("hidden");
-    }
-
-    function quickWhatsAppProduct(productId) {
-      const product = PRODUCTS.find(p => p.id === productId);
-      if (!product) return;
-      const msg = `Hello ${STORE_CONFIG.storeName}! I am interested in ordering:\n*${product.name}* (${formatPrice(product.price)}).\nIs it available for UAE delivery?`;
-      window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
-    }
-
-    /* ============================================================================
-       7. SHOPPING CART LOGIC (ADD, UPDATE, REMOVE, TOTALS, FREE SHIPPING BAR)
-       ============================================================================ */
-    function getCartTotals() {
-      const itemCount = state.cart.reduce((sum, item) => sum + item.qty, 0);
-      const subtotal = state.cart.reduce((sum, item) => {
-        const product = PRODUCTS.find(p => p.id === item.id);
-        return sum + (product ? product.price * item.qty : 0);
-      }, 0);
-
-      const isFreeShipping = subtotal >= STORE_CONFIG.freeShippingThreshold || subtotal === 0;
-      const shipping = subtotal === 0 ? 0 : (isFreeShipping ? 0 : STORE_CONFIG.shippingFee);
-      const grandTotal = subtotal + shipping;
-      const remainingForFreeShipping = Math.max(0, STORE_CONFIG.freeShippingThreshold - subtotal);
-
-      return { itemCount, subtotal, shipping, grandTotal, isFreeShipping, remainingForFreeShipping };
-    }
-
-    function addToCart(productId, qty = 1) {
-      const product = PRODUCTS.find(p => p.id === productId);
-      if (!product) return;
-
-      const existing = state.cart.find(item => item.id === productId);
-      if (existing) {
-        existing.qty += qty;
-      } else {
-        state.cart.push({ id: productId, qty });
-      }
-
-      saveCartToStorage();
-      renderCartUI();
-      renderProducts();
-      showToast(`Added "${product.name}" to cart`, "success");
-    }
-
-    function updateCartQty(productId, delta) {
-      const idx = state.cart.findIndex(item => item.id === productId);
-      if (idx === -1) return;
-
-      state.cart[idx].qty += delta;
-      if (state.cart[idx].qty <= 0) {
-        state.cart.splice(idx, 1);
-      }
-
-      saveCartToStorage();
-      renderCartUI();
-      renderProducts();
-    }
-
-    function removeFromCart(productId) {
-      state.cart = state.cart.filter(item => item.id !== productId);
-      saveCartToStorage();
-      renderCartUI();
-      renderProducts();
-      showToast("Item removed from cart", "info");
-    }
-
-    function clearCart() {
-      if (state.cart.length === 0) return;
-      state.cart = [];
-      saveCartToStorage();
-      renderCartUI();
-      renderProducts();
-      showToast("Cart cleared", "info");
-    }
-
-    function renderCartUI() {
-      const { itemCount, subtotal, shipping, grandTotal, isFreeShipping, remainingForFreeShipping } = getCartTotals();
-
-      // Update Header Badge & Drawer Subtitle
-      document.getElementById("headerCartCount").textContent = itemCount;
-      document.getElementById("cartDrawerSubtitle").textContent = `${itemCount} ${itemCount === 1 ? "item" : "items"} selected`;
-
-      // Update Free Shipping Progress Bar
-      const progressPercent = Math.min(100, Math.round((subtotal / STORE_CONFIG.freeShippingThreshold) * 100));
-      const shippingTextEl = document.getElementById("freeShippingText");
-      const shippingBarEl = document.getElementById("freeShippingBar");
-
-      if (subtotal === 0) {
-        shippingTextEl.textContent = `Free UAE Delivery on orders above ${formatPrice(STORE_CONFIG.freeShippingThreshold)}`;
-        shippingBarEl.style.width = "0%";
-      } else if (isFreeShipping) {
-        shippingTextEl.innerHTML = `<span class="text-emerald-700 font-bold">Congratulations! You unlocked FREE UAE Delivery!</span>`;
-        shippingBarEl.style.width = "100%";
-      } else {
-        shippingTextEl.innerHTML = `Add <strong>${formatPrice(remainingForFreeShipping)}</strong> more to unlock <strong>FREE UAE Delivery</strong>!`;
-        shippingBarEl.style.width = `${progressPercent}%`;
-      }
-
-      // Render Cart Items
-      const container = document.getElementById("cartItemsContainer");
-      const footer = document.getElementById("cartFooter");
-
-      if (state.cart.length === 0) {
-        container.innerHTML = `
-          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
-            <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-4">
-              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-              </svg>
-            </div>
-            <h4 class="font-display font-bold text-slate-900">Your cart is empty</h4>
-            <p class="text-xs text-slate-500 mt-1 max-w-xs">Add items from our UAE collection to enjoy fast delivery and Cash on Delivery.</p>
-            <button onclick="closeCartDrawer()" class="mt-5 px-5 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-emerald-900 transition-colors">
-              Explore Products
-            </button>
-          </div>
-        `;
-        footer.classList.add("hidden");
-        return;
-      }
-
-      footer.classList.remove("hidden");
-
-      container.innerHTML = state.cart.map(item => {
-        const product = PRODUCTS.find(p => p.id === item.id);
-        if (!product) return "";
-        const fallback = getFallbackImage(product.name);
-        return `
-          <div class="flex gap-3.5 p-3 rounded-2xl border border-slate-200/80 bg-white">
-            <img
-              src="${product.image}"
-              alt="${escapeHtml(product.name)}"
-              onerror="this.onerror=null;this.src='${fallback}';"
-              class="w-20 h-20 rounded-xl object-cover bg-slate-100 shrink-0"
-            />
-            <div class="flex-1 min-w-0 flex flex-col justify-between">
-              <div class="flex items-start justify-between gap-2">
-                <h4 class="font-bold text-sm text-slate-900 leading-snug line-clamp-2">${escapeHtml(product.name)}</h4>
-                <button onclick="removeFromCart('${product.id}')" aria-label="Remove item" class="text-slate-400 hover:text-rose-600 p-1 transition-colors shrink-0">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                  </svg>
-                </button>
-              </div>
-
-              <div class="flex items-center justify-between mt-2">
-                <span class="font-display font-extrabold text-sm text-emerald-800">${formatPrice(product.price * item.qty)}</span>
-
-                <div class="inline-flex items-center border border-slate-200 rounded-xl bg-slate-50">
-                  <button onclick="updateCartQty('${product.id}', -1)" class="w-8 h-8 flex items-center justify-center text-slate-600 hover:text-slate-900 font-bold">-</button>
-                  <span class="w-7 text-center text-xs font-bold text-slate-900">${item.qty}</span>
-                  <button onclick="updateCartQty('${product.id}', 1)" class="w-8 h-8 flex items-center justify-center text-slate-600 hover:text-slate-900 font-bold">+</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      // Update Totals
-      document.getElementById("cartSubtotal").textContent = formatPrice(subtotal);
-      document.getElementById("cartShipping").innerHTML = shipping === 0
-        ? `<span class="text-emerald-700 font-bold">FREE</span>`
-        : formatPrice(shipping);
-      document.getElementById("cartGrandTotal").textContent = formatPrice(grandTotal);
-    }
-
-    function openCartDrawer() {
-      const wrapper = document.getElementById("cartDrawerWrapper");
-      const panel = document.getElementById("cartDrawerPanel");
-      wrapper.classList.remove("hidden");
-      requestAnimationFrame(() => {
-        panel.classList.remove("translate-x-full");
-      });
-    }
-
-    function closeCartDrawer() {
-      const wrapper = document.getElementById("cartDrawerWrapper");
-      const panel = document.getElementById("cartDrawerPanel");
-      panel.classList.add("translate-x-full");
-      setTimeout(() => {
-        wrapper.classList.add("hidden");
-      }, 280);
-    }
-
-    /* ============================================================================
-       8. UAE CHECKOUT MODAL & PAYMENT OPTIONS (COD, ONLINE LINK, BANK TRANSFER)
-       ============================================================================ */
-    function openCheckoutModal() {
-      if (state.cart.length === 0) {
-        showToast("Your cart is empty!", "error");
-        return;
-      }
-
-      closeCartDrawer();
-
-      // Reset views
-      document.getElementById("checkoutFormView").classList.remove("hidden");
-      document.getElementById("orderConfirmationView").classList.add("hidden");
-      document.getElementById("checkoutErrorBox").classList.add("hidden");
-      document.getElementById("checkoutModalTitle").textContent = "UAE Express Checkout";
-
-      // Populate Order Summary inside Checkout
-      const { itemCount, shipping, grandTotal } = getCartTotals();
-      document.getElementById("checkoutItemCountBadge").textContent = `${itemCount} ${itemCount === 1 ? "item" : "items"}`;
-      document.getElementById("checkoutShippingLabel").textContent = shipping === 0 ? "FREE" : formatPrice(shipping);
-      document.getElementById("checkoutGrandTotalLabel").textContent = formatPrice(grandTotal);
-
-      document.getElementById("checkoutSummaryItems").innerHTML = state.cart.map(item => {
-        const p = PRODUCTS.find(prod => prod.id === item.id);
-        if (!p) return "";
-        return `
-          <div class="flex justify-between gap-2">
-            <span class="truncate">${item.qty}x ${escapeHtml(p.name)}</span>
-            <span class="font-semibold shrink-0">${formatPrice(p.price * item.qty)}</span>
-          </div>
-        `;
-      }).join("");
-
-      handlePaymentMethodChange();
-      document.getElementById("checkoutModal").classList.remove("hidden");
-    }
-
-    function closeCheckoutModal() {
-      document.getElementById("checkoutModal").classList.add("hidden");
-    }
-
-    function getSelectedPaymentMethod() {
-      const selected = document.querySelector('input[name="paymentMethod"]:checked');
-      return selected ? selected.value : "COD";
-    }
-
-    function handlePaymentMethodChange() {
-      const method = getSelectedPaymentMethod();
-      const bankPreview = document.getElementById("bankDetailsPreview");
-      const submitBtn = document.getElementById("checkoutSubmitBtn");
-      const { grandTotal } = getCartTotals();
-
-      if (method === "BANK") {
-        bankPreview.classList.remove("hidden");
-        submitBtn.textContent = `Confirm Order (${formatPrice(grandTotal)}) & Send Receipt`;
-      } else if (method === "ONLINE") {
-        bankPreview.classList.add("hidden");
-        submitBtn.textContent = `Proceed to Online Payment (${formatPrice(grandTotal)})`;
-      } else {
-        bankPreview.classList.add("hidden");
-        submitBtn.textContent = `Place COD Order (${formatPrice(grandTotal)}) via WhatsApp`;
-      }
-    }
-
-    function copyBankIBAN() {
-      copyTextToClipboard(STORE_CONFIG.bankDetails.iban, "UAE Bank IBAN copied!");
-    }
-
-    /**
-     * Builds a formatted WhatsApp order message for UAE fulfillment.
-     */
-    function buildWhatsAppOrderText(order) {
-      const paymentLabel =
-        order.paymentMethod === "COD"
-          ? "Cash on Delivery (COD)"
-          : order.paymentMethod === "ONLINE"
-          ? "Online Card / Apple Pay (Ziina/Stripe)"
-          : "UAE Bank Transfer (IBAN)";
-
-      const itemsLines = order.items
-        .map(i => `• ${i.qty}x ${i.name} — ${formatPrice(i.price * i.qty)}`)
-        .join("\n");
-
-      return [
-        `*NEW ORDER — ${STORE_CONFIG.storeName}*`,
-        `Order ID: *${order.orderId}*`,
-        `--------------------------`,
-        `*Items:*`,
-        itemsLines,
-        `--------------------------`,
-        `Subtotal: ${formatPrice(order.subtotal)}`,
-        `UAE Delivery: ${order.shipping === 0 ? "FREE" : formatPrice(order.shipping)}`,
-        `*Grand Total: ${formatPrice(order.grandTotal)}*`,
-        `Payment Method: *${paymentLabel}*`,
-        `--------------------------`,
-        `*Customer Details:*`,
-        `Name: ${order.customer.name}`,
-        `Mobile: +971 ${order.customer.phone}`,
-        `Emirate: ${order.customer.emirate}`,
-        `Address: ${order.customer.area}`,
-        order.customer.notes ? `Notes: ${order.customer.notes}` : null,
-        order.paymentMethod === "BANK" ? `\n_(I am attaching my UAE bank transfer receipt below)_` : null,
-        order.paymentMethod === "ONLINE" ? `\n_(Proceeding to complete online payment link)_` : null
-      ].filter(Boolean).join("\n");
-    }
-
-    /**
-     * Resolves the best payment link (uses product-specific link if single product has one, else store default).
-     */
-    function resolvePaymentLink(orderItems) {
-      if (orderItems.length === 1) {
-        const prod = PRODUCTS.find(p => p.id === orderItems[0].id);
-        if (prod && prod.paymentLink) return prod.paymentLink;
-      }
-      return STORE_CONFIG.defaultPaymentLink;
-    }
-
-    /**
-     * Handles checkout form validation, order ID creation, and confirmation screen rendering.
-     */
-    function handleCheckoutSubmit(event) {
-      event.preventDefault();
-      const errorBox = document.getElementById("checkoutErrorBox");
-      errorBox.classList.add("hidden");
-
-      const name = document.getElementById("custName").value.trim();
-      const rawPhone = document.getElementById("custPhone").value.trim().replace(/^(\+971|971|0)/, "").replace(/\s+/g, "");
-      const emirate = document.getElementById("custEmirate").value;
-      const area = document.getElementById("custArea").value.trim();
-      const notes = document.getElementById("custNotes").value.trim();
-      const paymentMethod = getSelectedPaymentMethod();
-
-      // Gentle inline validation
-      if (name.length < 2) {
-        errorBox.textContent = "Please enter your full name.";
-        errorBox.classList.remove("hidden");
-        return;
-      }
-      if (!/^[0-9]{8,9}$/.test(rawPhone)) {
-        errorBox.textContent = "Please enter a valid UAE mobile number (e.g., 50 123 4567).";
-        errorBox.classList.remove("hidden");
-        return;
-      }
-      if (area.length < 4) {
-        errorBox.textContent = "Please enter your area, street, and building/villa details.";
-        errorBox.classList.remove("hidden");
-        return;
-      }
-
-      const totals = getCartTotals();
-      const orderItems = state.cart.map(item => {
-        const p = PRODUCTS.find(prod => prod.id === item.id);
-        return { id: p.id, name: p.name, price: p.price, qty: item.qty };
-      });
-
-      // Generate Unique Order ID
-      const randomNum = Math.floor(1000 + Math.random() * 9000);
-      const orderId = `UAE-${new Date().toISOString().slice(2, 10).replace(/-/g, "")}-${randomNum}`;
-
-      const order = {
-        orderId,
-        items: orderItems,
-        ...totals,
-        paymentMethod,
-        customer: { name, phone: rawPhone, emirate, area, notes }
-      };
-
-      state.lastOrder = order;
-      renderOrderConfirmation(order);
-
-      // Clear cart after order is generated
-      state.cart = [];
-      saveCartToStorage();
-      renderCartUI();
-      renderProducts();
-    }
-
-    /**
-     * Renders the Order Confirmation screen with tailored CTAs for COD, Online Payment, or Bank Transfer.
-     */
-    function renderOrderConfirmation(order) {
-      document.getElementById("checkoutFormView").classList.add("hidden");
-      document.getElementById("orderConfirmationView").classList.remove("hidden");
-      document.getElementById("checkoutModalTitle").textContent = "Order Confirmed";
-      document.getElementById("confirmOrderId").textContent = order.orderId;
-
-      const waText = buildWhatsAppOrderText(order);
-      const waUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(waText)}`;
-      const paymentUrl = resolvePaymentLink(order.items);
-
-      const detailsBox = document.getElementById("confirmOrderDetailsBox");
-      detailsBox.innerHTML = `
-        <div class="flex justify-between font-bold text-slate-900 pb-2 border-b border-slate-200">
-          <span>Recipient: ${escapeHtml(order.customer.name)}</span>
-          <span class="text-emerald-800">${formatPrice(order.grandTotal)}</span>
-        </div>
-        <p class="text-slate-600 pt-1"><strong>Delivery To:</strong> ${escapeHtml(order.customer.area)}, ${escapeHtml(order.customer.emirate)}</p>
-        <p class="text-slate-600"><strong>Mobile:</strong> +971 ${escapeHtml(order.customer.phone)}</p>
-        <p class="text-slate-600"><strong>Items:</strong> ${order.items.map(i => `${i.qty}x ${escapeHtml(i.name)}`).join(", ")}</p>
-      `;
-
-      const actionsEl = document.getElementById("confirmActionButtons");
-      const subtitleEl = document.getElementById("confirmSubtitle");
-
-      if (order.paymentMethod === "ONLINE") {
-        subtitleEl.textContent = "Click below to pay securely with Card or Apple Pay, and send your order summary on WhatsApp for immediate dispatch.";
-        actionsEl.innerHTML = `
-          <a
-            href="${paymentUrl}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="w-full py-3.5 px-5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm sm:text-base shadow-md transition-all flex items-center justify-center gap-2"
-          >
-            Pay ${formatPrice(order.grandTotal)} Online (Card / Apple Pay)
+      </form>
+
+      <!-- Order Success View -->
+      <div id="orderSuccessView" class="hidden text-center space-y-4 py-4">
+        <div class="w-14 h-14 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center mx-auto text-2xl font-bold">✓</div>
+        <h3 class="text-xl font-bold text-emerald-900">Order Confirmed!</h3>
+        <p class="text-sm text-slate-600">Your order <strong id="successOrderId"></strong> has been received.</p>
+        <div class="space-y-2 pt-2">
+          <a id="successPayLink" target="_blank" rel="noopener"
+            class="hidden block w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-xl font-semibold text-sm">
+            Pay Online Now (Card / Apple Pay)
           </a>
-          <a
-            href="${waUrl}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="w-full py-3.5 px-5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
-          >
+          <a id="successWaLink" target="_blank" rel="noopener"
+            class="block w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-semibold text-sm">
             Send Order Details on WhatsApp
           </a>
-        `;
-      } else if (order.paymentMethod === "BANK") {
-        subtitleEl.textContent = "Transfer the total to our UAE IBAN below, then tap the WhatsApp button to send your order details and transfer receipt.";
-        actionsEl.innerHTML = `
-          <div class="p-3.5 rounded-2xl bg-slate-900 text-left text-xs sm:text-sm text-slate-200 space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-amber-300">${escapeHtml(STORE_CONFIG.bankDetails.bankName)}</span>
-              <button type="button" onclick="copyBankIBAN()" class="px-3 py-1 rounded-lg bg-amber-400 text-slate-950 font-bold text-xs">Copy IBAN</button>
-            </div>
-            <p class="text-xs text-slate-400">${escapeHtml(STORE_CONFIG.bankDetails.accountName)}</p>
-            <p class="font-mono text-emerald-300 break-all">${escapeHtml(STORE_CONFIG.bankDetails.iban)}</p>
-          </div>
-          <a
-            href="${waUrl}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="w-full py-3.5 px-5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
-          >
-            Send Bank Receipt on WhatsApp
-          </a>
-        `;
-      } else {
-        // COD
-        subtitleEl.textContent = "Your Cash on Delivery order is ready! Click the button below to send your order summary to our WhatsApp so we can dispatch it.";
-        actionsEl.innerHTML = `
-          <a
-            href="${waUrl}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="w-full py-4 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm sm:text-base shadow-lg transition-all flex items-center justify-center gap-2"
-          >
-            Confirm Order on WhatsApp Now
-          </a>
-          <button
-            type="button"
-            onclick="copyLastOrderSummary()"
-            class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-colors"
-          >
-            Copy Order Summary Text
-          </button>
-        `;
-      }
-    }
+          <button id="doneOrderBtn" class="w-full border py-2.5 rounded-xl text-sm font-medium">Continue Shopping</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-    function copyLastOrderSummary() {
-      if (!state.lastOrder) return;
-      copyTextToClipboard(buildWhatsAppOrderText(state.lastOrder), "Order summary copied!");
-    }
+  <!-- Policy Modal -->
+  <div id="policyModal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-lg p-6 max-h-[85vh] overflow-y-auto">
+      <div class="flex justify-between items-center mb-3">
+        <h3 id="policyTitle" class="font-bold text-lg"></h3>
+        <button id="closePolicyBtn" class="text-slate-500 text-2xl">&times;</button>
+      </div>
+      <div id="policyBody" class="text-sm text-slate-600 space-y-2 leading-relaxed"></div>
+    </div>
+  </div>
 
-    function finishAndContinueShopping() {
-      closeCheckoutModal();
-      document.getElementById("checkoutFormView").reset();
-    }
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getFirestore, collection, onSnapshot, addDoc, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    function openDirectWhatsApp() {
-      const msg = `Hello ${STORE_CONFIG.storeName}! I have a question about your products in the UAE.`;
-      window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
-    }
+    // ========================================================
+    // 1. നിങ്ങളുടെ കടയുടെ വിവരങ്ങൾ ഇവിടെ മാറ്റുക (STORE_CONFIG)
+    // ========================================================
+    const STORE_CONFIG = {
+      storeName: "SKC GROUP",
+      whatsappNumber: "971 56 665 6169", // '+' ഇടാതെ 971-ൽ തുടങ്ങുന്ന നിങ്ങളുടെ നമ്പർ നൽകുക
+      email: "skcgroup786@gmail.com",
+      deliveryFee: 15,                // സാധാരണ ഡെലിവറി ചാർജ് (AED)
+      freeDeliveryMin: 150,           // എത്ര AED-ന് മുകളിൽ ഫ്രീ ഡെലിവറി
+      paymentLink: "",                // Ziina അല്ലെങ്കിൽ Stripe ലിങ്ക് ഉണ്ടെങ്കിൽ ഇവിടെ നൽകുക
+      bankName: "Your UAE Bank Name",
+      iban: "AE000000000000000000000"
+    };
 
-    /* ============================================================================
-       9. UAE PAYMENT GATEWAY COMPLIANCE MODALS (PRIVACY, REFUND, TERMS, CONTACT)
-       ============================================================================ */
-    function openPolicyModal(type) {
-      const titleEl = document.getElementById("policyModalTitle");
-      const bodyEl = document.getElementById("policyModalBody");
+    // ========================================================
+    // 2. നിങ്ങളുടെ FIREBASE CONFIG (skcgrouponline)
+    // ========================================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyCXlht_et7aKpHl73Ztup-jZxhIRKjpVOk",
+      authDomain: "skcgrouponline.firebaseapp.com",
+      projectId: "skcgrouponline",
+      storageBucket: "skcgrouponline.firebasestorage.app",
+      messagingSenderId: "459785887201",
+      appId: "1:459785887201:web:21f8a337a03153705956a0"
+    };
 
-      if (type === "privacy") {
-        titleEl.textContent = "Privacy Policy";
-        bodyEl.innerHTML = `
-          <p><strong>${escapeHtml(STORE_CONFIG.storeName)}</strong> respects your privacy and is committed to protecting customer personal data in accordance with UAE data protection standards.</p>
-          <p><strong>1. Information We Collect:</strong> When you place an order, we collect your name, UAE mobile number, Emirate, and delivery address solely to process and deliver your order.</p>
-          <p><strong>2. Payment Security:</strong> We do not store credit or debit card details on our servers. Online payments are processed securely through regulated payment partners (Ziina / Stripe) using encrypted SSL connections.</p>
-          <p><strong>3. Third-Party Sharing:</strong> Delivery details are shared strictly with our UAE courier partners to fulfill your shipment.</p>
-          <p><strong>4. Contact:</strong> For any data removal or privacy requests, email us at <strong>${escapeHtml(STORE_CONFIG.supportEmail)}</strong>.</p>
-        `;
-      } else if (type === "refund") {
-        titleEl.textContent = "Return & Refund Policy";
-        bodyEl.innerHTML = `
-          <p>Customer satisfaction is our priority at <strong>${escapeHtml(STORE_CONFIG.storeName)}</strong>.</p>
-          <p><strong>1. 7-Day Return Window:</strong> You may request a return or exchange within <strong>7 days</strong> of receiving your order in the UAE, provided the product is unused, unopened, and in its original packaging.</p>
-          <p><strong>2. Non-Returnable Items:</strong> Opened perfumes/attars and personal care items cannot be returned for hygiene reasons unless received damaged or defective.</p>
-          <p><strong>3. Refund Timeline:</strong> Approved refunds will be processed back to the original payment method (or UAE bank account for COD orders) within <strong>5–10 business days</strong>.</p>
-          <p><strong>4. How to Initiate:</strong> Contact our WhatsApp support with your Order ID and a photo of the item.</p>
-        `;
-      } else if (type === "terms") {
-        titleEl.textContent = "Terms & Conditions";
-        bodyEl.innerHTML = `
-          <p>By placing an order with <strong>${escapeHtml(STORE_CONFIG.storeName)}</strong>, you agree to the following UAE store terms:</p>
-          <p><strong>1. Currency & Pricing:</strong> All product prices and delivery charges are displayed in United Arab Emirates Dirhams (<strong>AED</strong>).</p>
-          <p><strong>2. UAE Delivery:</strong> Orders across Dubai, Abu Dhabi, Sharjah, Ajman, Ras Al Khaimah, Fujairah, and Umm Al Quwain are typically delivered within 1–3 business days. Free delivery applies automatically on orders of ${formatPrice(STORE_CONFIG.freeShippingThreshold)} or more.</p>
-          <p><strong>3. Payment Methods:</strong> We accept Cash on Delivery (COD), secure Online Card / Apple Pay links, and direct UAE Bank Transfers.</p>
-          <p><strong>4. Governing Law:</strong> Any dispute or claim arising from purchases on this website shall be governed by the laws of the United Arab Emirates.</p>
-        `;
-      } else {
-        titleEl.textContent = "Contact Us";
-        bodyEl.innerHTML = `
-          <p>Need help choosing a product or tracking your UAE delivery? Our team is available 7 days a week.</p>
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-slate-700">
-            <p><strong>Store Name:</strong> ${escapeHtml(STORE_CONFIG.storeName)}</p>
-            <p><strong>Location:</strong> ${escapeHtml(STORE_CONFIG.storeLocation)}</p>
-            <p><strong>WhatsApp Support:</strong> +${escapeHtml(STORE_CONFIG.whatsappNumber)}</p>
-            <p><strong>Email:</strong> ${escapeHtml(STORE_CONFIG.supportEmail)}</p>
-            <p><strong>Working Hours:</strong> ${escapeHtml(STORE_CONFIG.workingHours)}</p>
-          </div>
-          <button onclick="openDirectWhatsApp()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-colors">
-            Message Us on WhatsApp
-          </button>
-        `;
-      }
+    // Apply store details
+    document.title = STORE_CONFIG.storeName;
+    document.getElementById("headerStoreName").textContent = STORE_CONFIG.storeName;
+    document.getElementById("footerStoreName").textContent = STORE_CONFIG.storeName;
+    document.getElementById("freeShipBanner").textContent = `AED ${STORE_CONFIG.freeDeliveryMin}`;
+    document.getElementById("bankNameDisplay").textContent = STORE_CONFIG.bankName;
+    document.getElementById("ibanDisplay").textContent = STORE_CONFIG.iban;
+    document.getElementById("floatingWaBtn").href = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent("Hello, I have a question about your products.")}`;
 
-      document.getElementById("policyModal").classList.remove("hidden");
-    }
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
 
-    function closePolicyModal() {
-      document.getElementById("policyModal").classList.add("hidden");
-    }
+    let allProducts = [];
+    let activeCategory = "All";
+    let searchTerm = "";
+    let cart = JSON.parse(localStorage.getItem("uae_store_cart") || "[]");
 
-    /* ============================================================================
-       10. EVENT LISTENERS & INITIALIZATION
-       ============================================================================ */
-    function initApp() {
-      applyStoreConfig();
-      loadCartFromStorage();
-      renderCategoryPills();
+    // Load live products from Firestore
+    const q = query(collection(db, "products"), orderBy("createdAt", "desc"));
+    onSnapshot(q, (snapshot) => {
+      allProducts = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }))
+        .filter(p => p.inStock !== false);
+      renderCategories();
       renderProducts();
-      renderCartUI();
+    }, (err) => {
+      document.getElementById("productsStatus").textContent = "Error loading products: " + err.message;
+    });
 
-      // Sync Desktop & Mobile Search Inputs
-      const desktopSearch = document.getElementById("searchInputDesktop");
-      const mobileSearch = document.getElementById("searchInputMobile");
+    function renderCategories() {
+      const cats = ["All", ...new Set(allProducts.map(p => p.category || "General"))];
+      const bar = document.getElementById("categoryBar");
+      bar.innerHTML = "";
+      cats.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.textContent = cat;
+        btn.className = `px-4 py-1.5 rounded-full text-sm font-medium whitespace-nowrap transition ${
+          activeCategory === cat ? "bg-emerald-800 text-white" : "bg-white border text-slate-700 hover:bg-slate-100"
+        }`;
+        btn.onclick = () => { activeCategory = cat; renderCategories(); renderProducts(); };
+        bar.appendChild(btn);
+      });
+    }
 
-      const handleSearch = (val) => {
-        state.searchQuery = val;
-        if (desktopSearch.value !== val) desktopSearch.value = val;
-        if (mobileSearch.value !== val) mobileSearch.value = val;
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const status = document.getElementById("productsStatus");
+      const filtered = allProducts.filter(p => {
+        const matchCat = activeCategory === "All" || (p.category || "General") === activeCategory;
+        const matchSearch = (p.name || "").toLowerCase().includes(searchTerm) || (p.description || "").toLowerCase().includes(searchTerm);
+        return matchCat && matchSearch;
+      });
+
+      grid.innerHTML = "";
+      if (filtered.length === 0) {
+        status.classList.remove("hidden");
+        status.textContent = allProducts.length === 0
+          ? "No products added yet. Login to admin.html to add your first product!"
+          : "No matching products found.";
+        return;
+      }
+      status.classList.add("hidden");
+
+      filtered.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-2xl border overflow-hidden shadow-sm hover:shadow-md transition flex flex-col";
+        const imgUrl = p.image || "https://via.placeholder.com/400x400?text=No+Image";
+        card.innerHTML = `
+          <div class="aspect-square bg-slate-100 overflow-hidden">
+            <img src="${imgUrl}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover" loading="lazy" />
+          </div>
+          <div class="p-3 sm:p-4 flex flex-col flex-1">
+            <span class="text-[11px] uppercase tracking-wider text-emerald-700 font-semibold">${escapeHtml(p.category || "General")}</span>
+            <h3 class="font-semibold text-sm sm:text-base mt-0.5 line-clamp-2">${escapeHtml(p.name)}</h3>
+            <p class="text-xs text-slate-500 mt-1 line-clamp-2 flex-1">${escapeHtml(p.description || "")}</p>
+            <div class="mt-3 flex items-center justify-between gap-2">
+              <span class="font-bold text-emerald-900">AED ${Number(p.price).toFixed(2)}</span>
+              <button data-add="${p.id}" class="bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-semibold px-3 py-2 rounded-lg">
+                Add +
+              </button>
+            </div>
+          </div>
+        `;
+        card.querySelector(`[data-add="${p.id}"]`).onclick = () => addToCart(p);
+        grid.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str = "") {
+      return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    function addToCart(product) {
+      const existing = cart.find(i => i.id === product.id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: product.id, name: product.name, price: Number(product.price), image: product.image || "", qty: 1 });
+      saveCart();
+      openCart();
+    }
+
+    function saveCart() {
+      localStorage.setItem("uae_store_cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    function getCartTotals() {
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const deliveryFee = subtotal === 0 || subtotal >= STORE_CONFIG.freeDeliveryMin ? 0 : STORE_CONFIG.deliveryFee;
+      return { subtotal, deliveryFee, total: subtotal + deliveryFee };
+    }
+
+    function renderCart() {
+      const totalItems = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("cartCount").textContent = totalItems;
+      const { subtotal, deliveryFee, total } = getCartTotals();
+
+      const progress = document.getElementById("freeDeliveryProgress");
+      if (subtotal === 0) progress.textContent = `Add AED ${STORE_CONFIG.freeDeliveryMin} for FREE UAE delivery.`;
+      else if (subtotal >= STORE_CONFIG.freeDeliveryMin) progress.textContent = "You unlocked FREE UAE Delivery!";
+      else progress.textContent = `Add AED ${(STORE_CONFIG.freeDeliveryMin - subtotal).toFixed(2)} more for FREE UAE delivery.`;
+
+      const container = document.getElementById("cartItems");
+      container.innerHTML = "";
+      if (cart.length === 0) {
+        container.innerHTML = `<p class="text-center text-slate-400 py-10 text-sm">Your cart is empty.</p>`;
+      } else {
+        cart.forEach((item, idx) => {
+          const row = document.createElement("div");
+          row.className = "flex gap-3 items-center border-b pb-3";
+          row.innerHTML = `
+            <img src="${item.image || 'https://via.placeholder.com/80'}" class="w-14 h-14 rounded-lg object-cover bg-slate-100" />
+            <div class="flex-1 min-w-0">
+              <div class="font-medium text-sm truncate">${escapeHtml(item.name)}</div>
+              <div class="text-xs text-emerald-800 font-semibold">AED ${item.price.toFixed(2)}</div>
+              <div class="flex items-center gap-2 mt-1">
+                <button data-dec="${idx}" class="w-6 h-6 rounded border text-xs font-bold">-</button>
+                <span class="text-xs font-semibold">${item.qty}</span>
+                <button data-inc="${idx}" class="w-6 h-6 rounded border text-xs font-bold">+</button>
+                <button data-rem="${idx}" class="ml-auto text-xs text-red-600">Remove</button>
+              </div>
+            </div>
+          `;
+          row.querySelector(`[data-dec="${idx}"]`).onclick = () => { if (cart[idx].qty > 1) cart[idx].qty--; else cart.splice(idx, 1); saveCart(); };
+          row.querySelector(`[data-inc="${idx}"]`).onclick = () => { cart[idx].qty++; saveCart(); };
+          row.querySelector(`[data-rem="${idx}"]`).onclick = () => { cart.splice(idx, 1); saveCart(); };
+          container.appendChild(row);
+        });
+      }
+
+      document.getElementById("cartSubtotal").textContent = `AED ${subtotal.toFixed(2)}`;
+      document.getElementById("cartDelivery").textContent = deliveryFee === 0 ? "FREE" : `AED ${deliveryFee.toFixed(2)}`;
+      document.getElementById("cartTotal").textContent = `AED ${total.toFixed(2)}`;
+      document.getElementById("checkoutTotalDisplay").textContent = `AED ${total.toFixed(2)}`;
+      document.getElementById("proceedCheckoutBtn").disabled = cart.length === 0;
+    }
+
+    // UI Controls
+    const cartDrawer = document.getElementById("cartDrawer");
+    const checkoutModal = document.getElementById("checkoutModal");
+    function openCart() { cartDrawer.classList.remove("hidden"); cartDrawer.classList.add("flex"); }
+    function closeCart() { cartDrawer.classList.add("hidden"); cartDrawer.classList.remove("flex"); }
+
+    document.getElementById("openCartBtn").onclick = openCart;
+    document.getElementById("closeCartBtn").onclick = closeCart;
+    document.getElementById("proceedCheckoutBtn").onclick = () => {
+      closeCart();
+      document.getElementById("checkoutForm").classList.remove("hidden");
+      document.getElementById("orderSuccessView").classList.add("hidden");
+      checkoutModal.classList.remove("hidden");
+      checkoutModal.classList.add("flex");
+    };
+    document.getElementById("closeCheckoutBtn").onclick = () => { checkoutModal.classList.add("hidden"); checkoutModal.classList.remove("flex"); };
+    document.getElementById("doneOrderBtn").onclick = () => { checkoutModal.classList.add("hidden"); checkoutModal.classList.remove("flex"); };
+
+    document.getElementById("custPayment").onchange = (e) => {
+      document.getElementById("bankInfoBox").classList.toggle("hidden", e.target.value !== "UAE Bank Transfer");
+    };
+    document.getElementById("copyIbanBtn").onclick = () => {
+      navigator.clipboard.writeText(STORE_CONFIG.iban);
+      document.getElementById("copyIbanBtn").textContent = "Copied!";
+      setTimeout(() => document.getElementById("copyIbanBtn").textContent = "Copy IBAN", 1500);
+    };
+
+    // Search
+    ["searchInput", "searchInputMobile"].forEach(id => {
+      document.getElementById(id).addEventListener("input", (e) => {
+        searchTerm = e.target.value.trim().toLowerCase();
         renderProducts();
+      });
+    });
+
+    // Submit Order to Firestore
+    document.getElementById("checkoutForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("placeOrderBtn");
+      btn.disabled = true;
+      btn.textContent = "Placing Order...";
+
+      const { subtotal, deliveryFee, total } = getCartTotals();
+      const orderId = "ORD-" + Date.now().toString().slice(-6);
+      const orderData = {
+        orderId,
+        customerName: document.getElementById("custName").value.trim(),
+        phone: document.getElementById("custPhone").value.trim(),
+        emirate: document.getElementById("custEmirate").value,
+        address: document.getElementById("custAddress").value.trim(),
+        paymentMethod: document.getElementById("custPayment").value,
+        items: cart.map(i => ({ id: i.id, name: i.name, price: i.price, qty: i.qty })),
+        subtotal,
+        deliveryFee,
+        total,
+        status: "Pending",
+        createdAt: serverTimestamp()
       };
 
-      desktopSearch.addEventListener("input", (e) => handleSearch(e.target.value));
-      mobileSearch.addEventListener("input", (e) => handleSearch(e.target.value));
+      try {
+        await addDoc(collection(db, "orders"), orderData);
 
-      // Sort Dropdown
-      document.getElementById("sortSelect").addEventListener("change", (e) => {
-        state.sortBy = e.target.value;
-        renderProducts();
-      });
+        const itemLines = orderData.items.map(i => `- ${i.name} x${i.qty} (AED ${(i.price * i.qty).toFixed(2)})`).join("\n");
+        const waText = `New Order ${orderId}\nName: ${orderData.customerName}\nPhone: ${orderData.phone}\nEmirate: ${orderData.emirate}\nAddress: ${orderData.address}\nPayment: ${orderData.paymentMethod}\n\nItems:\n${itemLines}\n\nTotal: AED ${total.toFixed(2)}`;
 
-      // Escape Key closes modals/drawer
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-          closeCartDrawer();
-          closeQuickView();
-          closeCheckoutModal();
-          closePolicyModal();
+        document.getElementById("successOrderId").textContent = orderId;
+        document.getElementById("successWaLink").href = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(waText)}`;
+
+        const payLinkBtn = document.getElementById("successPayLink");
+        if (orderData.paymentMethod.includes("Online") && STORE_CONFIG.paymentLink) {
+          payLinkBtn.href = STORE_CONFIG.paymentLink;
+          payLinkBtn.classList.remove("hidden");
+        } else {
+          payLinkBtn.classList.add("hidden");
         }
-      });
-    }
 
-    window.addEventListener("DOMContentLoaded", initApp);
+        cart = [];
+        saveCart();
+        document.getElementById("checkoutForm").reset();
+        document.getElementById("checkoutForm").classList.add("hidden");
+        document.getElementById("orderSuccessView").classList.remove("hidden");
+      } catch (err) {
+        alert("Order failed: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Confirm Order";
+      }
+    };
+
+    // Policies
+    const policies = {
+      privacy: ["Privacy Policy", `<p>We collect your name, phone number, and UAE delivery address solely to process and deliver your orders. We never sell or share customer data with third parties.</p>`],
+      refund: ["Return & Refund Policy", `<p>Items may be returned or exchanged within 7 days of delivery if unused and in original packaging. Refunds for online payments are processed within 5-7 business days.</p>`],
+      terms: ["Terms & Conditions", `<p>All prices are listed in AED. Orders are confirmed upon verification via WhatsApp or phone call. Delivery typically takes 1-3 working days across the UAE.</p>`],
+      contact: ["Contact Us", `<p><strong>Store:</strong> ${STORE_CONFIG.storeName}</p><p><strong>WhatsApp:</strong> +${STORE_CONFIG.whatsappNumber}</p><p><strong>Email:</strong> ${STORE_CONFIG.email}</p><p><strong>Location:</strong> United Arab Emirates</p>`]
+    };
+    const policyModal = document.getElementById("policyModal");
+    document.querySelectorAll("[data-policy]").forEach(btn => {
+      btn.onclick = () => {
+        const [title, body] = policies[btn.dataset.policy];
+        document.getElementById("policyTitle").textContent = title;
+        document.getElementById("policyBody").innerHTML = body;
+        policyModal.classList.remove("hidden");
+        policyModal.classList.add("flex");
+      };
+    });
+    document.getElementById("closePolicyBtn").onclick = () => { policyModal.classList.add("hidden"); policyModal.classList.remove("flex"); };
+
+    renderCart();
   </script>
 </body>
 </html>
