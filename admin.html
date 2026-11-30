@@ -37,7 +37,7 @@
 </head>
 <body class="min-h-screen">
 
-  <!-- Login Screen -->
+  <!-- ==================== LOGIN SCREEN ==================== -->
   <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4 olive-textured">
     <div class="bg-creamSoft w-full max-w-sm rounded-xl shadow-2xl p-7 space-y-5 border border-creamBorder">
       <div class="text-center space-y-2">
@@ -47,7 +47,7 @@
       <div id="loginError" class="hidden bg-red-50 text-red-700 text-xs p-3 rounded-lg border border-red-200"></div>
       <form id="loginForm" class="space-y-3.5 text-sm">
         <div>
-          <label class="block text-xs font-bold text-espresso mb-1">Admin Email</label>
+          <label class="block text-xs font-bold text-espresso mb-1">Admin Email (User ID)</label>
           <input id="loginEmail" type="email" required class="w-full bg-white border border-creamBorder rounded-lg px-3 py-2 focus:outline-none focus:border-olive" placeholder="admin@gmail.com" />
         </div>
         <div>
@@ -64,7 +64,7 @@
     </div>
   </div>
 
-  <!-- Admin Dashboard -->
+  <!-- ==================== ADMIN DASHBOARD ==================== -->
   <div id="dashboard" class="hidden">
     <header class="olive-textured text-cream px-4 py-3 sticky top-0 z-20 shadow-md border-b border-cream/20">
       <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
@@ -90,13 +90,14 @@
       </div>
 
       <!-- Tabs -->
-      <div class="flex gap-2 border-b border-creamBorder overflow-x-auto">
-        <button id="tabOrdersBtn" class="px-5 py-2.5 text-xs uppercase tracking-wider font-bold border-b-2 border-espresso text-espressoDeep whitespace-nowrap">Orders</button>
-        <button id="tabProductsBtn" class="px-5 py-2.5 text-xs uppercase tracking-wider font-bold border-b-2 border-transparent text-espresso/60 whitespace-nowrap">Products</button>
-        <button id="tabBannersBtn" class="px-5 py-2.5 text-xs uppercase tracking-wider font-bold border-b-2 border-transparent text-espresso/60 whitespace-nowrap">Banners &amp; Logo</button>
+      <div class="flex gap-1 sm:gap-2 border-b border-creamBorder overflow-x-auto">
+        <button id="tabOrdersBtn" class="px-4 sm:px-5 py-2.5 text-xs uppercase tracking-wider font-bold border-b-2 border-espresso text-espressoDeep whitespace-nowrap">Orders</button>
+        <button id="tabProductsBtn" class="px-4 sm:px-5 py-2.5 text-xs uppercase tracking-wider font-bold border-b-2 border-transparent text-espresso/60 whitespace-nowrap">Products</button>
+        <button id="tabSettingsBtn" class="px-4 sm:px-5 py-2.5 text-xs uppercase tracking-wider font-bold border-b-2 border-transparent text-espresso/60 whitespace-nowrap">Site Settings</button>
+        <button id="tabAccountBtn" class="px-4 sm:px-5 py-2.5 text-xs uppercase tracking-wider font-bold border-b-2 border-transparent text-espresso/60 whitespace-nowrap">Account &amp; Password</button>
       </div>
 
-      <!-- ORDERS SECTION -->
+      <!-- ==================== TAB 1: ORDERS ==================== -->
       <section id="ordersSection" class="space-y-4">
         <div class="flex flex-wrap gap-2 items-center justify-between">
           <h2 class="font-serif text-2xl font-bold text-espressoDeep">Live Customer Orders</h2>
@@ -112,7 +113,7 @@
         <div id="ordersList" class="space-y-3"></div>
       </section>
 
-      <!-- PRODUCTS SECTION -->
+      <!-- ==================== TAB 2: PRODUCTS ==================== -->
       <section id="productsSection" class="hidden grid lg:grid-cols-3 gap-6">
         <div class="bg-white p-5 rounded-xl border border-creamBorder h-fit">
           <h2 id="formTitle" class="font-serif text-2xl font-bold text-espressoDeep mb-4">Add New Product</h2>
@@ -193,57 +194,239 @@
         </div>
       </section>
 
-      <!-- BANNERS & LOGO SECTION -->
-      <section id="bannersSection" class="hidden">
-        <div class="bg-white p-6 rounded-xl border border-creamBorder max-w-2xl space-y-5">
-          <div>
-            <h2 class="font-serif text-2xl font-bold text-espressoDeep">Website Banners &amp; Logo</h2>
-            <p class="text-xs text-espresso/70 mt-1">Paste your ImgBB direct link or GitHub path (e.g., <code>images/hero.jpg</code>) and save to update the live store immediately.</p>
+      <!-- ==================== TAB 3: COMPLETE SITE SETTINGS ==================== -->
+      <section id="settingsSection" class="hidden">
+        <form id="settingsForm" class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-espressoDeep">Complete Website Settings</h2>
+              <p class="text-xs text-espresso/70 mt-0.5">Edit anything below and save — changes go live on your store immediately without editing code.</p>
+            </div>
+            <button id="saveSettingsTopBtn" type="submit" class="bg-espresso hover:bg-olive text-cream px-5 py-2.5 rounded-lg text-xs uppercase tracking-wider font-bold transition">
+              Save All Changes
+            </button>
           </div>
 
-          <div id="bannerStatusMsg" class="hidden text-xs font-semibold p-3 rounded-lg"></div>
+          <div id="settingsStatusMsg" class="hidden"></div>
 
-          <form id="bannersForm" class="space-y-4 text-sm">
-            <!-- Hero Background Image -->
-            <div class="p-4 rounded-xl bg-creamSoft border border-creamBorder space-y-2.5">
-              <label class="block text-xs font-bold uppercase tracking-wider text-espressoDeep">1. Main Hero Background Image</label>
-              <input id="setHeroImage" type="text" placeholder="images/hero.jpg or https://i.ibb.co/..." class="banner-input w-full bg-white border border-creamBorder rounded-lg px-3 py-2 text-xs" />
-              <div class="flex items-center justify-between gap-4 pt-1">
-                <label class="text-xs font-semibold text-espresso">Image Brightness (Opacity):</label>
-                <select id="setHeroOpacity" class="bg-white border border-creamBorder rounded-lg px-3 py-1.5 text-xs font-semibold">
-                  <option value="0.40">40% (Dark Luxury)</option>
-                  <option value="0.55">55% (Balanced)</option>
-                  <option value="0.70">70% (Bright &amp; Clear)</option>
-                  <option value="0.85">85% (Very Bright)</option>
-                </select>
+          <!-- 1. Store Contact, Delivery & Payment -->
+          <div class="bg-white p-5 rounded-xl border border-creamBorder space-y-4">
+            <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-olive border-b border-creamBorder pb-2">1. Store Info, Delivery &amp; Payment</h3>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <div>
+                <label class="block font-bold text-espresso mb-1">Brand Name (English)</label>
+                <input id="setBrandName" type="text" placeholder="MERAKI" class="w-full border border-creamBorder rounded-lg px-3 py-2" />
               </div>
-              <img id="prevHeroImage" class="hidden w-full h-36 object-cover rounded-lg border border-creamBorder mt-2" />
-            </div>
-
-            <!-- Story Images -->
-            <div class="grid sm:grid-cols-2 gap-4">
-              <div class="p-4 rounded-xl bg-creamSoft border border-creamBorder space-y-2">
-                <label class="block text-xs font-bold uppercase tracking-wider text-espressoDeep">2. Story Photo 1</label>
-                <input id="setStory1" type="text" placeholder="images/story1.jpg or https://i.ibb.co/..." class="banner-input w-full bg-white border border-creamBorder rounded-lg px-3 py-2 text-xs" />
-                <img id="prevStory1" class="hidden w-full h-28 object-cover rounded-lg border border-creamBorder" />
+              <div>
+                <label class="block font-bold text-espresso mb-1">Brand Name (Arabic)</label>
+                <input id="setBrandNameAr" dir="rtl" type="text" placeholder="ميراكي" class="w-full border border-creamBorder rounded-lg px-3 py-2" />
               </div>
-              <div class="p-4 rounded-xl bg-creamSoft border border-creamBorder space-y-2">
-                <label class="block text-xs font-bold uppercase tracking-wider text-espressoDeep">3. Story Photo 2</label>
-                <input id="setStory2" type="text" placeholder="images/story2.jpg or https://i.ibb.co/..." class="banner-input w-full bg-white border border-creamBorder rounded-lg px-3 py-2 text-xs" />
-                <img id="prevStory2" class="hidden w-full h-28 object-cover rounded-lg border border-creamBorder" />
+              <div>
+                <label class="block font-bold text-espresso mb-1">WhatsApp Number (971...)</label>
+                <input id="setWhatsapp" type="text" placeholder="971501234567" class="w-full border border-creamBorder rounded-lg px-3 py-2" />
+              </div>
+              <div>
+                <label class="block font-bold text-espresso mb-1">Store Email</label>
+                <input id="setEmail" type="email" placeholder="info@merakiuae.com" class="w-full border border-creamBorder rounded-lg px-3 py-2" />
               </div>
             </div>
 
-            <!-- Custom Logo -->
-            <div class="p-4 rounded-xl bg-creamSoft border border-creamBorder space-y-2">
-              <label class="block text-xs font-bold uppercase tracking-wider text-espressoDeep">4. Custom PNG Logo (Optional)</label>
-              <input id="setLogoImage" type="text" placeholder="Leave empty to use built-in MERAKI logo" class="banner-input w-full bg-white border border-creamBorder rounded-lg px-3 py-2 text-xs" />
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <div>
+                <label class="block font-bold text-espresso mb-1">Delivery Fee (AED)</label>
+                <input id="setDeliveryFee" type="number" step="0.01" min="0" placeholder="15" class="w-full border border-creamBorder rounded-lg px-3 py-2" />
+              </div>
+              <div>
+                <label class="block font-bold text-espresso mb-1">Free Delivery Above (AED)</label>
+                <input id="setFreeDeliveryMin" type="number" step="0.01" min="0" placeholder="150" class="w-full border border-creamBorder rounded-lg px-3 py-2" />
+              </div>
+              <div>
+                <label class="block font-bold text-espresso mb-1">UAE Bank Name</label>
+                <input id="setBankName" type="text" placeholder="ADCB / Emirates NBD" class="w-full border border-creamBorder rounded-lg px-3 py-2" />
+              </div>
+              <div>
+                <label class="block font-bold text-espresso mb-1">IBAN Number</label>
+                <input id="setIban" type="text" placeholder="AE000000000000000000000" class="w-full border border-creamBorder rounded-lg px-3 py-2" />
+              </div>
             </div>
 
-            <button id="saveBannersBtn" type="submit" class="w-full bg-espresso hover:bg-olive text-cream py-3 rounded-lg text-xs uppercase tracking-[0.2em] font-bold transition">
-              Save Website Banners
+            <div class="grid sm:grid-cols-2 gap-3 text-xs">
+              <div>
+                <label class="block font-bold text-espresso mb-1">Online Payment Link (Ziina / Stripe — Optional)</label>
+                <input id="setPaymentLink" type="url" placeholder="https://pay.ziina.com/..." class="w-full border border-creamBorder rounded-lg px-3 py-2" />
+              </div>
+              <div>
+                <label class="block font-bold text-espresso mb-1">Default Footwear Sizes (comma separated)</label>
+                <input id="setDefaultSizes" type="text" placeholder="40/6.5,41/7,42/8,43/9,44/10,45/11,46/12" class="w-full border border-creamBorder rounded-lg px-3 py-2" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Banners, Story Photos & Custom Logo -->
+          <div class="bg-white p-5 rounded-xl border border-creamBorder space-y-4">
+            <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-olive border-b border-creamBorder pb-2">2. Banners, Story Photos &amp; Logo</h3>
+            <div class="grid lg:grid-cols-2 gap-4 text-xs">
+              <div class="p-3.5 rounded-lg bg-creamSoft border border-creamBorder space-y-2">
+                <label class="block font-bold text-espressoDeep">Main Hero Background Image (ImgBB URL or images/hero.jpg)</label>
+                <input id="setHeroImage" type="text" placeholder="images/hero.jpg or https://i.ibb.co/..." class="banner-input w-full bg-white border border-creamBorder rounded-lg px-3 py-2" />
+                <div class="flex items-center justify-between gap-3 pt-1">
+                  <label class="font-semibold text-espresso">Hero Image Brightness:</label>
+                  <select id="setHeroOpacity" class="bg-white border border-creamBorder rounded-lg px-2.5 py-1 font-semibold">
+                    <option value="0.40">40% (Dark Luxury)</option>
+                    <option value="0.55">55% (Balanced)</option>
+                    <option value="0.70">70% (Bright &amp; Clear)</option>
+                    <option value="0.85">85% (Very Bright)</option>
+                  </select>
+                </div>
+                <img id="prevHeroImage" class="hidden w-full h-32 object-cover rounded-lg border border-creamBorder mt-2" />
+              </div>
+
+              <div class="space-y-3">
+                <div class="p-3 rounded-lg bg-creamSoft border border-creamBorder space-y-1.5">
+                  <label class="block font-bold text-espressoDeep">Story Photo 1</label>
+                  <input id="setStory1" type="text" placeholder="images/story1.jpg or https://i.ibb.co/..." class="banner-input w-full bg-white border border-creamBorder rounded-lg px-3 py-1.5" />
+                  <img id="prevStory1" class="hidden w-full h-20 object-cover rounded border border-creamBorder" />
+                </div>
+                <div class="p-3 rounded-lg bg-creamSoft border border-creamBorder space-y-1.5">
+                  <label class="block font-bold text-espressoDeep">Story Photo 2</label>
+                  <input id="setStory2" type="text" placeholder="images/story2.jpg or https://i.ibb.co/..." class="banner-input w-full bg-white border border-creamBorder rounded-lg px-3 py-1.5" />
+                  <img id="prevStory2" class="hidden w-full h-20 object-cover rounded border border-creamBorder" />
+                </div>
+              </div>
+            </div>
+
+            <div class="text-xs">
+              <label class="block font-bold text-espresso mb-1">Custom PNG Logo URL (Leave empty to keep built-in MERAKI logo)</label>
+              <input id="setLogoImage" type="text" placeholder="images/meraki-logo.png or https://i.ibb.co/..." class="banner-input w-full border border-creamBorder rounded-lg px-3 py-2" />
+            </div>
+          </div>
+
+          <!-- 3. Website Texts (English & Arabic) -->
+          <div class="bg-white p-5 rounded-xl border border-creamBorder space-y-4">
+            <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-olive border-b border-creamBorder pb-2">3. Website Texts &amp; Offers (English &amp; Arabic)</h3>
+            <div class="grid sm:grid-cols-2 gap-3 text-xs">
+              <div>
+                <label class="block font-bold text-espresso mb-1">Top Announcement Bar (English)</label>
+                <input id="setAnnounceEn" type="text" placeholder="Complimentary UAE Delivery on Orders Above AED 150" class="w-full border border-creamBorder rounded-lg px-3 py-2" />
+              </div>
+              <div>
+                <label class="block font-bold text-espresso mb-1">Top Announcement Bar (Arabic)</label>
+                <input id="setAnnounceAr" dir="rtl" type="text" placeholder="توصيل مجاني داخل الإمارات للطلبات فوق 150 درهم" class="w-full border border-creamBorder rounded-lg px-3 py-2" />
+              </div>
+              <div>
+                <label class="block font-bold text-espresso mb-1">Hero Main Heading (English)</label>
+                <input id="setHeroTitleEn" type="text" placeholder="Signature of Prestige" class="w-full border border-creamBorder rounded-lg px-3 py-2" />
+              </div>
+              <div>
+                <label class="block font-bold text-espresso mb-1">Hero Main Heading (Arabic)</label>
+                <input id="setHeroTitleAr" dir="rtl" type="text" placeholder="عنوان الفخامة والأناقة" class="w-full border border-creamBorder rounded-lg px-3 py-2" />
+              </div>
+              <div>
+                <label class="block font-bold text-espresso mb-1">Hero Subtitle (English)</label>
+                <textarea id="setHeroSubEn" rows="2" placeholder="Handcrafted Arabic leather sandals..." class="w-full border border-creamBorder rounded-lg px-3 py-2"></textarea>
+              </div>
+              <div>
+                <label class="block font-bold text-espresso mb-1">Hero Subtitle (Arabic)</label>
+                <textarea id="setHeroSubAr" dir="rtl" rows="2" placeholder="نعال إماراتية جلدية فاخرة..." class="w-full border border-creamBorder rounded-lg px-3 py-2"></textarea>
+              </div>
+              <div>
+                <label class="block font-bold text-espresso mb-1">Brand Quote / Manifesto (English)</label>
+                <input id="setQuoteEn" type="text" placeholder="To craft with soul, creativity, and love..." class="w-full border border-creamBorder rounded-lg px-3 py-2" />
+              </div>
+              <div>
+                <label class="block font-bold text-espresso mb-1">Brand Quote / Manifesto (Arabic)</label>
+                <input id="setQuoteAr" dir="rtl" type="text" placeholder="أن تصنع بروح وإبداع وحب..." class="w-full border border-creamBorder rounded-lg px-3 py-2" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Live Color Theme Picker -->
+          <div class="bg-white p-5 rounded-xl border border-creamBorder space-y-4">
+            <div class="flex items-center justify-between border-b border-creamBorder pb-2">
+              <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-olive">4. Website Color Theme</h3>
+              <button id="resetColorsBtn" type="button" class="text-[11px] font-bold text-espresso underline hover:text-olive">Reset Default MERAKI Colors</button>
+            </div>
+            <div class="grid sm:grid-cols-3 gap-4 text-xs">
+              <label class="flex items-center gap-3 p-3 rounded-lg bg-creamSoft border border-creamBorder cursor-pointer">
+                <input id="setColorOlive" type="color" value="#5C632D" class="w-10 h-10 rounded cursor-pointer border-0 bg-transparent" />
+                <div>
+                  <div class="font-bold text-espressoDeep">Primary Accent (Olive)</div>
+                  <div id="hexOlive" class="text-espresso/70 font-mono">#5C632D</div>
+                </div>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-lg bg-creamSoft border border-creamBorder cursor-pointer">
+                <input id="setColorEspresso" type="color" value="#5A2F22" class="w-10 h-10 rounded cursor-pointer border-0 bg-transparent" />
+                <div>
+                  <div class="font-bold text-espressoDeep">Dark Tone (Leather Brown)</div>
+                  <div id="hexEspresso" class="text-espresso/70 font-mono">#5A2F22</div>
+                </div>
+              </label>
+              <label class="flex items-center gap-3 p-3 rounded-lg bg-creamSoft border border-creamBorder cursor-pointer">
+                <input id="setColorCream" type="color" value="#F5EDC9" class="w-10 h-10 rounded cursor-pointer border-0 bg-transparent" />
+                <div>
+                  <div class="font-bold text-espressoDeep">Background Tone (Cream)</div>
+                  <div id="hexCream" class="text-espresso/70 font-mono">#F5EDC9</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <button id="saveSettingsBtn" type="submit" class="w-full bg-espresso hover:bg-olive text-cream py-3.5 rounded-xl text-xs uppercase tracking-[0.22em] font-bold transition shadow-md">
+            Save All Website Settings
+          </button>
+        </form>
+      </section>
+
+      <!-- ==================== TAB 4: ACCOUNT & PASSWORD ==================== -->
+      <section id="accountSection" class="hidden grid md:grid-cols-2 gap-6">
+        <!-- Change Current Password -->
+        <div class="bg-white p-6 rounded-xl border border-creamBorder space-y-4">
+          <div>
+            <h2 class="font-serif text-2xl font-bold text-espressoDeep">Change Admin Password</h2>
+            <p class="text-xs text-espresso/70 mt-1">Signed in as: <strong id="accountEmailText" class="text-espressoDeep"></strong></p>
+          </div>
+
+          <div id="passStatusMsg" class="hidden"></div>
+
+          <form id="changePasswordForm" class="space-y-3 text-sm">
+            <div>
+              <label class="block text-xs font-bold text-espresso mb-1">Current Password *</label>
+              <input id="currentPassInput" type="password" required class="w-full border border-creamBorder rounded-lg px-3 py-2" placeholder="Enter current password" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-espresso mb-1">New Password * (Min 6 characters)</label>
+              <input id="newPassInput" type="password" required minlength="6" class="w-full border border-creamBorder rounded-lg px-3 py-2" placeholder="Enter new password" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-espresso mb-1">Confirm New Password *</label>
+              <input id="confirmPassInput" type="password" required minlength="6" class="w-full border border-creamBorder rounded-lg px-3 py-2" placeholder="Re-enter new password" />
+            </div>
+            <button id="changePassBtn" type="submit" class="w-full bg-espresso hover:bg-olive text-cream py-2.5 rounded-lg text-xs uppercase tracking-[0.18em] font-bold transition">
+              Update Password
             </button>
           </form>
+        </div>
+
+        <!-- Add New Admin User ID Guide -->
+        <div class="bg-white p-6 rounded-xl border border-creamBorder space-y-4">
+          <h2 class="font-serif text-2xl font-bold text-espressoDeep">Add New Admin User ID</h2>
+          <p class="text-xs text-espresso/80 leading-relaxed">
+            For security, Firebase requires new Admin User IDs (Emails) to be created inside your Firebase Console and authorized in Firestore Rules:
+          </p>
+          <ol class="list-decimal pl-5 text-xs text-espresso/85 space-y-2 leading-relaxed">
+            <li>Open <strong>Firebase Authentication → Users</strong> and click <strong>Add user</strong> to set a new Email &amp; Password.</li>
+            <li>Open <strong>Firestore Database → Rules</strong> and add the new email inside <code>isAdmin()</code>, then click <strong>Publish</strong>.</li>
+          </ol>
+          <div class="flex flex-wrap gap-2.5 pt-2">
+            <a href="https://console.firebase.google.com/project/skcgrouponline/authentication/users" target="_blank" rel="noopener"
+              class="bg-olive hover:bg-espresso text-cream text-xs font-bold px-4 py-2.5 rounded-lg transition">
+              Open Firebase Users ↗
+            </a>
+            <a href="https://console.firebase.google.com/project/skcgrouponline/firestore/rules" target="_blank" rel="noopener"
+              class="border border-espresso text-espressoDeep hover:bg-cream text-xs font-bold px-4 py-2.5 rounded-lg transition">
+              Open Firestore Rules ↗
+            </a>
+          </div>
         </div>
       </section>
     </main>
@@ -251,7 +434,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut, EmailAuthProvider, reauthenticateWithCredential, updatePassword } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { getFirestore, collection, onSnapshot, addDoc, updateDoc, setDoc, deleteDoc, doc, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -285,6 +468,7 @@
     let unsubProducts = null;
     let unsubSettings = null;
 
+    // Previews
     function updateImgPreviews() {
       const row = document.getElementById("imgPreviewRow");
       const urls = ["prodImage1", "prodImage2", "prodImage3", "prodImage4"]
@@ -303,11 +487,26 @@
     }
     document.querySelectorAll(".banner-input").forEach(inp => inp.addEventListener("input", updateBannerPreviews));
 
+    function syncColorLabels() {
+      document.getElementById("hexOlive").textContent = document.getElementById("setColorOlive").value.toUpperCase();
+      document.getElementById("hexEspresso").textContent = document.getElementById("setColorEspresso").value.toUpperCase();
+      document.getElementById("hexCream").textContent = document.getElementById("setColorCream").value.toUpperCase();
+    }
+    ["setColorOlive", "setColorEspresso", "setColorCream"].forEach(id => document.getElementById(id).addEventListener("input", syncColorLabels));
+    document.getElementById("resetColorsBtn").onclick = () => {
+      document.getElementById("setColorOlive").value = "#5C632D";
+      document.getElementById("setColorEspresso").value = "#5A2F22";
+      document.getElementById("setColorCream").value = "#F5EDC9";
+      syncColorLabels();
+    };
+
+    // Auth Listener
     onAuthStateChanged(auth, (user) => {
       if (user) {
         document.getElementById("loginScreen").classList.add("hidden");
         document.getElementById("dashboard").classList.remove("hidden");
         document.getElementById("adminEmailDisplay").textContent = user.email;
+        document.getElementById("accountEmailText").textContent = user.email;
         startListeners();
       } else {
         document.getElementById("dashboard").classList.add("hidden");
@@ -332,18 +531,19 @@
     };
     document.getElementById("logoutBtn").onclick = () => signOut(auth);
 
-    // Tab Navigation
+    // Tabs
     const tabs = [
       { btn: document.getElementById("tabOrdersBtn"), sec: document.getElementById("ordersSection") },
       { btn: document.getElementById("tabProductsBtn"), sec: document.getElementById("productsSection") },
-      { btn: document.getElementById("tabBannersBtn"), sec: document.getElementById("bannersSection") }
+      { btn: document.getElementById("tabSettingsBtn"), sec: document.getElementById("settingsSection") },
+      { btn: document.getElementById("tabAccountBtn"), sec: document.getElementById("accountSection") }
     ];
     function activateTab(activeIdx) {
       tabs.forEach((t, i) => {
         t.sec.classList.toggle("hidden", i !== activeIdx);
         t.btn.className = i === activeIdx
-          ? "px-5 py-2.5 text-xs uppercase tracking-wider font-bold border-b-2 border-espresso text-espressoDeep whitespace-nowrap"
-          : "px-5 py-2.5 text-xs uppercase tracking-wider font-bold border-b-2 border-transparent text-espresso/60 whitespace-nowrap";
+          ? "px-4 sm:px-5 py-2.5 text-xs uppercase tracking-wider font-bold border-b-2 border-espresso text-espressoDeep whitespace-nowrap"
+          : "px-4 sm:px-5 py-2.5 text-xs uppercase tracking-wider font-bold border-b-2 border-transparent text-espresso/60 whitespace-nowrap";
       });
     }
     tabs.forEach((t, i) => t.btn.onclick = () => activateTab(i));
@@ -352,7 +552,7 @@
       unsubOrders = onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), (snap) => {
         orders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         renderStats(); renderOrders();
-      }, (err) => alert("Orders Permission Error: " + err.message));
+      }, (err) => alert("Orders Permission Error: Check Firestore Rules. " + err.message));
 
       unsubProducts = onSnapshot(query(collection(db, "products"), orderBy("createdAt", "desc")), (snap) => {
         products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -362,42 +562,137 @@
       unsubSettings = onSnapshot(doc(db, "settings", "store"), (snap) => {
         if (!snap.exists()) return;
         const s = snap.data();
+        document.getElementById("setBrandName").value = s.brandName || "";
+        document.getElementById("setBrandNameAr").value = s.brandNameAr || "";
+        document.getElementById("setWhatsapp").value = s.whatsappNumber || "";
+        document.getElementById("setEmail").value = s.email || "";
+        document.getElementById("setDeliveryFee").value = s.deliveryFee ?? "";
+        document.getElementById("setFreeDeliveryMin").value = s.freeDeliveryMin ?? "";
+        document.getElementById("setBankName").value = s.bankName || "";
+        document.getElementById("setIban").value = s.iban || "";
+        document.getElementById("setPaymentLink").value = s.paymentLink || "";
+        document.getElementById("setDefaultSizes").value = Array.isArray(s.defaultSizes) ? s.defaultSizes.join(",") : (s.defaultSizes || "");
+
         document.getElementById("setHeroImage").value = s.heroImage || "";
         document.getElementById("setHeroOpacity").value = s.heroOpacity || "0.40";
         document.getElementById("setStory1").value = s.storyImage1 || "";
         document.getElementById("setStory2").value = s.storyImage2 || "";
         document.getElementById("setLogoImage").value = s.logoImage || "";
+
+        document.getElementById("setAnnounceEn").value = s.announceEn || "";
+        document.getElementById("setAnnounceAr").value = s.announceAr || "";
+        document.getElementById("setHeroTitleEn").value = s.heroTitleEn || "";
+        document.getElementById("setHeroTitleAr").value = s.heroTitleAr || "";
+        document.getElementById("setHeroSubEn").value = s.heroSubEn || "";
+        document.getElementById("setHeroSubAr").value = s.heroSubAr || "";
+        document.getElementById("setQuoteEn").value = s.quoteEn || "";
+        document.getElementById("setQuoteAr").value = s.quoteAr || "";
+
+        if (s.colorOlive) document.getElementById("setColorOlive").value = s.colorOlive;
+        if (s.colorEspresso) document.getElementById("setColorEspresso").value = s.colorEspresso;
+        if (s.colorCream) document.getElementById("setColorCream").value = s.colorCream;
+        syncColorLabels();
         updateBannerPreviews();
       });
     }
 
-    // Save Banners & Logo Settings
-    document.getElementById("bannersForm").onsubmit = async (e) => {
+    // Save All Site Settings
+    document.getElementById("settingsForm").onsubmit = async (e) => {
       e.preventDefault();
-      const btn = document.getElementById("saveBannersBtn");
-      const msg = document.getElementById("bannerStatusMsg");
-      btn.disabled = true; btn.textContent = "Saving...";
+      const btn1 = document.getElementById("saveSettingsBtn");
+      const btn2 = document.getElementById("saveSettingsTopBtn");
+      const msg = document.getElementById("settingsStatusMsg");
+      btn1.disabled = btn2.disabled = true;
+      btn1.textContent = btn2.textContent = "Saving...";
       msg.classList.add("hidden");
 
-      try {
-        await setDoc(doc(db, "settings", "store"), {
-          heroImage: document.getElementById("setHeroImage").value.trim(),
-          heroOpacity: document.getElementById("setHeroOpacity").value,
-          storyImage1: document.getElementById("setStory1").value.trim(),
-          storyImage2: document.getElementById("setStory2").value.trim(),
-          logoImage: document.getElementById("setLogoImage").value.trim(),
-          updatedAt: serverTimestamp()
-        }, { merge: true });
+      const delFee = parseFloat(document.getElementById("setDeliveryFee").value);
+      const freeMin = parseFloat(document.getElementById("setFreeDeliveryMin").value);
+      const rawSizes = document.getElementById("setDefaultSizes").value.trim();
 
+      const payload = {
+        brandName: document.getElementById("setBrandName").value.trim(),
+        brandNameAr: document.getElementById("setBrandNameAr").value.trim(),
+        whatsappNumber: document.getElementById("setWhatsapp").value.replace(/\D/g, ""),
+        email: document.getElementById("setEmail").value.trim(),
+        deliveryFee: isNaN(delFee) ? 15 : delFee,
+        freeDeliveryMin: isNaN(freeMin) ? 150 : freeMin,
+        bankName: document.getElementById("setBankName").value.trim(),
+        iban: document.getElementById("setIban").value.trim(),
+        paymentLink: document.getElementById("setPaymentLink").value.trim(),
+        defaultSizes: rawSizes ? rawSizes.split(",").map(s => s.trim()).filter(Boolean) : [],
+
+        heroImage: document.getElementById("setHeroImage").value.trim(),
+        heroOpacity: document.getElementById("setHeroOpacity").value,
+        storyImage1: document.getElementById("setStory1").value.trim(),
+        storyImage2: document.getElementById("setStory2").value.trim(),
+        logoImage: document.getElementById("setLogoImage").value.trim(),
+
+        announceEn: document.getElementById("setAnnounceEn").value.trim(),
+        announceAr: document.getElementById("setAnnounceAr").value.trim(),
+        heroTitleEn: document.getElementById("setHeroTitleEn").value.trim(),
+        heroTitleAr: document.getElementById("setHeroTitleAr").value.trim(),
+        heroSubEn: document.getElementById("setHeroSubEn").value.trim(),
+        heroSubAr: document.getElementById("setHeroSubAr").value.trim(),
+        quoteEn: document.getElementById("setQuoteEn").value.trim(),
+        quoteAr: document.getElementById("setQuoteAr").value.trim(),
+
+        colorOlive: document.getElementById("setColorOlive").value,
+        colorEspresso: document.getElementById("setColorEspresso").value,
+        colorCream: document.getElementById("setColorCream").value,
+        updatedAt: serverTimestamp()
+      };
+
+      try {
+        await setDoc(doc(db, "settings", "store"), payload, { merge: true });
+        msg.className = "text-xs font-semibold p-3.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200";
+        msg.textContent = "✓ All website settings saved! Open or refresh your live store to see the updates.";
+        msg.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        msg.className = "text-xs font-semibold p-3.5 rounded-lg bg-red-50 text-red-700 border border-red-200";
+        msg.textContent = "Error: " + err.message + " (Make sure you published Firestore Rules for /settings)";
+        msg.classList.remove("hidden");
+      } finally {
+        btn1.disabled = btn2.disabled = false;
+        btn1.textContent = "Save All Website Settings";
+        btn2.textContent = "Save All Changes";
+      }
+    };
+
+    // Change Password Directly Inside Admin Panel
+    document.getElementById("changePasswordForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const currentPass = document.getElementById("currentPassInput").value;
+      const newPass = document.getElementById("newPassInput").value;
+      const confirmPass = document.getElementById("confirmPassInput").value;
+      const msg = document.getElementById("passStatusMsg");
+      const btn = document.getElementById("changePassBtn");
+      msg.classList.add("hidden");
+
+      if (newPass !== confirmPass) {
+        msg.className = "text-xs font-semibold p-3 rounded-lg bg-red-50 text-red-700 border border-red-200";
+        msg.textContent = "New password and Confirm password do not match.";
+        msg.classList.remove("hidden");
+        return;
+      }
+
+      btn.disabled = true; btn.textContent = "Updating...";
+      try {
+        const user = auth.currentUser;
+        const cred = EmailAuthProvider.credential(user.email, currentPass);
+        await reauthenticateWithCredential(user, cred);
+        await updatePassword(user, newPass);
+        document.getElementById("changePasswordForm").reset();
         msg.className = "text-xs font-semibold p-3 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200";
-        msg.textContent = "✓ Saved! Refresh your store page to see the new banner immediately.";
+        msg.textContent = "✓ Password updated successfully! Use your new password next time you sign in.";
         msg.classList.remove("hidden");
       } catch (err) {
         msg.className = "text-xs font-semibold p-3 rounded-lg bg-red-50 text-red-700 border border-red-200";
-        msg.textContent = "Error: " + err.message + " (Make sure you published the updated Firestore Rules for /settings)";
+        msg.textContent = "Failed: " + err.message;
         msg.classList.remove("hidden");
       } finally {
-        btn.disabled = false; btn.textContent = "Save Website Banners";
+        btn.disabled = false; btn.textContent = "Update Password";
       }
     };
 
@@ -441,7 +736,7 @@
         const dateStr = o.createdAt?.toDate ? o.createdAt.toDate().toLocaleString() : "Just now";
         const itemsHtml = (o.items || []).map(i => `<li>${escapeHtml(i.name)} × ${i.qty} — AED ${(i.price * i.qty).toFixed(2)}</li>`).join("");
         const waNum = formatUaePhone(o.phone);
-        const waMsg = `Hello ${o.customerName}, your MERAKI order ${o.orderId} status is now: ${o.status}. Total: AED ${Number(o.total).toFixed(2)}.`;
+        const waMsg = `Hello ${o.customerName}, your order ${o.orderId} status is now: ${o.status}. Total: AED ${Number(o.total).toFixed(2)}.`;
         const card = document.createElement("div");
         card.className = "bg-white p-4 rounded-xl border border-creamBorder shadow-xs space-y-3";
         card.innerHTML = `
@@ -479,7 +774,6 @@
       });
     }
 
-    // Add / Update Product
     document.getElementById("productForm").onsubmit = async (e) => {
       e.preventDefault();
       const btn = document.getElementById("saveProductBtn");
