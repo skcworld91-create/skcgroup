@@ -3,75 +3,104 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SKC.ae — Seller Admin Central</title>
+  <title>MERAKI — Admin Panel</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>body { font-family: 'Inter', sans-serif; }</style>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            oliveDeep: '#4F5624',
+            olive: '#5C632D',
+            espresso: '#5A2F22',
+            espressoDeep: '#3B1E15',
+            cream: '#F5EDC9',
+            creamSoft: '#FAF6E8',
+            creamBorder: '#E5DAB0',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #FAF6E8; color: #3B1E15; }
+    .olive-textured {
+      background-color: #545B26;
+      background-image: linear-gradient(145deg, #5C632C 0%, #4E5423 55%, #464C1F 100%);
+    }
+  </style>
 </head>
-<body class="bg-slate-100 text-slate-900 min-h-screen">
+<body class="min-h-screen">
 
   <!-- Login Screen -->
-  <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4 bg-[#131921]">
-    <div class="bg-white w-full max-w-sm rounded-xl shadow-2xl p-6 space-y-4">
-      <div class="text-center">
-        <div class="text-2xl font-extrabold text-[#131921]">SKC<span class="text-[#f08804]">.ae</span> Seller Central</div>
-        <p class="text-xs text-slate-500 mt-1">Sign in with your Firebase Admin account</p>
+  <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4 olive-textured">
+    <div class="bg-creamSoft w-full max-w-sm rounded-xl shadow-2xl p-7 space-y-5 border border-creamBorder">
+      <div class="text-center space-y-2">
+        <div id="loginLogoWrap" class="w-40 mx-auto text-oliveDeep"></div>
+        <p class="text-[11px] uppercase tracking-[0.2em] text-espresso/70 font-semibold">Admin Portal</p>
       </div>
-      <div id="loginError" class="hidden bg-red-50 text-red-700 text-xs p-3 rounded-lg"></div>
-      <form id="loginForm" class="space-y-3 text-sm">
+      <div id="loginError" class="hidden bg-red-50 text-red-700 text-xs p-3 rounded-lg border border-red-200"></div>
+      <form id="loginForm" class="space-y-3.5 text-sm">
         <div>
-          <label class="block font-semibold text-xs mb-1">Admin Email</label>
-          <input id="loginEmail" type="email" required class="w-full border rounded-lg px-3 py-2" placeholder="admin@gmail.com" />
+          <label class="block text-xs font-bold text-espresso mb-1">Admin Email</label>
+          <input id="loginEmail" type="email" required class="w-full bg-white border border-creamBorder rounded-lg px-3 py-2 focus:outline-none focus:border-olive" placeholder="admin@gmail.com" />
         </div>
         <div>
-          <label class="block font-semibold text-xs mb-1">Password</label>
-          <input id="loginPassword" type="password" required class="w-full border rounded-lg px-3 py-2" placeholder="••••••••" />
+          <label class="block text-xs font-bold text-espresso mb-1">Password</label>
+          <input id="loginPassword" type="password" required class="w-full bg-white border border-creamBorder rounded-lg px-3 py-2 focus:outline-none focus:border-olive" placeholder="••••••••" />
         </div>
-        <button id="loginBtn" type="submit" class="w-full bg-[#ffd814] hover:bg-[#f7ca00] text-slate-900 py-2.5 rounded-full font-bold transition">
+        <button id="loginBtn" type="submit" class="w-full bg-espresso hover:bg-olive text-cream py-2.5 rounded-lg text-xs uppercase tracking-[0.18em] font-bold transition">
           Sign In
         </button>
       </form>
       <div class="text-center">
-        <a href="index.html" class="text-xs text-[#007185] hover:underline">← Back to Store</a>
+        <a href="index.html" class="text-xs text-olive hover:underline font-semibold">← Back to Store</a>
       </div>
     </div>
   </div>
 
   <!-- Admin Dashboard -->
   <div id="dashboard" class="hidden">
-    <header class="bg-[#131921] text-white px-4 py-3 sticky top-0 z-20 shadow">
-      <div class="max-w-6xl mx-auto flex items-center justify-between">
-        <div>
-          <h1 class="font-extrabold text-lg">SKC<span class="text-[#febd69]">.ae</span> Seller Admin</h1>
-          <p id="adminEmailDisplay" class="text-xs text-slate-300"></p>
+    <header class="olive-textured text-cream px-4 py-3 sticky top-0 z-20 shadow-md border-b border-cream/20">
+      <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div id="headerLogoWrap" class="w-28 sm:w-32 text-cream"></div>
+          <span class="hidden sm:inline-block text-[10px] uppercase tracking-[0.2em] bg-cream/15 px-2.5 py-1 rounded text-cream/90">Admin</span>
         </div>
-        <div class="flex items-center gap-3 text-xs">
-          <a href="index.html" target="_blank" class="bg-[#febd69] text-slate-900 font-bold px-3 py-1.5 rounded-lg">View Store ↗</a>
-          <button id="logoutBtn" class="bg-red-600 hover:bg-red-700 px-3 py-1.5 rounded-lg font-medium">Logout</button>
+        <div class="flex items-center gap-2.5 text-xs">
+          <span id="adminEmailDisplay" class="hidden md:inline text-cream/80 text-[11px]"></span>
+          <a href="index.html" target="_blank" class="bg-cream text-espressoDeep hover:bg-white font-bold px-3 py-1.5 rounded-lg transition">View Store ↗</a>
+          <button id="logoutBtn" class="bg-espressoDeep hover:bg-red-700 text-cream px-3 py-1.5 rounded-lg font-semibold transition">Logout</button>
         </div>
       </div>
     </header>
 
-    <main class="max-w-6xl mx-auto p-4 space-y-6">
+    <main class="max-w-6xl mx-auto p-4 sm:p-6 space-y-6">
       <!-- Stats -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white p-4 rounded-xl border"><div class="text-xs text-slate-500">Total Orders</div><div id="statOrders" class="text-2xl font-bold mt-1">0</div></div>
-        <div class="bg-white p-4 rounded-xl border"><div class="text-xs text-slate-500">Pending Orders</div><div id="statPending" class="text-2xl font-bold text-amber-600 mt-1">0</div></div>
-        <div class="bg-white p-4 rounded-xl border"><div class="text-xs text-slate-500">Total Sales (AED)</div><div id="statRevenue" class="text-2xl font-bold text-emerald-700 mt-1">AED 0</div></div>
-        <div class="bg-white p-4 rounded-xl border"><div class="text-xs text-slate-500">Total Products</div><div id="statProducts" class="text-2xl font-bold mt-1">0</div></div>
+        <div class="bg-white p-4 rounded-xl border border-creamBorder"><div class="text-xs text-espresso/70 font-medium">Total Orders</div><div id="statOrders" class="text-2xl font-bold text-espressoDeep mt-1">0</div></div>
+        <div class="bg-white p-4 rounded-xl border border-creamBorder"><div class="text-xs text-espresso/70 font-medium">Pending Orders</div><div id="statPending" class="text-2xl font-bold text-amber-700 mt-1">0</div></div>
+        <div class="bg-white p-4 rounded-xl border border-creamBorder"><div class="text-xs text-espresso/70 font-medium">Total Sales (AED)</div><div id="statRevenue" class="text-2xl font-bold text-olive mt-1">AED 0</div></div>
+        <div class="bg-white p-4 rounded-xl border border-creamBorder"><div class="text-xs text-espresso/70 font-medium">Total Products</div><div id="statProducts" class="text-2xl font-bold text-espressoDeep mt-1">0</div></div>
       </div>
 
       <!-- Tabs -->
-      <div class="flex gap-2 border-b">
-        <button id="tabOrdersBtn" class="px-5 py-2.5 text-sm font-bold border-b-2 border-[#131921] text-[#131921]">Orders</button>
-        <button id="tabProductsBtn" class="px-5 py-2.5 text-sm font-bold border-b-2 border-transparent text-slate-500">Products & Deals</button>
+      <div class="flex gap-2 border-b border-creamBorder overflow-x-auto">
+        <button id="tabOrdersBtn" class="px-5 py-2.5 text-xs uppercase tracking-wider font-bold border-b-2 border-espresso text-espressoDeep whitespace-nowrap">Orders</button>
+        <button id="tabProductsBtn" class="px-5 py-2.5 text-xs uppercase tracking-wider font-bold border-b-2 border-transparent text-espresso/60 whitespace-nowrap">Products</button>
+        <button id="tabBannersBtn" class="px-5 py-2.5 text-xs uppercase tracking-wider font-bold border-b-2 border-transparent text-espresso/60 whitespace-nowrap">Banners &amp; Logo</button>
       </div>
 
       <!-- ORDERS SECTION -->
       <section id="ordersSection" class="space-y-4">
         <div class="flex flex-wrap gap-2 items-center justify-between">
-          <h2 class="font-bold text-lg">Live Customer Orders</h2>
-          <select id="orderFilter" class="border bg-white rounded-lg px-3 py-1.5 text-sm">
+          <h2 class="font-serif text-2xl font-bold text-espressoDeep">Live Customer Orders</h2>
+          <select id="orderFilter" class="border border-creamBorder bg-white rounded-lg px-3 py-1.5 text-xs font-semibold text-espressoDeep">
             <option value="All">All Statuses</option>
             <option value="Pending">Pending</option>
             <option value="Confirmed">Confirmed</option>
@@ -85,87 +114,136 @@
 
       <!-- PRODUCTS SECTION -->
       <section id="productsSection" class="hidden grid lg:grid-cols-3 gap-6">
-        <div class="bg-white p-5 rounded-xl border h-fit">
-          <h2 id="formTitle" class="font-bold text-lg mb-4">Add New Product</h2>
+        <div class="bg-white p-5 rounded-xl border border-creamBorder h-fit">
+          <h2 id="formTitle" class="font-serif text-2xl font-bold text-espressoDeep mb-4">Add New Product</h2>
           <form id="productForm" class="space-y-3 text-sm">
             <input type="hidden" id="editProductId" />
             <div>
-              <label class="block text-xs font-semibold mb-1">Product Name (English) *</label>
-              <input id="prodName" required type="text" placeholder="e.g. Royal Leather Arabic Sandal" class="w-full border rounded-lg px-3 py-2" />
+              <label class="block text-xs font-bold text-espresso mb-1">Product Name (English) *</label>
+              <input id="prodName" required type="text" placeholder="e.g. Royal Leather Arabic Sandal" class="w-full border border-creamBorder rounded-lg px-3 py-2" />
             </div>
             <div>
-              <label class="block text-xs font-semibold mb-1">Product Name (Arabic — Optional)</label>
-              <input id="prodNameAr" dir="rtl" type="text" placeholder="مثال: نعال عربي جلد فاخر" class="w-full border rounded-lg px-3 py-2" />
+              <label class="block text-xs font-bold text-espresso mb-1">Product Name (Arabic — Optional)</label>
+              <input id="prodNameAr" dir="rtl" type="text" placeholder="مثال: نعال عربي جلد فاخر" class="w-full border border-creamBorder rounded-lg px-3 py-2" />
             </div>
             <div class="grid grid-cols-2 gap-2.5">
               <div>
-                <label class="block text-xs font-semibold mb-1">Category *</label>
-                <input id="prodCategory" required type="text" placeholder="Arabic Sandals" class="w-full border rounded-lg px-3 py-2" />
+                <label class="block text-xs font-bold text-espresso mb-1">Category *</label>
+                <input id="prodCategory" required type="text" placeholder="Arabic Sandals" class="w-full border border-creamBorder rounded-lg px-3 py-2" />
               </div>
               <div>
-                <label class="block text-xs font-semibold mb-1">Brand (Optional)</label>
-                <input id="prodBrand" type="text" placeholder="SKC / Nike" class="w-full border rounded-lg px-3 py-2" />
+                <label class="block text-xs font-bold text-espresso mb-1">Brand (Optional)</label>
+                <input id="prodBrand" type="text" placeholder="MERAKI" class="w-full border border-creamBorder rounded-lg px-3 py-2" />
               </div>
             </div>
-            <div class="grid grid-cols-3 gap-2">
+            <div class="grid grid-cols-2 gap-2.5">
               <div>
-                <label class="block text-xs font-semibold mb-1">Sale Price *</label>
-                <input id="prodPrice" required type="number" step="0.01" min="0" placeholder="89" class="w-full border rounded-lg px-2.5 py-2" />
+                <label class="block text-xs font-bold text-espresso mb-1">Sale Price (AED) *</label>
+                <input id="prodPrice" required type="number" step="0.01" min="0" placeholder="120" class="w-full border border-creamBorder rounded-lg px-2.5 py-2" />
               </div>
               <div>
-                <label class="block text-xs font-semibold mb-1">Old MRP</label>
-                <input id="prodOldPrice" type="number" step="0.01" min="0" placeholder="149" class="w-full border rounded-lg px-2.5 py-2" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold mb-1">Rating</label>
-                <input id="prodRating" type="number" step="0.1" min="1" max="5" value="4.8" class="w-full border rounded-lg px-2.5 py-2" />
+                <label class="block text-xs font-bold text-espresso mb-1">Old MRP (Optional)</label>
+                <input id="prodOldPrice" type="number" step="0.01" min="0" placeholder="180" class="w-full border border-creamBorder rounded-lg px-2.5 py-2" />
               </div>
             </div>
-            <p class="text-[11px] text-slate-500 -mt-1">Tip: Old MRP &gt; Sale Price നൽകിയാൽ ചുവന്ന <strong>% OFF</strong> ബാഡ്ജ് തനിയെ വരും!</p>
 
             <div>
-              <label class="block text-xs font-semibold mb-1">Sizes (Optional — Footwear only)</label>
-              <input id="prodSizes" type="text" placeholder="39,40,41,42,43,44,45 (Leave empty for Watches/Electronics)" class="w-full border rounded-lg px-3 py-2 text-xs" />
+              <label class="block text-xs font-bold text-espresso mb-1">Sizes (Optional — EU/UK)</label>
+              <input id="prodSizes" type="text" placeholder="40/6.5,41/7,42/8,43/9,44/10,45/11" class="w-full border border-creamBorder rounded-lg px-3 py-2 text-xs" />
             </div>
 
             <!-- Multi-Photo Inputs -->
-            <div class="bg-slate-50 p-3 rounded-lg border space-y-2">
-              <div class="text-xs font-bold text-slate-700">Product Photos (Up to 4)</div>
-              <input id="prodImage1" required type="text" placeholder="Main Photo URL * (images/1.jpg or https://i.ibb.co/...)" class="img-url-input w-full border bg-white rounded-lg px-2.5 py-1.5 text-xs" />
-              <input id="prodImage2" type="text" placeholder="Photo 2 (Optional)" class="img-url-input w-full border bg-white rounded-lg px-2.5 py-1.5 text-xs" />
-              <input id="prodImage3" type="text" placeholder="Photo 3 (Optional)" class="img-url-input w-full border bg-white rounded-lg px-2.5 py-1.5 text-xs" />
-              <input id="prodImage4" type="text" placeholder="Photo 4 (Optional)" class="img-url-input w-full border bg-white rounded-lg px-2.5 py-1.5 text-xs" />
+            <div class="bg-creamSoft p-3 rounded-lg border border-creamBorder space-y-2">
+              <div class="text-xs font-bold text-espressoDeep">Product Photos (Up to 4)</div>
+              <input id="prodImage1" required type="text" placeholder="Main Photo URL * (images/1.jpg or https://i.ibb.co/...)" class="img-url-input w-full border border-creamBorder bg-white rounded-lg px-2.5 py-1.5 text-xs" />
+              <input id="prodImage2" type="text" placeholder="Photo 2 (Optional — Hover View)" class="img-url-input w-full border border-creamBorder bg-white rounded-lg px-2.5 py-1.5 text-xs" />
+              <input id="prodImage3" type="text" placeholder="Photo 3 (Optional)" class="img-url-input w-full border border-creamBorder bg-white rounded-lg px-2.5 py-1.5 text-xs" />
+              <input id="prodImage4" type="text" placeholder="Photo 4 (Optional)" class="img-url-input w-full border border-creamBorder bg-white rounded-lg px-2.5 py-1.5 text-xs" />
               <div id="imgPreviewRow" class="flex gap-2 pt-1 flex-wrap"></div>
             </div>
 
             <div>
-              <label class="block text-xs font-semibold mb-1">Description</label>
-              <textarea id="prodDesc" rows="2" placeholder="Product features & quality details..." class="w-full border rounded-lg px-3 py-2"></textarea>
+              <label class="block text-xs font-bold text-espresso mb-1">Description</label>
+              <textarea id="prodDesc" rows="2" placeholder="Leather quality & comfort details..." class="w-full border border-creamBorder rounded-lg px-3 py-2"></textarea>
             </div>
 
             <div class="space-y-1.5 text-xs">
-              <label class="flex items-center gap-2 font-medium text-[#cc0c39]">
-                <input id="prodIsDeal" type="checkbox" class="w-4 h-4 accent-[#cc0c39]" />
-                <span>Show in "Today's Deals" (Limited time deal tag)</span>
+              <label class="flex items-center gap-2 font-semibold text-olive">
+                <input id="prodIsDeal" type="checkbox" class="w-4 h-4 accent-olive" />
+                <span>Show "Sale" Badge</span>
               </label>
-              <label class="flex items-center gap-2 font-medium">
-                <input id="prodInStock" type="checkbox" checked class="w-4 h-4 accent-slate-900" />
+              <label class="flex items-center gap-2 font-semibold text-espressoDeep">
+                <input id="prodInStock" type="checkbox" checked class="w-4 h-4 accent-espresso" />
                 <span>Available in Stock (Show on Store)</span>
               </label>
             </div>
 
             <div class="flex gap-2 pt-2">
-              <button id="saveProductBtn" type="submit" class="flex-1 bg-[#ffd814] hover:bg-[#f7ca00] text-slate-900 py-2.5 rounded-full font-bold transition">
+              <button id="saveProductBtn" type="submit" class="flex-1 bg-espresso hover:bg-olive text-cream py-2.5 rounded-lg text-xs uppercase tracking-wider font-bold transition">
                 Save Product
               </button>
-              <button id="cancelEditBtn" type="button" class="hidden border px-4 py-2.5 rounded-full text-slate-600 text-xs font-bold">Cancel</button>
+              <button id="cancelEditBtn" type="button" class="hidden border border-creamBorder px-4 py-2.5 rounded-lg text-espresso text-xs font-bold">Cancel</button>
             </div>
           </form>
         </div>
 
         <div class="lg:col-span-2 space-y-3">
-          <h2 class="font-bold text-lg">Your Products</h2>
+          <h2 class="font-serif text-2xl font-bold text-espressoDeep">Your Collection</h2>
           <div id="adminProductsList" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- BANNERS & LOGO SECTION -->
+      <section id="bannersSection" class="hidden">
+        <div class="bg-white p-6 rounded-xl border border-creamBorder max-w-2xl space-y-5">
+          <div>
+            <h2 class="font-serif text-2xl font-bold text-espressoDeep">Website Banners &amp; Logo</h2>
+            <p class="text-xs text-espresso/70 mt-1">Paste your ImgBB direct link or GitHub path (e.g., <code>images/hero.jpg</code>) and save to update the live store immediately.</p>
+          </div>
+
+          <div id="bannerStatusMsg" class="hidden text-xs font-semibold p-3 rounded-lg"></div>
+
+          <form id="bannersForm" class="space-y-4 text-sm">
+            <!-- Hero Background Image -->
+            <div class="p-4 rounded-xl bg-creamSoft border border-creamBorder space-y-2.5">
+              <label class="block text-xs font-bold uppercase tracking-wider text-espressoDeep">1. Main Hero Background Image</label>
+              <input id="setHeroImage" type="text" placeholder="images/hero.jpg or https://i.ibb.co/..." class="banner-input w-full bg-white border border-creamBorder rounded-lg px-3 py-2 text-xs" />
+              <div class="flex items-center justify-between gap-4 pt-1">
+                <label class="text-xs font-semibold text-espresso">Image Brightness (Opacity):</label>
+                <select id="setHeroOpacity" class="bg-white border border-creamBorder rounded-lg px-3 py-1.5 text-xs font-semibold">
+                  <option value="0.40">40% (Dark Luxury)</option>
+                  <option value="0.55">55% (Balanced)</option>
+                  <option value="0.70">70% (Bright &amp; Clear)</option>
+                  <option value="0.85">85% (Very Bright)</option>
+                </select>
+              </div>
+              <img id="prevHeroImage" class="hidden w-full h-36 object-cover rounded-lg border border-creamBorder mt-2" />
+            </div>
+
+            <!-- Story Images -->
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-creamSoft border border-creamBorder space-y-2">
+                <label class="block text-xs font-bold uppercase tracking-wider text-espressoDeep">2. Story Photo 1</label>
+                <input id="setStory1" type="text" placeholder="images/story1.jpg or https://i.ibb.co/..." class="banner-input w-full bg-white border border-creamBorder rounded-lg px-3 py-2 text-xs" />
+                <img id="prevStory1" class="hidden w-full h-28 object-cover rounded-lg border border-creamBorder" />
+              </div>
+              <div class="p-4 rounded-xl bg-creamSoft border border-creamBorder space-y-2">
+                <label class="block text-xs font-bold uppercase tracking-wider text-espressoDeep">3. Story Photo 2</label>
+                <input id="setStory2" type="text" placeholder="images/story2.jpg or https://i.ibb.co/..." class="banner-input w-full bg-white border border-creamBorder rounded-lg px-3 py-2 text-xs" />
+                <img id="prevStory2" class="hidden w-full h-28 object-cover rounded-lg border border-creamBorder" />
+              </div>
+            </div>
+
+            <!-- Custom Logo -->
+            <div class="p-4 rounded-xl bg-creamSoft border border-creamBorder space-y-2">
+              <label class="block text-xs font-bold uppercase tracking-wider text-espressoDeep">4. Custom PNG Logo (Optional)</label>
+              <input id="setLogoImage" type="text" placeholder="Leave empty to use built-in MERAKI logo" class="banner-input w-full bg-white border border-creamBorder rounded-lg px-3 py-2 text-xs" />
+            </div>
+
+            <button id="saveBannersBtn" type="submit" class="w-full bg-espresso hover:bg-olive text-cream py-3 rounded-lg text-xs uppercase tracking-[0.2em] font-bold transition">
+              Save Website Banners
+            </button>
+          </form>
         </div>
       </section>
     </main>
@@ -174,7 +252,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import { getFirestore, collection, onSnapshot, addDoc, updateDoc, deleteDoc, doc, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getFirestore, collection, onSnapshot, addDoc, updateDoc, setDoc, deleteDoc, doc, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCXlht_et7aKpHl73Ztup-jZxhIRKjpVOk",
@@ -185,6 +263,18 @@
       appId: "1:459785887201:web:21f8a337a03153705956a0"
     };
 
+    const MERAKI_LOGO_SVG = `
+      <svg viewBox="0 0 420 112" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto block">
+        <path d="M16 74 C10 86, 30 96, 46 86 C60 76, 68 50, 77 32 L92 75 L121 26 C133 8, 165 4, 186 15 C191 18, 194 24, 192 28 C186 15, 162 11, 145 20 C123 32, 118 70, 141 85 C158 96, 180 92, 193 83 C176 99, 144 102, 126 86 C111 72, 113 45, 123 28 L91 84 L74 41 C65 61, 56 85, 38 92 C23 98, 9 87, 16 74 Z" fill="currentColor"/>
+        <text x="147" y="79" fill="currentColor" font-family="'Cinzel','Cormorant Garamond',serif" font-size="60" font-weight="400" letter-spacing="2">E</text>
+        <text x="195" y="79" fill="currentColor" font-family="'Cinzel','Cormorant Garamond',serif" font-size="60" font-weight="400">R</text>
+        <path d="M225 65 C235 80, 249 95, 272 95 C283 95, 290 90, 294 85 C287 94, 274 99, 260 96 C243 92, 232 78, 222 65 Z" fill="currentColor"/>
+        <text x="250" y="79" fill="currentColor" font-family="'Cinzel','Cormorant Garamond',serif" font-size="60" font-weight="400" letter-spacing="10">AKI</text>
+      </svg>`;
+
+    document.getElementById("loginLogoWrap").innerHTML = MERAKI_LOGO_SVG;
+    document.getElementById("headerLogoWrap").innerHTML = MERAKI_LOGO_SVG;
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
@@ -193,14 +283,25 @@
     let products = [];
     let unsubOrders = null;
     let unsubProducts = null;
+    let unsubSettings = null;
 
     function updateImgPreviews() {
       const row = document.getElementById("imgPreviewRow");
       const urls = ["prodImage1", "prodImage2", "prodImage3", "prodImage4"]
         .map(id => document.getElementById(id).value.trim()).filter(Boolean);
-      row.innerHTML = urls.map(u => `<img src="${u}" onerror="this.style.display='none'" class="w-12 h-12 rounded object-cover border bg-white" />`).join("");
+      row.innerHTML = urls.map(u => `<img src="${u}" onerror="this.style.display='none'" class="w-12 h-12 rounded object-cover border border-creamBorder bg-white" />`).join("");
     }
     document.querySelectorAll(".img-url-input").forEach(inp => inp.addEventListener("input", updateImgPreviews));
+
+    function updateBannerPreviews() {
+      [["setHeroImage", "prevHeroImage"], ["setStory1", "prevStory1"], ["setStory2", "prevStory2"]].forEach(([inpId, imgId]) => {
+        const val = document.getElementById(inpId).value.trim();
+        const img = document.getElementById(imgId);
+        if (val) { img.src = val; img.classList.remove("hidden"); }
+        else { img.classList.add("hidden"); }
+      });
+    }
+    document.querySelectorAll(".banner-input").forEach(inp => inp.addEventListener("input", updateBannerPreviews));
 
     onAuthStateChanged(auth, (user) => {
       if (user) {
@@ -213,6 +314,7 @@
         document.getElementById("loginScreen").classList.remove("hidden");
         if (unsubOrders) unsubOrders();
         if (unsubProducts) unsubProducts();
+        if (unsubSettings) unsubSettings();
       }
     });
 
@@ -230,21 +332,21 @@
     };
     document.getElementById("logoutBtn").onclick = () => signOut(auth);
 
-    const tabOrdersBtn = document.getElementById("tabOrdersBtn");
-    const tabProductsBtn = document.getElementById("tabProductsBtn");
-    const ordersSection = document.getElementById("ordersSection");
-    const productsSection = document.getElementById("productsSection");
-
-    tabOrdersBtn.onclick = () => {
-      ordersSection.classList.remove("hidden"); productsSection.classList.add("hidden");
-      tabOrdersBtn.className = "px-5 py-2.5 text-sm font-bold border-b-2 border-[#131921] text-[#131921]";
-      tabProductsBtn.className = "px-5 py-2.5 text-sm font-bold border-b-2 border-transparent text-slate-500";
-    };
-    tabProductsBtn.onclick = () => {
-      productsSection.classList.remove("hidden"); ordersSection.classList.add("hidden");
-      tabProductsBtn.className = "px-5 py-2.5 text-sm font-bold border-b-2 border-[#131921] text-[#131921]";
-      tabOrdersBtn.className = "px-5 py-2.5 text-sm font-bold border-b-2 border-transparent text-slate-500";
-    };
+    // Tab Navigation
+    const tabs = [
+      { btn: document.getElementById("tabOrdersBtn"), sec: document.getElementById("ordersSection") },
+      { btn: document.getElementById("tabProductsBtn"), sec: document.getElementById("productsSection") },
+      { btn: document.getElementById("tabBannersBtn"), sec: document.getElementById("bannersSection") }
+    ];
+    function activateTab(activeIdx) {
+      tabs.forEach((t, i) => {
+        t.sec.classList.toggle("hidden", i !== activeIdx);
+        t.btn.className = i === activeIdx
+          ? "px-5 py-2.5 text-xs uppercase tracking-wider font-bold border-b-2 border-espresso text-espressoDeep whitespace-nowrap"
+          : "px-5 py-2.5 text-xs uppercase tracking-wider font-bold border-b-2 border-transparent text-espresso/60 whitespace-nowrap";
+      });
+    }
+    tabs.forEach((t, i) => t.btn.onclick = () => activateTab(i));
 
     function startListeners() {
       unsubOrders = onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), (snap) => {
@@ -256,7 +358,48 @@
         products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         renderStats(); renderAdminProducts();
       });
+
+      unsubSettings = onSnapshot(doc(db, "settings", "store"), (snap) => {
+        if (!snap.exists()) return;
+        const s = snap.data();
+        document.getElementById("setHeroImage").value = s.heroImage || "";
+        document.getElementById("setHeroOpacity").value = s.heroOpacity || "0.40";
+        document.getElementById("setStory1").value = s.storyImage1 || "";
+        document.getElementById("setStory2").value = s.storyImage2 || "";
+        document.getElementById("setLogoImage").value = s.logoImage || "";
+        updateBannerPreviews();
+      });
     }
+
+    // Save Banners & Logo Settings
+    document.getElementById("bannersForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("saveBannersBtn");
+      const msg = document.getElementById("bannerStatusMsg");
+      btn.disabled = true; btn.textContent = "Saving...";
+      msg.classList.add("hidden");
+
+      try {
+        await setDoc(doc(db, "settings", "store"), {
+          heroImage: document.getElementById("setHeroImage").value.trim(),
+          heroOpacity: document.getElementById("setHeroOpacity").value,
+          storyImage1: document.getElementById("setStory1").value.trim(),
+          storyImage2: document.getElementById("setStory2").value.trim(),
+          logoImage: document.getElementById("setLogoImage").value.trim(),
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+
+        msg.className = "text-xs font-semibold p-3 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200";
+        msg.textContent = "✓ Saved! Refresh your store page to see the new banner immediately.";
+        msg.classList.remove("hidden");
+      } catch (err) {
+        msg.className = "text-xs font-semibold p-3 rounded-lg bg-red-50 text-red-700 border border-red-200";
+        msg.textContent = "Error: " + err.message + " (Make sure you published the updated Firestore Rules for /settings)";
+        msg.classList.remove("hidden");
+      } finally {
+        btn.disabled = false; btn.textContent = "Save Website Banners";
+      }
+    };
 
     function renderStats() {
       document.getElementById("statOrders").textContent = orders.length;
@@ -285,7 +428,7 @@
       const filtered = filter === "All" ? orders : orders.filter(o => o.status === filter);
       list.innerHTML = "";
       if (filtered.length === 0) {
-        list.innerHTML = `<div class="bg-white p-8 rounded-xl border text-center text-slate-400 text-sm">No orders found.</div>`;
+        list.innerHTML = `<div class="bg-white p-8 rounded-xl border border-creamBorder text-center text-espresso/50 text-sm">No orders found.</div>`;
         return;
       }
 
@@ -298,37 +441,36 @@
         const dateStr = o.createdAt?.toDate ? o.createdAt.toDate().toLocaleString() : "Just now";
         const itemsHtml = (o.items || []).map(i => `<li>${escapeHtml(i.name)} × ${i.qty} — AED ${(i.price * i.qty).toFixed(2)}</li>`).join("");
         const waNum = formatUaePhone(o.phone);
-        const waMsg = `Hello ${o.customerName}, your order ${o.orderId} status is now: ${o.status}. Total: AED ${Number(o.total).toFixed(2)}.`;
+        const waMsg = `Hello ${o.customerName}, your MERAKI order ${o.orderId} status is now: ${o.status}. Total: AED ${Number(o.total).toFixed(2)}.`;
         const card = document.createElement("div");
-        card.className = "bg-white p-4 rounded-xl border shadow-xs space-y-3";
+        card.className = "bg-white p-4 rounded-xl border border-creamBorder shadow-xs space-y-3";
         card.innerHTML = `
           <div class="flex flex-wrap justify-between items-start gap-2">
             <div>
-              <span class="font-bold text-slate-900">${escapeHtml(o.orderId || o.id)}</span>
+              <span class="font-bold text-espressoDeep">${escapeHtml(o.orderId || o.id)}</span>
               <span class="ml-2 text-xs px-2.5 py-0.5 rounded-full font-semibold ${statusColors[o.status] || "bg-slate-100"}">${escapeHtml(o.status)}</span>
-              ${o.coupon ? `<span class="ml-1 text-[11px] bg-emerald-50 text-emerald-700 font-bold px-2 py-0.5 rounded">Code: ${escapeHtml(o.coupon)}</span>` : ""}
-              <div class="text-xs text-slate-400 mt-0.5">${dateStr} • ${escapeHtml(o.paymentMethod)}</div>
+              <div class="text-xs text-espresso/60 mt-0.5">${dateStr} • ${escapeHtml(o.paymentMethod)}</div>
             </div>
-            <div class="font-bold text-lg text-[#cc0c39]">AED ${Number(o.total).toFixed(2)}</div>
+            <div class="font-bold text-lg text-olive">AED ${Number(o.total).toFixed(2)}</div>
           </div>
-          <div class="grid sm:grid-cols-2 gap-3 text-xs bg-slate-50 p-3 rounded-lg">
+          <div class="grid sm:grid-cols-2 gap-3 text-xs bg-creamSoft p-3 rounded-lg border border-creamBorder/60">
             <div>
-              <div class="font-semibold text-slate-800">${escapeHtml(o.customerName)}</div>
+              <div class="font-bold text-espressoDeep">${escapeHtml(o.customerName)}</div>
               <div>Phone: ${escapeHtml(o.phone)}</div>
               <div>Emirate: ${escapeHtml(o.emirate)}</div>
-              <div class="text-slate-600">Address: ${escapeHtml(o.address)}</div>
+              <div class="text-espresso/80">Address: ${escapeHtml(o.address)}</div>
             </div>
             <div>
-              <div class="font-semibold text-slate-800 mb-1">Items:</div>
-              <ul class="list-disc pl-4 space-y-0.5 text-slate-600">${itemsHtml}</ul>
+              <div class="font-bold text-espressoDeep mb-1">Items:</div>
+              <ul class="list-disc pl-4 space-y-0.5 text-espresso/85">${itemsHtml}</ul>
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-2 pt-1">
-            <select data-status="${o.id}" class="border rounded-lg px-2.5 py-1.5 text-xs bg-white font-medium">
+            <select data-status="${o.id}" class="border border-creamBorder rounded-lg px-2.5 py-1.5 text-xs bg-white font-semibold">
               ${["Pending","Confirmed","Shipped","Delivered","Cancelled"].map(st => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`).join("")}
             </select>
             <a href="https://wa.me/${waNum}?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener"
-              class="bg-green-600 hover:bg-green-700 text-white px-3 py-1.5 rounded-lg text-xs font-medium">WhatsApp Customer</a>
+              class="bg-olive hover:bg-espresso text-cream px-3 py-1.5 rounded-lg text-xs font-semibold transition">WhatsApp Customer</a>
             <button data-del-order="${o.id}" class="ml-auto text-xs text-red-600 hover:underline">Delete</button>
           </div>`;
         card.querySelector(`[data-status="${o.id}"]`).onchange = async (e) => await updateDoc(doc(db, "orders", o.id), { status: e.target.value });
@@ -357,7 +499,6 @@
         brand: document.getElementById("prodBrand").value.trim(),
         price: parseFloat(document.getElementById("prodPrice").value),
         oldPrice: isNaN(oldPriceVal) ? 0 : oldPriceVal,
-        rating: parseFloat(document.getElementById("prodRating").value) || 4.8,
         sizes,
         image: images[0] || "",
         images,
@@ -378,7 +519,6 @@
     function resetProductForm() {
       document.getElementById("productForm").reset();
       document.getElementById("editProductId").value = "";
-      document.getElementById("prodRating").value = "4.8";
       document.getElementById("formTitle").textContent = "Add New Product";
       document.getElementById("saveProductBtn").textContent = "Save Product";
       document.getElementById("cancelEditBtn").classList.add("hidden");
@@ -390,34 +530,29 @@
       const list = document.getElementById("adminProductsList");
       list.innerHTML = "";
       if (products.length === 0) {
-        list.innerHTML = `<div class="bg-white p-8 rounded-xl border text-center text-slate-400 text-sm">No products yet. Add your first product!</div>`;
+        list.innerHTML = `<div class="bg-white p-8 rounded-xl border border-creamBorder text-center text-espresso/50 text-sm">No products yet.</div>`;
         return;
       }
 
       products.forEach(p => {
         const imgs = Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : []);
-        const disc = p.oldPrice > p.price ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100) : 0;
         const row = document.createElement("div");
-        row.className = "bg-white p-3 rounded-xl border flex items-center gap-3";
+        row.className = "bg-white p-3 rounded-xl border border-creamBorder flex items-center gap-3";
         row.innerHTML = `
-          <div class="relative shrink-0">
-            <img src="${imgs[0] || 'https://via.placeholder.com/80'}" class="w-16 h-16 rounded-lg object-contain bg-slate-50 border p-1" />
-            ${disc > 0 ? `<span class="absolute -top-1 -left-1 bg-[#cc0c39] text-white text-[9px] font-bold px-1 rounded">-${disc}%</span>` : ""}
-          </div>
+          <img src="${imgs[0] || 'https://via.placeholder.com/80'}" class="w-16 h-20 rounded-lg object-cover bg-cream border border-creamBorder shrink-0" />
           <div class="flex-1 min-w-0">
-            <div class="font-bold text-sm truncate">${escapeHtml(p.name)}</div>
-            <div class="text-xs text-slate-500">
-              ${escapeHtml(p.category)} ${p.brand ? `• ${escapeHtml(p.brand)}` : ""} •
-              <strong class="text-[#cc0c39]">AED ${Number(p.price).toFixed(2)}</strong>
-              ${p.oldPrice > p.price ? `<span class="line-through text-slate-400 ml-1">AED ${Number(p.oldPrice).toFixed(0)}</span>` : ""}
+            <div class="font-bold text-sm text-espressoDeep truncate">${escapeHtml(p.name)}</div>
+            <div class="text-xs text-espresso/70">
+              ${escapeHtml(p.category)} • <strong class="text-olive">AED ${Number(p.price).toFixed(2)}</strong>
+              ${p.oldPrice > p.price ? `<span class="line-through text-espresso/40 ml-1">AED ${Number(p.oldPrice).toFixed(0)}</span>` : ""}
             </div>
             <div class="flex gap-1.5 mt-1 flex-wrap">
               <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold ${p.inStock !== false ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-600"}">${p.inStock !== false ? "In Stock" : "Hidden"}</span>
-              ${p.isDeal ? `<span class="text-[10px] px-2 py-0.5 rounded-full font-semibold bg-red-100 text-[#cc0c39]">Today's Deal</span>` : ""}
+              ${p.isDeal ? `<span class="text-[10px] px-2 py-0.5 rounded-full font-semibold bg-olive text-cream">Sale</span>` : ""}
             </div>
           </div>
           <div class="flex flex-col sm:flex-row gap-2 text-xs">
-            <button data-edit="${p.id}" class="bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg font-semibold">Edit</button>
+            <button data-edit="${p.id}" class="bg-cream hover:bg-creamBorder text-espressoDeep px-3 py-1.5 rounded-lg font-semibold">Edit</button>
             <button data-del="${p.id}" class="bg-red-50 hover:bg-red-100 text-red-700 px-3 py-1.5 rounded-lg font-semibold">Delete</button>
           </div>`;
 
@@ -429,7 +564,6 @@
           document.getElementById("prodBrand").value = p.brand || "";
           document.getElementById("prodPrice").value = p.price || 0;
           document.getElementById("prodOldPrice").value = p.oldPrice || "";
-          document.getElementById("prodRating").value = p.rating || 4.8;
           document.getElementById("prodSizes").value = Array.isArray(p.sizes) ? p.sizes.join(",") : (p.sizes || "");
           document.getElementById("prodImage1").value = imgs[0] || "";
           document.getElementById("prodImage2").value = imgs[1] || "";
