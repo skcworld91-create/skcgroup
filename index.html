@@ -10,17 +10,12 @@
   <meta property="og:description" content="Handcrafted Arabic sandals delivered in 1–2 days across all 7 UAE Emirates." />
   <meta property="og:image" content="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1200&q=85" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', '"Cairo"', 'serif'],
-            sans: ['"Plus Jakarta Sans"', '"Cairo"', 'sans-serif']
-          },
+          fontFamily: { serif: ['"Cormorant Garamond"', '"Cairo"', 'serif'], sans: ['"Plus Jakarta Sans"', '"Cairo"', 'sans-serif'] },
           colors: {
             oliveDeep: 'rgb(var(--rgb-olive-deep) / <alpha-value>)',
             olive: 'rgb(var(--rgb-olive) / <alpha-value>)',
@@ -36,46 +31,31 @@
   </script>
   <style>
     :root {
-      --rgb-olive: 92 99 45;
-      --rgb-olive-deep: 79 86 36;
-      --rgb-espresso: 90 47 34;
-      --rgb-espresso-deep: 59 30 21;
-      --rgb-cream: 245 237 201;
-      --rgb-cream-soft: 250 246 232;
-      --rgb-cream-border: 229 218 176;
+      --rgb-olive: 92 99 45; --rgb-olive-deep: 79 86 36;
+      --rgb-espresso: 90 47 34; --rgb-espresso-deep: 59 30 21;
+      --rgb-cream: 245 237 201; --rgb-cream-soft: 250 246 232; --rgb-cream-border: 229 218 176;
     }
-    body {
-      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
-      background-color: rgb(var(--rgb-cream-soft));
-      color: rgb(var(--rgb-espresso-deep));
-      overflow-x: hidden;
-    }
+    body { font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; background: rgb(var(--rgb-cream-soft)); color: rgb(var(--rgb-espresso-deep)); overflow-x: hidden; }
     html[dir="rtl"] body, html[dir="rtl"] .font-serif { font-family: 'Cairo', sans-serif; }
     .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .olive-textured {
-      background-color: rgb(var(--rgb-olive-deep));
-      background-image:
-        radial-gradient(rgba(245, 237, 201, 0.06) 1px, transparent 0),
-        linear-gradient(145deg, rgb(var(--rgb-olive)) 0%, rgb(var(--rgb-olive-deep)) 100%);
-      background-size: 20px 20px, 100% 100%;
-    }
+    .olive-textured { background: linear-gradient(145deg, rgb(var(--rgb-olive)) 0%, rgb(var(--rgb-olive-deep)) 100%); }
     #luxurySplash { transition: transform .8s cubic-bezier(.77,0,.175,1), opacity .6s ease; }
     #luxurySplash.splash-hide { transform: translateY(-100%); opacity: 0; pointer-events: none; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased">
 
-  <!-- OPENING SPLASH -->
+  <!-- SPLASH -->
   <div id="luxurySplash" class="fixed inset-0 z-[100] olive-textured flex flex-col items-center justify-center p-6 text-cream">
-    <div id="splashLogoWrap" class="w-64 sm:w-72 text-cream"></div>
+    <div id="splashLogoWrap" class="w-60 sm:w-72 text-cream"></div>
     <div class="w-12 h-[1px] bg-cream/50 my-3"></div>
     <p class="text-[10px] uppercase tracking-[0.35em] text-cream/85">UAE Leather Footwear</p>
   </div>
   <script>setTimeout(function(){var s=document.getElementById("luxurySplash");if(s)s.classList.add("splash-hide");},1200);</script>
 
-  <!-- ANNOUNCEMENT BAR -->
+  <!-- ANNOUNCEMENT -->
   <div class="bg-espressoDeep text-cream text-[10px] sm:text-[11px] tracking-[0.18em] uppercase py-2.5 px-4 text-center">
     <span data-i18n="announceBar">Free UAE Delivery Above AED 150 • Complimentary Size Exchange</span>
   </div>
@@ -95,9 +75,7 @@
           <button id="openTrackHeaderBtn" type="button" data-i18n="trackOrder" class="uppercase tracking-[0.16em] hover:text-white">Track Order</button>
         </nav>
       </div>
-
       <a href="#" class="shrink-0" aria-label="Home"><div id="headerLogoWrap" class="w-32 sm:w-40 text-cream"></div></a>
-
       <div class="flex items-center justify-end gap-2 sm:gap-3 flex-1">
         <button id="langToggleBtn" type="button" class="text-[10px] sm:text-[11px] font-semibold uppercase text-cream border border-cream/40 px-2.5 py-1 rounded-full hover:bg-cream hover:text-oliveDeep transition">العربية</button>
         <button id="toggleSearchBtn" type="button" class="p-1 text-cream" aria-label="Search">
@@ -121,9 +99,9 @@
     </div>
   </header>
 
-  <!-- HERO SECTION -->
+  <!-- HERO -->
   <section class="relative bg-espressoDeep text-cream min-h-[72vh] flex items-center justify-center overflow-hidden">
-    <img id="heroBgImg" src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1800&q=85" alt="MERAKI Footwear" class="absolute inset-0 w-full h-full object-cover opacity-40" />
+    <img id="heroBgImg" src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1800&q=85" alt="MERAKI" class="absolute inset-0 w-full h-full object-cover opacity-40" />
     <div class="absolute inset-0 bg-gradient-to-b from-oliveDeep/75 via-espressoDeep/55 to-espressoDeep/90"></div>
     <div class="absolute inset-4 sm:inset-8 border border-cream/20 pointer-events-none"></div>
     <div class="relative z-10 max-w-3xl mx-auto px-6 text-center space-y-5 py-16">
@@ -137,7 +115,7 @@
     </div>
   </section>
 
-  <!-- VALUE STRIP -->
+  <!-- TRUST STRIP -->
   <section class="bg-cream border-b border-creamBorder">
     <div class="max-w-7xl mx-auto px-4 py-4 grid grid-cols-2 lg:grid-cols-4 gap-3 text-center text-[11px] uppercase tracking-[0.14em] font-semibold text-espressoDeep">
       <div data-i18n="strip1">✦ Genuine Leather</div>
@@ -186,7 +164,7 @@
     <div id="productGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-9 sm:gap-x-6 sm:gap-y-11"></div>
   </main>
 
-  <!-- BRAND QUOTE -->
+  <!-- QUOTE -->
   <section class="olive-textured text-cream py-14 px-6 text-center">
     <div class="max-w-3xl mx-auto space-y-4">
       <div class="w-36 mx-auto text-cream/95" id="manifestoLogoWrap"></div>
@@ -194,7 +172,7 @@
     </div>
   </section>
 
-  <!-- CUSTOMER REVIEWS -->
+  <!-- REVIEWS -->
   <section id="reviewsSection" class="max-w-7xl w-full mx-auto px-4 sm:px-8 py-14">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
       <div>
@@ -336,7 +314,7 @@
     </div>
   </div>
 
-  <!-- PRODUCT MODAL -->
+  <!-- PRODUCT MODAL (With Phase 2 Color Selector, Sold-Out Size Lock & Low-Stock Tag) -->
   <div id="productModal" class="fixed inset-0 bg-espressoDeep/80 z-50 hidden items-center justify-center p-2 sm:p-6">
     <div class="bg-creamSoft w-full max-w-4xl max-h-[94vh] overflow-y-auto grid md:grid-cols-2 relative shadow-2xl border border-creamBorder">
       <button id="closeProductModal" type="button" class="absolute top-3 ltr:right-3 rtl:left-3 z-20 w-9 h-9 bg-creamSoft/95 border border-creamBorder flex items-center justify-center text-xl">&times;</button>
@@ -363,7 +341,16 @@
             <span id="pmPrice" class="text-lg font-bold text-espressoDeep"></span>
             <span id="pmOldPrice" class="hidden text-sm text-espresso/50 line-through"></span>
           </div>
+          <div id="pmStockNote" class="hidden inline-block bg-amber-100 text-amber-800 text-[11px] font-bold px-2.5 py-1 rounded"></div>
         </div>
+
+        <!-- Phase 2: Color Selector -->
+        <div id="pmColorSection" class="hidden space-y-2">
+          <div class="text-xs uppercase font-semibold"><span data-i18n="colorLbl">Color</span>: <strong id="pmSelectedColorText"></strong></div>
+          <div id="pmColorGrid" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Phase 2: Size Selector with Sold-Out Lock -->
         <div id="pmSizeSection" class="space-y-2">
           <div class="flex justify-between text-xs">
             <span class="uppercase font-semibold"><span data-i18n="sizeLbl">Size</span>: <strong id="pmSelectedSizeText"></strong></span>
@@ -371,6 +358,7 @@
           </div>
           <div id="pmSizeGrid" dir="ltr" class="flex flex-wrap gap-2"></div>
         </div>
+
         <div class="flex items-center gap-3">
           <span data-i18n="qtyLbl" class="text-xs uppercase font-semibold text-espresso/70">Qty</span>
           <div class="inline-flex items-center border border-espresso/30 bg-white">
@@ -380,8 +368,8 @@
           </div>
         </div>
         <div class="space-y-2">
-          <button id="pmAddCartBtn" type="button" data-i18n="addToCart" class="w-full border-2 border-espresso text-espressoDeep hover:bg-cream py-3 text-xs uppercase tracking-[0.2em] font-bold">Add to cart</button>
-          <button id="pmBuyNowBtn" type="button" data-i18n="buyNow" class="w-full bg-espresso hover:bg-olive text-cream py-3 text-xs uppercase tracking-[0.2em] font-bold">Buy it now</button>
+          <button id="pmAddCartBtn" type="button" data-i18n="addToCart" class="w-full border-2 border-espresso text-espressoDeep hover:bg-cream py-3 text-xs uppercase tracking-[0.2em] font-bold disabled:opacity-40">Add to cart</button>
+          <button id="pmBuyNowBtn" type="button" data-i18n="buyNow" class="w-full bg-espresso hover:bg-olive text-cream py-3 text-xs uppercase tracking-[0.2em] font-bold disabled:opacity-40">Buy it now</button>
           <a id="pmWaBtn" target="_blank" rel="noopener" data-i18n="orderWaDirect" class="block w-full text-center text-xs text-olive underline font-semibold py-1">Order directly on WhatsApp</a>
         </div>
         <p id="pmDesc" class="text-xs text-espresso/85 leading-relaxed pt-2 border-t border-creamBorder"></p>
@@ -506,6 +494,7 @@
       deliveryFee: 15, freeDeliveryMin: 150,
       defaultSizes: ["40/6.5", "41/7", "42/8", "43/9", "44/10", "45/11", "46/12"],
       paymentLink: "", bankName: "Your UAE Bank", iban: "AE000000000000000000000",
+      telegramBotToken: "", telegramChatId: "",
       heroImage: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1800&q=85",
       heroOpacity: "0.40",
       storyImage1: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=85",
@@ -556,7 +545,7 @@
         st1Kicker: "Our Craft", st1Title: "Traditional Style, Modern Comfort", st1Body: "Every pair combines soft cushioned footbeds, durable non-slip soles, and clean Emirati design tailored for warm weather.",
         viewSizeChart: "View Size Chart", footerLoc: "Location: United Arab Emirates", dirTitle: "Directory", polTitle: "Policies", payTitle: "Payments",
         polRefund: "Refund & Exchange", polPrivacy: "Privacy Policy", polTerms: "Terms of Service", footerCopy: "United Arab Emirates • All Prices in AED",
-        sizeLbl: "Size", sizeChart: "Size Chart", qtyLbl: "Qty", addToCart: "Add to cart", buyNow: "Buy it now", orderWaDirect: "Order directly on WhatsApp",
+        colorLbl: "Color", sizeLbl: "Size", sizeChart: "Size Chart", qtyLbl: "Qty", addToCart: "Add to cart", buyNow: "Buy it now", orderWaDirect: "Order directly on WhatsApp",
         cartTitle: "Your Cart", subtotal: "Subtotal", shippingLbl: "UAE Shipping", total: "Total", free: "Complimentary", checkoutBtn: "Check Out",
         checkoutTitle: "Check Out", payCod: "Cash on Delivery (COD)", payCard: "Online Payment (Card / Apple Pay)", payBank: "UAE Bank Transfer (IBAN)",
         totalPayable: "Total Payable", confirmOrder: "Confirm Order", orderSuccessTitle: "Thank You", orderRef: "Order Reference:",
@@ -584,7 +573,7 @@
         st1Kicker: "حرفيتنا", st1Title: "أصالة التراث وراحة العصر", st1Body: "نعل مبطن مريح ومتين بتصميم إماراتي أصيل يناسب أجواء الإمارات والخليج.",
         viewSizeChart: "جدول المقاسات", footerLoc: "الموقع: الإمارات العربية المتحدة", dirTitle: "الدليل", polTitle: "السياسات", payTitle: "طرق الدفع",
         polRefund: "الاسترجاع والاستبدال", polPrivacy: "سياسة الخصوصية", polTerms: "الشروط والأحكام", footerCopy: "الإمارات • جميع الأسعار بالدرهم",
-        sizeLbl: "المقاس", sizeChart: "جدول المقاسات", qtyLbl: "الكمية", addToCart: "أضف إلى السلة", buyNow: "اشترِ الآن", orderWaDirect: "اطلب عبر واتساب",
+        colorLbl: "اللون", sizeLbl: "المقاس", sizeChart: "جدول المقاسات", qtyLbl: "الكمية", addToCart: "أضف إلى السلة", buyNow: "اشترِ الآن", orderWaDirect: "اطلب عبر واتساب",
         cartTitle: "سلة التسوق", subtotal: "المجموع", shippingLbl: "الشحن", total: "الإجمالي", free: "مجاني", checkoutBtn: "إتمام الطلب",
         checkoutTitle: "إتمام الطلب", payCod: "الدفع عند الاستلام (COD)", payCard: "الدفع الإلكتروني (بطاقة / Apple Pay)", payBank: "تحويل بنكي (IBAN)",
         totalPayable: "المبلغ الإجمالي", confirmOrder: "تأكيد الطلب", orderSuccessTitle: "شكراً لطلبك", orderRef: "رقم الطلب:",
@@ -607,7 +596,7 @@
     let cart = JSON.parse(localStorage.getItem("meraki_cart") || "[]");
     let wishlist = JSON.parse(localStorage.getItem("meraki_wishlist") || "[]");
     let allProducts = [], approvedReviews = [], activeCategory = "All", searchTerm = "", sortBy = "newest", appliedCoupon = null, handledUrl = false;
-    let currentProduct = null, currentImages = [], currentImgIdx = 0, currentSize = "", currentQty = 1;
+    let currentProduct = null, currentImages = [], currentImgIdx = 0, currentSize = "", currentColor = "", currentQty = 1;
 
     const esc = (s = "") => String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     const dhs = (v) => `Dhs. ${Number(v || 0).toFixed(2)} AED`;
@@ -615,6 +604,7 @@
     const getImgs = (p) => (Array.isArray(p.images) && p.images.filter(Boolean).length) ? p.images.filter(Boolean) : [p.image || "https://via.placeholder.com/600x750?text=MERAKI"];
     const getName = (p) => (currentLang === "ar" && p.nameAr) ? p.nameAr : (p.name || "Sandal");
     const getSizes = (p) => { if (Array.isArray(p.sizes) && p.sizes.length) return p.sizes; if (typeof p.sizes === "string" && p.sizes.trim()) return p.sizes.split(",").map(s => s.trim()).filter(Boolean); return /perfume|watch|bag|wallet/.test((p.category || "").toLowerCase()) ? [] : STORE_CONFIG.defaultSizes; };
+    const getSoldOut = (p) => (Array.isArray(p.soldOutSizes) ? p.soldOutSizes : []).map(s => String(s).trim().toLowerCase());
 
     function syncAssets() {
       document.getElementById("heroBgImg").src = STORE_CONFIG.heroImage;
@@ -630,7 +620,7 @@
     }
     syncAssets();
 
-    // Live Settings
+    // Live Settings (Including Telegram Bot Token & Chat ID)
     onSnapshot(doc(db, "settings", "store"), (snap) => {
       if (!snap.exists()) return;
       const s = snap.data();
@@ -673,8 +663,7 @@
       const grid = document.getElementById("collectionsGrid");
       const map = new Map();
       allProducts.forEach(p => { const c = p.category || "Sandals"; if (!map.has(c)) map.set(c, getImgs(p)[0]); });
-      const entries = [...map.entries()].slice(0, 4);
-      grid.innerHTML = entries.map(([cat, img]) => `<div data-col="${esc(cat)}" class="group cursor-pointer"><div class="aspect-[4/5] bg-cream border border-creamBorder overflow-hidden"><img src="${img}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" /></div><div class="pt-2.5 flex justify-between text-xs font-bold uppercase tracking-wider"><span>${esc(cat)}</span><span>→</span></div></div>`).join("");
+      grid.innerHTML = [...map.entries()].slice(0, 4).map(([cat, img]) => `<div data-col="${esc(cat)}" class="group cursor-pointer"><div class="aspect-[4/5] bg-cream border border-creamBorder overflow-hidden"><img src="${img}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" /></div><div class="pt-2.5 flex justify-between text-xs font-bold uppercase tracking-wider"><span>${esc(cat)}</span><span>→</span></div></div>`).join("");
       grid.querySelectorAll("[data-col]").forEach(el => el.onclick = () => { activeCategory = el.dataset.col; renderCategoryTabs(); renderProducts(); document.getElementById("shopAll").scrollIntoView({ behavior: "smooth" }); });
     }
 
@@ -705,6 +694,7 @@
             <img src="${imgs[0]}" class="w-full h-full object-cover transition duration-500 ${imgs[1] ? 'group-hover:opacity-0' : 'group-hover:scale-105'}" loading="lazy" />
             ${imgs[1] ? `<img src="${imgs[1]}" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition duration-500" loading="lazy" />` : ""}
             ${sale ? `<span class="absolute bottom-2.5 ltr:left-2.5 rtl:right-2.5 bg-olive text-cream text-[10px] uppercase font-bold px-2.5 py-0.5 rounded-full">${t.salePill}</span>` : ""}
+            ${p.stockNote ? `<span class="absolute top-2.5 ltr:left-2.5 rtl:right-2.5 bg-amber-600 text-white text-[9px] uppercase font-bold px-2 py-0.5 rounded">${esc(p.stockNote)}</span>` : ""}
             <button data-wish="${p.id}" type="button" class="absolute top-2.5 ltr:right-2.5 rtl:left-2.5 w-8 h-8 rounded-full flex items-center justify-center text-sm shadow ${wished ? "bg-olive text-cream" : "bg-white/90 text-espressoDeep"}">${wished ? "♥" : "♡"}</button>
           </div>
           <div class="pt-3 space-y-1">
@@ -749,7 +739,7 @@
       });
     }
 
-    // Product Modal
+    // Product Modal (Phase 2: Color Selector, Sold-Out Size Lock, Stock Note)
     const productModal = document.getElementById("productModal");
     function renderGallery() {
       document.getElementById("pmImage").src = currentImages[currentImgIdx];
@@ -766,8 +756,12 @@
 
     function openProductModal(p) {
       currentProduct = p; currentImages = getImgs(p); currentImgIdx = 0; currentQty = 1;
-      const sizes = getSizes(p);
-      currentSize = sizes.length ? (sizes.find(s => s.startsWith("42")) || sizes[0]) : "";
+      const sizes = getSizes(p), soldOut = getSoldOut(p);
+      const availSizes = sizes.filter(s => !soldOut.includes(s.toLowerCase()));
+      currentSize = availSizes.length ? (availSizes.find(s => s.startsWith("42")) || availSizes[0]) : "";
+      const colors = Array.isArray(p.colors) ? p.colors.filter(Boolean) : [];
+      currentColor = colors[0] || "";
+
       document.getElementById("pmSaleBadge").classList.toggle("hidden", !(Number(p.oldPrice) > Number(p.price) || p.isDeal));
       document.getElementById("pmCategory").textContent = p.category || "Collection";
       document.getElementById("pmTitle").textContent = getName(p);
@@ -775,23 +769,52 @@
       const oldEl = document.getElementById("pmOldPrice");
       oldEl.classList.toggle("hidden", !(Number(p.oldPrice) > Number(p.price)));
       oldEl.textContent = dhs(p.oldPrice);
+
+      const snEl = document.getElementById("pmStockNote");
+      if (p.stockNote) { snEl.textContent = `🔥 ${p.stockNote}`; snEl.classList.remove("hidden"); } else snEl.classList.add("hidden");
+
       document.getElementById("pmDesc").textContent = p.description || "Handcrafted leather sandal with soft cushioned footbed.";
       document.getElementById("pmQty").textContent = "1";
+
+      // Colors
+      const colSec = document.getElementById("pmColorSection");
+      colSec.classList.toggle("hidden", !colors.length);
+      if (colors.length) renderColors(colors);
+
+      // Sizes
       document.getElementById("pmSizeSection").classList.toggle("hidden", !sizes.length);
-      if (sizes.length) renderSizes(sizes);
+      if (sizes.length) renderSizes(sizes, soldOut);
+
+      const allSoldOut = sizes.length > 0 && availSizes.length === 0;
+      document.getElementById("pmAddCartBtn").disabled = allSoldOut;
+      document.getElementById("pmBuyNowBtn").disabled = allSoldOut;
+
       updateModalWish(); renderGallery(); updateWa();
       productModal.classList.remove("hidden"); productModal.classList.add("flex");
     }
-    function renderSizes(sizes) {
-      document.getElementById("pmSelectedSizeText").textContent = currentSize;
-      const g = document.getElementById("pmSizeGrid");
-      g.innerHTML = sizes.map(s => `<button type="button" data-sz="${esc(s)}" class="px-3 py-1.5 text-xs font-semibold border rounded-full ${currentSize === s ? "bg-olive text-cream border-olive" : "bg-white border-creamBorder"}">${esc(s)}</button>`).join("");
-      g.querySelectorAll("[data-sz]").forEach(b => b.onclick = () => { currentSize = b.dataset.sz; renderSizes(sizes); updateWa(); });
+
+    function renderColors(colors) {
+      document.getElementById("pmSelectedColorText").textContent = currentColor;
+      const g = document.getElementById("pmColorGrid");
+      g.innerHTML = colors.map(c => `<button type="button" data-clr="${esc(c)}" class="px-3 py-1 text-xs font-semibold border rounded-full ${currentColor === c ? "bg-espresso text-cream border-espresso" : "bg-white border-creamBorder"}">${esc(c)}</button>`).join("");
+      g.querySelectorAll("[data-clr]").forEach(b => b.onclick = () => { currentColor = b.dataset.clr; renderColors(colors); updateWa(); });
     }
+
+    function renderSizes(sizes, soldOut) {
+      document.getElementById("pmSelectedSizeText").textContent = currentSize || "Sold Out";
+      const g = document.getElementById("pmSizeGrid");
+      g.innerHTML = sizes.map(s => {
+        const isOut = soldOut.includes(s.toLowerCase());
+        if (isOut) return `<button type="button" disabled class="px-3 py-1.5 text-xs font-semibold border rounded-full bg-slate-100 text-slate-400 border-slate-200 line-through cursor-not-allowed">${esc(s)}</button>`;
+        return `<button type="button" data-sz="${esc(s)}" class="px-3 py-1.5 text-xs font-semibold border rounded-full ${currentSize === s ? "bg-olive text-cream border-olive" : "bg-white border-creamBorder"}">${esc(s)}</button>`;
+      }).join("");
+      g.querySelectorAll("[data-sz]").forEach(b => b.onclick = () => { currentSize = b.dataset.sz; renderSizes(sizes, soldOut); updateWa(); });
+    }
+
     function updateWa() {
       if (!currentProduct) return;
       const url = `${window.location.origin}${window.location.pathname}?product=${encodeURIComponent(currentProduct.id)}`;
-      const msg = `Hello ${STORE_CONFIG.brandName}, I want to order:\n*${getName(currentProduct)}*${currentSize ? `\nSize: ${currentSize}` : ""}\nQty: ${currentQty}\nPrice: ${dhs(Number(currentProduct.price) * currentQty)}\nLink: ${url}`;
+      const msg = `Hello ${STORE_CONFIG.brandName}, I want to order:\n*${getName(currentProduct)}*${currentColor ? `\nColor: ${currentColor}` : ""}${currentSize ? `\nSize: ${currentSize}` : ""}\nQty: ${currentQty}\nPrice: ${dhs(Number(currentProduct.price) * currentQty)}\nLink: ${url}`;
       document.getElementById("pmWaBtn").href = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
     }
     document.getElementById("pmWishlistBtn").onclick = () => currentProduct && toggleWishlist(currentProduct.id, getName(currentProduct));
@@ -802,14 +825,14 @@
     };
     document.getElementById("pmDec").onclick = () => { if (currentQty > 1) { currentQty--; document.getElementById("pmQty").textContent = currentQty; updateWa(); } };
     document.getElementById("pmInc").onclick = () => { currentQty++; document.getElementById("pmQty").textContent = currentQty; updateWa(); };
-    document.getElementById("pmAddCartBtn").onclick = () => { if (!currentProduct) return; addToCart(currentProduct, currentSize, currentQty); productModal.classList.add("hidden"); openCart(); };
-    document.getElementById("pmBuyNowBtn").onclick = () => { if (!currentProduct) return; addToCart(currentProduct, currentSize, currentQty, false); productModal.classList.add("hidden"); openCheckout(); };
+    document.getElementById("pmAddCartBtn").onclick = () => { if (!currentProduct) return; addToCart(currentProduct, currentColor, currentSize, currentQty); productModal.classList.add("hidden"); openCart(); };
+    document.getElementById("pmBuyNowBtn").onclick = () => { if (!currentProduct) return; addToCart(currentProduct, currentColor, currentSize, currentQty, false); productModal.classList.add("hidden"); openCheckout(); };
     document.getElementById("closeProductModal").onclick = () => productModal.classList.add("hidden");
 
     // Cart, Coupons & Checkout
-    function addToCart(p, size = "", qty = 1, notify = true) {
-      const key = `${p.id}__${size}`, ex = cart.find(i => i.key === key);
-      if (ex) ex.qty += qty; else cart.push({ key, id: p.id, name: p.name, nameAr: p.nameAr || "", size, price: Number(p.price), image: getImgs(p)[0], qty });
+    function addToCart(p, color = "", size = "", qty = 1, notify = true) {
+      const key = `${p.id}__${color}__${size}`, ex = cart.find(i => i.key === key);
+      if (ex) ex.qty += qty; else cart.push({ key, id: p.id, name: p.name, nameAr: p.nameAr || "", color, size, price: Number(p.price), image: getImgs(p)[0], qty });
       localStorage.setItem("meraki_cart", JSON.stringify(cart)); renderCart();
       if (notify) toast(`Added "${getName(p)}"`);
     }
@@ -830,9 +853,10 @@
       const box = document.getElementById("cartItems");
       box.innerHTML = cart.length ? "" : `<div class="text-center py-14 text-xs text-espresso/60">${t.cartEmpty}</div>`;
       cart.forEach((item, idx) => {
+        const meta = [item.color, item.size ? `Size ${item.size}` : ""].filter(Boolean).join(" • ");
         const row = document.createElement("div");
         row.className = "flex gap-3 items-center pb-3 border-b border-creamBorder";
-        row.innerHTML = `<img src="${item.image}" class="w-14 h-18 object-cover bg-cream border shrink-0" /><div class="flex-1 min-w-0"><div class="text-xs font-bold truncate">${esc(currentLang === "ar" && item.nameAr ? item.nameAr : item.name)}</div>${item.size ? `<div class="text-[11px] text-olive">Size: ${esc(item.size)}</div>` : ""}<div class="text-xs font-semibold">${dhs(item.price)}</div><div class="flex items-center gap-2 pt-1"><button data-dec="${idx}" class="border px-2">−</button><span class="text-xs font-bold">${item.qty}</span><button data-inc="${idx}" class="border px-2">+</button><button data-rem="${idx}" class="ltr:ml-auto rtl:mr-auto text-[11px] underline">Remove</button></div></div>`;
+        row.innerHTML = `<img src="${item.image}" class="w-14 h-18 object-cover bg-cream border shrink-0" /><div class="flex-1 min-w-0"><div class="text-xs font-bold truncate">${esc(currentLang === "ar" && item.nameAr ? item.nameAr : item.name)}</div>${meta ? `<div class="text-[11px] text-olive">${esc(meta)}</div>` : ""}<div class="text-xs font-semibold">${dhs(item.price)}</div><div class="flex items-center gap-2 pt-1"><button data-dec="${idx}" class="border px-2">−</button><span class="text-xs font-bold">${item.qty}</span><button data-inc="${idx}" class="border px-2">+</button><button data-rem="${idx}" class="ltr:ml-auto rtl:mr-auto text-[11px] underline">Remove</button></div></div>`;
         row.querySelector(`[data-dec="${idx}"]`).onclick = () => { if (cart[idx].qty > 1) cart[idx].qty--; else cart.splice(idx, 1); localStorage.setItem("meraki_cart", JSON.stringify(cart)); renderCart(); };
         row.querySelector(`[data-inc="${idx}"]`).onclick = () => { cart[idx].qty++; localStorage.setItem("meraki_cart", JSON.stringify(cart)); renderCart(); };
         row.querySelector(`[data-rem="${idx}"]`).onclick = () => { cart.splice(idx, 1); localStorage.setItem("meraki_cart", JSON.stringify(cart)); renderCart(); };
@@ -858,16 +882,24 @@
       try {
         const snap = await getDoc(doc(db, "coupons", code));
         const { subtotal } = getTotals();
-        if (!snap.exists() || !snap.data().active) {
-          appliedCoupon = null; st.classList.add("text-red-600"); st.textContent = "Invalid or expired promo code.";
-        } else if (subtotal < Number(snap.data().minOrder || 0)) {
-          appliedCoupon = null; st.classList.add("text-red-600"); st.textContent = `Minimum order AED ${snap.data().minOrder} required.`;
-        } else {
-          appliedCoupon = snap.data(); st.classList.add("text-emerald-700"); st.textContent = `✓ Coupon "${code}" applied!`;
-        }
+        if (!snap.exists() || !snap.data().active) { appliedCoupon = null; st.classList.add("text-red-600"); st.textContent = "Invalid or expired promo code."; }
+        else if (subtotal < Number(snap.data().minOrder || 0)) { appliedCoupon = null; st.classList.add("text-red-600"); st.textContent = `Minimum order AED ${snap.data().minOrder} required.`; }
+        else { appliedCoupon = snap.data(); st.classList.add("text-emerald-700"); st.textContent = `✓ Coupon "${code}" applied!`; }
         renderCart();
       } catch (err) { st.classList.add("text-red-600"); st.textContent = "Error checking coupon."; }
     };
+
+    // Phase 2: Send Instant Telegram Order Alert
+    async function sendTelegramAlert(text) {
+      if (!STORE_CONFIG.telegramBotToken || !STORE_CONFIG.telegramChatId) return;
+      try {
+        await fetch(`https://api.telegram.org/bot${encodeURIComponent(STORE_CONFIG.telegramBotToken)}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: STORE_CONFIG.telegramChatId, text })
+        });
+      } catch (e) {}
+    }
 
     // Submit Order
     document.getElementById("checkoutForm").onsubmit = async (e) => {
@@ -877,9 +909,11 @@
       const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
       const { subtotal, discount, deliveryFee, total } = getTotals();
       const orderId = "MRK-" + Date.now().toString().slice(-6);
-      const items = cart.map(i => ({ id: i.id, name: i.size ? `${i.name} (Size ${i.size})` : i.name, size: i.size || "", price: i.price, qty: i.qty }));
+      const items = cart.map(i => {
+        const details = [i.color, i.size ? `Size ${i.size}` : ""].filter(Boolean).join(", ");
+        return { id: i.id, name: details ? `${i.name} (${details})` : i.name, color: i.color || "", size: i.size || "", price: i.price, qty: i.qty };
+      });
       const emirate = document.getElementById("custEmirate").value;
-
       const orderData = {
         orderId, customerName: document.getElementById("custName").value.trim(),
         phone: document.getElementById("custPhone").value.trim(), emirate,
@@ -890,10 +924,15 @@
       try {
         await addDoc(collection(db, "orders"), orderData);
         try { await setDoc(doc(db, "orderStatus", orderId), { orderId, status: "Pending", emirate, itemCount: items.reduce((s, i) => s + i.qty, 0), updatedAt: serverTimestamp() }); } catch (e) {}
+
         const lines = items.map(i => `- ${i.name} x${i.qty} (${dhs(i.price * i.qty)})`).join("\n");
-        const waText = `New ${STORE_CONFIG.brandName} Order ${orderId}\nName: ${orderData.customerName}\nPhone: ${orderData.phone}\nEmirate: ${emirate}\nAddress: ${orderData.address}\nPayment: ${paymentMethod}${appliedCoupon ? `\nPromo: ${appliedCoupon.code} (-${dhs(discount)})` : ""}\n\nItems:\n${lines}\n\nTotal: ${dhs(total)}`;
+        const orderMsg = `🛍️ NEW ${STORE_CONFIG.brandName} ORDER: ${orderId}\n\n👤 Name: ${orderData.customerName}\n📞 Phone: ${orderData.phone}\n📍 Emirate: ${emirate}\n🏠 Address: ${orderData.address}\n💳 Payment: ${paymentMethod}${appliedCoupon ? `\n🏷️ Promo: ${appliedCoupon.code} (-${dhs(discount)})` : ""}\n\n📦 Items:\n${lines}\n\n💰 Total: ${dhs(total)}`;
+
+        // Fire Instant Telegram Notification in background
+        sendTelegramAlert(orderMsg);
+
         document.getElementById("successOrderId").textContent = orderId;
-        document.getElementById("successWaLink").href = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(waText)}`;
+        document.getElementById("successWaLink").href = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(orderMsg)}`;
         const payBtn = document.getElementById("successPayLink");
         if (paymentMethod.includes("Online") && STORE_CONFIG.paymentLink) { payBtn.href = STORE_CONFIG.paymentLink; payBtn.classList.remove("hidden"); } else payBtn.classList.add("hidden");
         cart = []; appliedCoupon = null; localStorage.setItem("meraki_cart", "[]"); renderCart();
@@ -903,7 +942,7 @@
       finally { btn.disabled = false; btn.textContent = getT(currentLang).confirmOrder; }
     };
 
-    // Track Order
+    // Track Order & Review Submit
     document.getElementById("trackForm").onsubmit = async (e) => {
       e.preventDefault();
       const code = document.getElementById("trackOrderInput").value.trim().toUpperCase();
@@ -917,7 +956,6 @@
       } catch (err) { box.innerHTML = `<div class="text-red-600 text-xs">Error: ${esc(err.message)}</div>`; }
     };
 
-    // Submit Review
     document.getElementById("customerReviewForm").onsubmit = async (e) => {
       e.preventDefault();
       const btn = document.getElementById("crSubmitBtn"); btn.disabled = true;
@@ -927,8 +965,7 @@
           rating: parseInt(document.getElementById("crRating").value, 10) || 5, product: document.getElementById("crProduct").value.trim(),
           comment: document.getElementById("crComment").value.trim(), approved: false, createdAt: serverTimestamp()
         });
-        document.getElementById("customerReviewForm").reset();
-        reviewModal.classList.add("hidden"); toast("Review submitted for approval!");
+        document.getElementById("customerReviewForm").reset(); reviewModal.classList.add("hidden"); toast("Review submitted for approval!");
       } catch (err) { alert(err.message); } finally { btn.disabled = false; }
     };
 
