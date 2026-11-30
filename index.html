@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MERAKI — Luxury Emirati Footwear</title>
-  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
-  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
-  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
-  <link href="[https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap](https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap)" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
@@ -28,7 +28,7 @@
           }
         }
       }
-    }
+    };
   </script>
   <style>
     :root {
@@ -65,7 +65,7 @@
     }
 
     #luxurySplash {
-      transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.7s ease;
+      transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.65s ease;
     }
     #luxurySplash.splash-hide {
       transform: translateY(-100%);
@@ -76,18 +76,18 @@
       0% { opacity: 0; transform: translateY(14px) scale(0.96); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .animate-logo-in { animation: logoReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .animate-logo-in { animation: logoReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
     @keyframes slowZoom {
       0% { transform: scale(1.02); }
-      100% { transform: scale(1.11); }
+      100% { transform: scale(1.1); }
     }
     .hero-zoom { animation: slowZoom 18s ease-in-out infinite alternate; }
 
     .reveal {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(20px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .reveal.visible {
       opacity: 1;
@@ -105,6 +105,13 @@
       <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.4em] text-cream/80 font-medium">Crafted With Soul • UAE</p>
     </div>
   </div>
+  <!-- Guaranteed splash-screen hide fallback even on slow connections -->
+  <script>
+    setTimeout(function () {
+      var sp = document.getElementById("luxurySplash");
+      if (sp) sp.classList.add("splash-hide");
+    }, 1500);
+  </script>
 
   <!-- ==================== ANNOUNCEMENT BAR ==================== -->
   <div class="bg-espressoDeep text-cream text-[10px] sm:text-[11px] tracking-[0.2em] uppercase py-2.5 px-4 text-center border-b border-cream/10">
@@ -115,7 +122,7 @@
   <header id="mainHeader" class="olive-textured text-cream border-b border-cream/15 sticky top-0 z-40 shadow-md transition-all">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3 flex items-center justify-between gap-4">
       <div class="flex items-center gap-6 flex-1">
-        <button id="openMobileMenuBtn" class="lg:hidden p-1.5 text-cream hover:opacity-80" aria-label="Menu">
+        <button id="openMobileMenuBtn" type="button" class="lg:hidden p-1.5 text-cream hover:opacity-80" aria-label="Menu">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
         <nav class="hidden lg:flex items-center gap-6 text-[11px] uppercase tracking-[0.18em] font-medium text-cream/85">
@@ -123,7 +130,7 @@
           <a href="#collections" data-i18n="navCollections" class="hover:text-white transition">Collections</a>
           <a href="#shopAll" data-i18n="navSandals" class="hover:text-white transition">Sandals</a>
           <a href="#ourStory" data-i18n="navStory" class="hover:text-white transition">Our Story</a>
-          <button data-policy="contact" data-i18n="navContact" class="uppercase tracking-[0.18em] hover:text-white transition">Contact</button>
+          <button type="button" data-policy="contact" data-i18n="navContact" class="uppercase tracking-[0.18em] hover:text-white transition">Contact</button>
         </nav>
       </div>
 
@@ -141,15 +148,15 @@
           <option value="Oman" class="text-espressoDeep">AED د.إ | Oman</option>
         </select>
 
-        <button id="langToggleBtn" class="text-[11px] font-semibold tracking-wider uppercase text-cream hover:bg-cream hover:text-oliveDeep border border-cream/40 px-2.5 py-1 rounded-full transition">
+        <button id="langToggleBtn" type="button" class="text-[11px] font-semibold tracking-wider uppercase text-cream hover:bg-cream hover:text-oliveDeep border border-cream/40 px-2.5 py-1 rounded-full transition">
           العربية
         </button>
 
-        <button id="toggleSearchBtn" class="p-1.5 text-cream hover:opacity-75 transition" aria-label="Search">
+        <button id="toggleSearchBtn" type="button" class="p-1.5 text-cream hover:opacity-75 transition" aria-label="Search">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
         </button>
 
-        <button id="openCartBtn" class="relative p-1.5 text-cream hover:opacity-80 transition flex items-center gap-1" aria-label="Shopping Bag">
+        <button id="openCartBtn" type="button" class="relative p-1.5 text-cream hover:opacity-80 transition flex items-center gap-1" aria-label="Shopping Bag">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
           <span id="cartCount" class="bg-cream text-oliveDeep text-[10px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center">0</span>
         </button>
@@ -161,7 +168,7 @@
         <svg class="w-4 h-4 text-olive shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
         <input id="searchInput" type="text" placeholder="Search sandals, leather collection, sizes..."
           class="w-full text-sm bg-transparent text-espressoDeep placeholder:text-espresso/50 focus:outline-none" />
-        <button id="closeSearchBtn" class="text-espresso/60 hover:text-espressoDeep text-lg leading-none">&times;</button>
+        <button id="closeSearchBtn" type="button" class="text-espresso/60 hover:text-espressoDeep text-lg leading-none">&times;</button>
       </div>
     </div>
   </header>
@@ -169,7 +176,7 @@
   <!-- ==================== HERO SECTION ==================== -->
   <section class="relative bg-espressoDeep text-cream min-h-[78vh] sm:min-h-[86vh] flex items-center justify-center overflow-hidden">
     <img id="heroBgImg"
-      src="[https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1800&q=85](https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1800&q=85)"
+      src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1800&q=85"
       alt="Luxury Leather Sandals"
       class="absolute inset-0 w-full h-full object-cover opacity-40 hero-zoom" />
     <div class="absolute inset-0 bg-gradient-to-b from-oliveDeep/75 via-espressoDeep/55 to-espressoDeep/90"></div>
@@ -185,7 +192,7 @@
         Signature of Prestige
       </h1>
       <p data-i18n="heroSub" class="text-sm sm:text-base text-cream/85 max-w-xl mx-auto font-light leading-relaxed">
-        Handcrafted Arabic leather sandals & luxury footwear uniting Emirati heritage with modern ergonomic comfort.
+        Handcrafted Arabic leather sandals &amp; luxury footwear uniting Emirati heritage with modern ergonomic comfort.
       </p>
       <div class="pt-4 flex flex-wrap items-center justify-center gap-4">
         <a href="#shopAll" data-i18n="heroShopBtn" class="bg-cream text-espressoDeep hover:bg-olive hover:text-cream border border-cream hover:border-olive text-xs uppercase tracking-[0.24em] font-bold px-10 py-4 transition duration-300 shadow-xl">
@@ -220,7 +227,7 @@
         <div data-i18n="colKicker" class="text-[11px] uppercase tracking-[0.28em] text-olive font-bold">Curated Series</div>
         <h2 data-i18n="colHeading" class="font-serif text-3xl sm:text-5xl font-medium text-espressoDeep mt-1">All Collection</h2>
       </div>
-      <button id="showAllCatLink" data-i18n="viewAll" class="text-xs uppercase tracking-[0.2em] text-espresso hover:text-olive border-b border-espresso/50 hover:border-olive pb-0.5 font-semibold transition">
+      <button id="showAllCatLink" type="button" data-i18n="viewAll" class="text-xs uppercase tracking-[0.2em] text-espresso hover:text-olive border-b border-espresso/50 hover:border-olive pb-0.5 font-semibold transition">
         View All
       </button>
     </div>
@@ -253,7 +260,7 @@
       <div class="space-y-3 animate-pulse hidden lg:block"><div class="aspect-[4/5] bg-cream"></div><div class="h-3.5 bg-cream w-2/3"></div><div class="h-3 bg-cream w-1/2"></div></div>
     </div>
 
-    <div id="productsStatus" class="hidden text-center py-16 bg-cream border border-creamBorder text-espresso text-sm"></div>
+    <div id="productsStatus" class="hidden text-center py-16 bg-cream border border-creamBorder text-espresso text-sm px-4"></div>
     <div id="productGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 sm:gap-x-7 sm:gap-y-12"></div>
   </main>
 
@@ -273,7 +280,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-20">
       <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center reveal">
         <div class="aspect-[4/3] bg-espressoDeep overflow-hidden border border-espresso/15 shadow-md">
-          <img id="storyImg1" src="[https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1200&q=85](https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1200&q=85)" alt="Timeless Elegance" class="w-full h-full object-cover hover:scale-105 transition duration-700" loading="lazy" />
+          <img id="storyImg1" src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1200&q=85" alt="Timeless Elegance" class="w-full h-full object-cover hover:scale-105 transition duration-700" loading="lazy" />
         </div>
         <div class="space-y-4 max-w-lg">
           <div data-i18n="st1Kicker" class="text-[11px] uppercase tracking-[0.28em] text-olive font-bold">Craftsmanship</div>
@@ -294,12 +301,12 @@
           <p data-i18n="st2Body" class="text-sm text-espresso/85 leading-relaxed">
             Luxury is more than appearance — it is an experience. Engineered with high-grade memory foam insoles and supple genuine leather that conforms naturally to your foot for effortless all-day wear in the UAE climate.
           </p>
-          <button id="storySizeChartBtn" data-i18n="viewSizeChart" class="inline-block pt-2 text-xs uppercase tracking-[0.22em] font-bold text-espressoDeep border-b-2 border-olive pb-1 hover:text-olive transition">
+          <button id="storySizeChartBtn" type="button" data-i18n="viewSizeChart" class="inline-block pt-2 text-xs uppercase tracking-[0.22em] font-bold text-espressoDeep border-b-2 border-olive pb-1 hover:text-olive transition">
             View Size Chart
           </button>
         </div>
         <div class="aspect-[4/3] bg-espressoDeep overflow-hidden order-1 lg:order-2 border border-espresso/15 shadow-md">
-          <img id="storyImg2" src="[https://images.unsplash.com/photo-1603808033192-082d6919d3e1?auto=format&fit=crop&w=1200&q=85](https://images.unsplash.com/photo-1603808033192-082d6919d3e1?auto=format&fit=crop&w=1200&q=85)" alt="Unparalleled Comfort" class="w-full h-full object-cover hover:scale-105 transition duration-700" loading="lazy" />
+          <img id="storyImg2" src="https://images.unsplash.com/photo-1603808033192-082d6919d3e1?auto=format&fit=crop&w=1200&q=85" alt="Unparalleled Comfort" class="w-full h-full object-cover hover:scale-105 transition duration-700" loading="lazy" />
         </div>
       </div>
 
@@ -334,7 +341,7 @@
     <div class="olive-textured text-cream py-14 px-4 border-b border-cream/15">
       <div class="max-w-xl mx-auto text-center space-y-4">
         <h3 data-i18n="newsTitle" class="font-serif text-2xl sm:text-3xl text-cream font-semibold">Subscribe To Our Newsletter</h3>
-        <p data-i18n="newsSub" class="text-xs text-cream/85">Stay connected — we'll keep you updated with our latest luxury arrivals & private sales.</p>
+        <p data-i18n="newsSub" class="text-xs text-cream/85">Stay connected — we'll keep you updated with our latest luxury arrivals &amp; private sales.</p>
         <form id="newsletterForm" class="flex flex-col sm:flex-row gap-2.5 pt-2">
           <input id="newsletterEmail" type="email" required placeholder="Enter your email address"
             class="flex-1 bg-cream/10 border border-cream/40 focus:border-cream text-cream placeholder:text-cream/70 px-4 py-3 text-xs focus:outline-none" />
@@ -359,14 +366,14 @@
         <div><a href="#" data-i18n="navHome" class="hover:text-cream transition">Home</a></div>
         <div><a href="#collections" data-i18n="navCollections" class="hover:text-cream transition">Collection</a></div>
         <div><a href="#ourStory" data-i18n="navStory" class="hover:text-cream transition">About Us</a></div>
-        <div><button data-policy="contact" data-i18n="navContact" class="hover:text-cream transition">Contact Us</button></div>
+        <div><button type="button" data-policy="contact" data-i18n="navContact" class="hover:text-cream transition">Contact Us</button></div>
       </div>
       <div class="space-y-2.5">
         <h4 data-i18n="polTitle" class="text-cream uppercase tracking-[0.2em] font-bold text-[11px] mb-3">Policies</h4>
-        <div><button data-policy="refund" data-i18n="polRefund" class="hover:text-cream transition">Refund & Exchange Policy</button></div>
-        <div><button data-policy="privacy" data-i18n="polPrivacy" class="hover:text-cream transition">Privacy Policy</button></div>
-        <div><button data-policy="terms" data-i18n="polTerms" class="hover:text-cream transition">Terms of Service</button></div>
-        <div><button id="footerSizeBtn" data-i18n="sizeChart" class="hover:text-cream transition">Size Chart</button></div>
+        <div><button type="button" data-policy="refund" data-i18n="polRefund" class="hover:text-cream transition">Refund &amp; Exchange Policy</button></div>
+        <div><button type="button" data-policy="privacy" data-i18n="polPrivacy" class="hover:text-cream transition">Privacy Policy</button></div>
+        <div><button type="button" data-policy="terms" data-i18n="polTerms" class="hover:text-cream transition">Terms of Service</button></div>
+        <div><button id="footerSizeBtn" type="button" data-i18n="sizeChart" class="hover:text-cream transition">Size Chart</button></div>
       </div>
       <div class="space-y-3">
         <h4 data-i18n="payTitle" class="text-cream uppercase tracking-[0.2em] font-bold text-[11px]">Payment Methods</h4>
@@ -401,23 +408,23 @@
     <div class="olive-textured text-cream w-72 max-w-[85vw] h-full flex flex-col p-6 border-e border-cream/20">
       <div class="flex justify-between items-center pb-4 border-b border-cream/20">
         <div id="mobileDrawerLogoWrap" class="w-32 text-cream"></div>
-        <button id="closeMobileMenuBtn" class="text-2xl text-cream/80 hover:text-white">&times;</button>
+        <button id="closeMobileMenuBtn" type="button" class="text-2xl text-cream/80 hover:text-white">&times;</button>
       </div>
       <nav class="flex flex-col gap-5 py-7 text-xs uppercase tracking-[0.2em] font-medium text-cream/90">
         <a href="#" class="mobile-nav-link hover:text-white" data-i18n="navHome">Home</a>
         <a href="#collections" class="mobile-nav-link hover:text-white" data-i18n="navCollections">Collections</a>
         <a href="#shopAll" class="mobile-nav-link hover:text-white" data-i18n="navSandals">Sandals</a>
         <a href="#ourStory" class="mobile-nav-link hover:text-white" data-i18n="navStory">Our Story</a>
-        <button id="mobileSizeChartBtn" class="text-start uppercase tracking-[0.2em] hover:text-white" data-i18n="sizeChart">Size Chart</button>
-        <button data-policy="contact" class="mobile-nav-link text-start uppercase tracking-[0.2em] hover:text-white" data-i18n="navContact">Contact</button>
+        <button id="mobileSizeChartBtn" type="button" class="text-start uppercase tracking-[0.2em] hover:text-white" data-i18n="sizeChart">Size Chart</button>
+        <button type="button" data-policy="contact" class="mobile-nav-link text-start uppercase tracking-[0.2em] hover:text-white" data-i18n="navContact">Contact</button>
       </nav>
     </div>
   </div>
 
   <!-- Product Detail Modal -->
-  <div id="productModal" class="fixed inset-0 bg-espressoDeep/80 backdrop-blur-xs z-50 hidden items-center justify-center p-2 sm:p-6">
+  <div id="productModal" class="fixed inset-0 bg-espressoDeep/80 backdrop-blur-sm z-50 hidden items-center justify-center p-2 sm:p-6">
     <div class="bg-creamSoft w-full max-w-4xl max-h-[94vh] overflow-y-auto grid md:grid-cols-2 relative shadow-2xl border border-creamBorder">
-      <button id="closeProductModal" class="absolute top-3 ltr:right-3 rtl:left-3 z-20 w-9 h-9 bg-creamSoft/95 hover:bg-espresso hover:text-cream border border-creamBorder flex items-center justify-center text-xl text-espressoDeep transition">&times;</button>
+      <button id="closeProductModal" type="button" class="absolute top-3 ltr:right-3 rtl:left-3 z-20 w-9 h-9 bg-creamSoft/95 hover:bg-espresso hover:text-cream border border-creamBorder flex items-center justify-center text-xl text-espressoDeep transition">&times;</button>
 
       <div class="bg-cream flex flex-col">
         <div class="relative aspect-[4/5] w-full overflow-hidden bg-cream">
@@ -459,8 +466,8 @@
         </div>
 
         <div class="space-y-2.5 pt-1">
-          <button id="pmAddCartBtn" data-i18n="addToCart" class="w-full border-2 border-espresso text-espressoDeep hover:bg-cream py-3.5 text-xs uppercase tracking-[0.2em] font-bold transition">Add to cart</button>
-          <button id="pmBuyNowBtn" data-i18n="buyNow" class="w-full bg-espresso hover:bg-olive text-cream py-3.5 text-xs uppercase tracking-[0.2em] font-bold transition">Buy it now</button>
+          <button id="pmAddCartBtn" type="button" data-i18n="addToCart" class="w-full border-2 border-espresso text-espressoDeep hover:bg-cream py-3.5 text-xs uppercase tracking-[0.2em] font-bold transition">Add to cart</button>
+          <button id="pmBuyNowBtn" type="button" data-i18n="buyNow" class="w-full bg-espresso hover:bg-olive text-cream py-3.5 text-xs uppercase tracking-[0.2em] font-bold transition">Buy it now</button>
           <a id="pmWaBtn" target="_blank" rel="noopener" data-i18n="orderWaDirect" class="block w-full text-center text-xs text-olive hover:text-espressoDeep underline font-semibold py-1.5">Order directly on WhatsApp</a>
         </div>
 
@@ -496,7 +503,7 @@
               <li>• Material: Genuine leather with refined embossed finish.</li>
               <li>• Insole: High-grade cushioned memory foam.</li>
               <li>• Outsole: Durable classic TPU anti-slip sole.</li>
-              <li>• Crafted for UAE & GCC everyday comfort.</li>
+              <li>• Crafted for UAE &amp; GCC everyday comfort.</li>
             </ul>
           </details>
           <details class="py-3">
@@ -504,7 +511,7 @@
               <span data-i18n="accShipping">Shipping</span><span class="acc-plus text-base text-olive transition-transform">+</span>
             </summary>
             <p data-i18n="accShippingBody" class="pt-2.5 text-espresso/80 leading-relaxed">
-              Express UAE delivery within 1–2 working days across Dubai, Sharjah, Ajman, Abu Dhabi, RAK, Fujairah & UAQ.
+              Express UAE delivery within 1–2 working days across Dubai, Sharjah, Ajman, Abu Dhabi, RAK, Fujairah &amp; UAQ.
             </p>
           </details>
           <details class="py-3">
@@ -512,7 +519,7 @@
               <span data-i18n="accMore">More Information</span><span class="acc-plus text-base text-olive transition-transform">+</span>
             </summary>
             <p data-i18n="accMoreBody" class="pt-2.5 text-espresso/80 leading-relaxed">
-              Dedicated support via WhatsApp, Phone & Email. Complimentary size exchange and easy returns within 7 days.
+              Dedicated support via WhatsApp, Phone &amp; Email. Complimentary size exchange and easy returns within 7 days.
             </p>
           </details>
         </div>
@@ -525,7 +532,7 @@
     <div class="bg-creamSoft w-full max-w-md p-6 shadow-2xl border border-creamBorder">
       <div class="flex justify-between items-center pb-3 border-b border-creamBorder mb-4">
         <h3 data-i18n="sizeChart" class="font-serif text-2xl font-semibold text-espressoDeep">Size Chart</h3>
-        <button id="closeSizeChartModal" class="text-2xl text-espresso">&times;</button>
+        <button id="closeSizeChartModal" type="button" class="text-2xl text-espresso">&times;</button>
       </div>
       <div dir="ltr" class="border border-creamBorder text-xs bg-white">
         <table class="w-full text-center">
@@ -552,7 +559,7 @@
     <div class="bg-creamSoft w-full max-w-md h-full flex flex-col shadow-2xl border-s border-creamBorder">
       <div class="px-6 py-5 olive-textured text-cream flex justify-between items-center">
         <h2 data-i18n="cartTitle" class="font-serif text-2xl font-medium">Your Cart</h2>
-        <button id="closeCartBtn" class="text-2xl text-cream/80 hover:text-white">&times;</button>
+        <button id="closeCartBtn" type="button" class="text-2xl text-cream/80 hover:text-white">&times;</button>
       </div>
       <div id="freeShipBarBox" class="px-6 py-2.5 bg-cream border-b border-creamBorder text-xs text-espresso font-medium"></div>
       <div id="cartItems" class="flex-1 overflow-y-auto px-6 py-4 space-y-4"></div>
@@ -560,7 +567,7 @@
         <div class="flex justify-between text-xs text-espresso/80"><span data-i18n="subtotal">Subtotal</span><span id="cartSubtotal" class="font-semibold text-espressoDeep">Dhs. 0.00 AED</span></div>
         <div class="flex justify-between text-xs text-espresso/80"><span data-i18n="shippingLbl">UAE Shipping</span><span id="cartDelivery" class="font-semibold text-espressoDeep">Dhs. 0.00 AED</span></div>
         <div class="flex justify-between text-base font-bold pt-2 border-t border-espresso/15 text-espressoDeep"><span data-i18n="total">Total</span><span id="cartTotal">Dhs. 0.00 AED</span></div>
-        <button id="proceedCheckoutBtn" data-i18n="checkoutBtn" class="w-full mt-2 bg-espresso hover:bg-olive text-cream py-3.5 text-xs uppercase tracking-[0.2em] font-bold transition disabled:opacity-40">
+        <button id="proceedCheckoutBtn" type="button" data-i18n="checkoutBtn" class="w-full mt-2 bg-espresso hover:bg-olive text-cream py-3.5 text-xs uppercase tracking-[0.2em] font-bold transition disabled:opacity-40">
           Check Out
         </button>
       </div>
@@ -572,7 +579,7 @@
     <div class="bg-creamSoft w-full max-w-lg max-h-[92vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-creamBorder">
       <div class="flex justify-between items-center pb-4 border-b border-creamBorder mb-5">
         <h2 data-i18n="checkoutTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-espressoDeep">Check Out</h2>
-        <button id="closeCheckoutBtn" class="text-2xl text-espresso">&times;</button>
+        <button id="closeCheckoutBtn" type="button" class="text-2xl text-espresso">&times;</button>
       </div>
 
       <form id="checkoutForm" class="space-y-4 text-sm">
@@ -646,7 +653,7 @@
         <div class="space-y-2.5 pt-2">
           <a id="successPayLink" target="_blank" rel="noopener" data-i18n="completePayBtn" class="hidden block w-full bg-espresso text-cream py-3 text-xs uppercase tracking-[0.2em] font-bold">Complete Online Payment</a>
           <a id="successWaLink" target="_blank" rel="noopener" data-i18n="sendWaConfirm" class="block w-full olive-textured hover:opacity-90 text-cream py-3 text-xs uppercase tracking-[0.18em] font-bold transition">Confirm Order on WhatsApp</a>
-          <button id="doneOrderBtn" data-i18n="continueShop" class="w-full border border-espresso/30 py-2.5 text-xs uppercase tracking-[0.18em] text-espresso hover:bg-cream">Continue Shopping</button>
+          <button id="doneOrderBtn" type="button" data-i18n="continueShop" class="w-full border border-espresso/30 py-2.5 text-xs uppercase tracking-[0.18em] text-espresso hover:bg-cream">Continue Shopping</button>
         </div>
       </div>
     </div>
@@ -657,15 +664,15 @@
     <div class="bg-creamSoft w-full max-w-lg p-6 sm:p-8 max-h-[85vh] overflow-y-auto shadow-2xl border border-creamBorder">
       <div class="flex justify-between items-center pb-3 border-b border-creamBorder mb-4">
         <h3 id="policyTitle" class="font-serif text-2xl font-semibold text-espressoDeep"></h3>
-        <button id="closePolicyBtn" class="text-2xl text-espresso">&times;</button>
+        <button id="closePolicyBtn" type="button" class="text-2xl text-espresso">&times;</button>
       </div>
       <div id="policyBody" class="text-xs sm:text-sm text-espresso/85 space-y-2.5 leading-relaxed"></div>
     </div>
   </div>
 
   <script type="module">
-    import { initializeApp } from "[https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js](https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js)";
-    import { getFirestore, collection, onSnapshot, addDoc, serverTimestamp, query, orderBy, doc } from "[https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js](https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js)";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getFirestore, collection, onSnapshot, addDoc, serverTimestamp, query, orderBy, doc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     // Default Fallback Settings (Automatically overridden by your Admin Panel "Site Settings")
     const STORE_CONFIG = {
@@ -680,10 +687,10 @@
       paymentLink: "",
       bankName: "Your UAE Bank Name",
       iban: "AE000000000000000000000",
-      heroImage: "[https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1800&q=85](https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1800&q=85)",
+      heroImage: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1800&q=85",
       heroOpacity: "0.40",
-      storyImage1: "[https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1200&q=85](https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1200&q=85)",
-      storyImage2: "[https://images.unsplash.com/photo-1603808033192-082d6919d3e1?auto=format&fit=crop&w=1200&q=85](https://images.unsplash.com/photo-1603808033192-082d6919d3e1?auto=format&fit=crop&w=1200&q=85)",
+      storyImage1: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1200&q=85",
+      storyImage2: "https://images.unsplash.com/photo-1603808033192-082d6919d3e1?auto=format&fit=crop&w=1200&q=85",
       announceEn: "", announceAr: "",
       heroTitleEn: "", heroTitleAr: "",
       heroSubEn: "", heroSubAr: "",
@@ -700,7 +707,7 @@
     };
 
     const MERAKI_LOGO_SVG = `
-      <svg viewBox="0 0 420 112" fill="none" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" class="w-full h-auto block" role="img" aria-label="MERAKI">
+      <svg viewBox="0 0 420 112" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto block" role="img" aria-label="MERAKI">
         <path d="M16 74 C10 86, 30 96, 46 86 C60 76, 68 50, 77 32 L92 75 L121 26 C133 8, 165 4, 186 15 C191 18, 194 24, 192 28 C186 15, 162 11, 145 20 C123 32, 118 70, 141 85 C158 96, 180 92, 193 83 C176 99, 144 102, 126 86 C111 72, 113 45, 123 28 L91 84 L74 41 C65 61, 56 85, 38 92 C23 98, 9 87, 16 74 Z" fill="currentColor"/>
         <text x="147" y="79" fill="currentColor" font-family="'Cinzel','Cormorant Garamond',serif" font-size="60" font-weight="400" letter-spacing="2">E</text>
         <text x="195" y="79" fill="currentColor" font-family="'Cinzel','Cormorant Garamond',serif" font-size="60" font-weight="400">R</text>
@@ -712,10 +719,7 @@
       const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex || "");
       if (!m) return null;
       const clamp = v => Math.max(0, Math.min(255, Math.round(v)));
-      const r = clamp(parseInt(m[1], 16) * factor);
-      const g = clamp(parseInt(m[2], 16) * factor);
-      const b = clamp(parseInt(m[3], 16) * factor);
-      return `${r} ${g} ${b}`;
+      return `${clamp(parseInt(m[1], 16) * factor)} ${clamp(parseInt(m[2], 16) * factor)} ${clamp(parseInt(m[3], 16) * factor)}`;
     }
 
     function mixWithWhite(hex, amount = 0.5) {
@@ -760,19 +764,27 @@
     }
     renderBrandLogos();
 
-    window.addEventListener("load", () => {
-      setTimeout(() => {
-        const splash = document.getElementById("luxurySplash");
-        if (splash) splash.classList.add("splash-hide");
-      }, 1300);
-    });
+    // Hide splash smoothly even if load event already fired
+    function hideSplash() {
+      const splash = document.getElementById("luxurySplash");
+      if (splash) splash.classList.add("splash-hide");
+    }
+    setTimeout(hideSplash, 1200);
 
-    const revealObs = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) { entry.target.classList.add("visible"); revealObs.unobserve(entry.target); }
-      });
-    }, { threshold: 0.1 });
-    document.querySelectorAll(".reveal").forEach(el => revealObs.observe(el));
+    // Safe Scroll Reveal with fallback
+    if ("IntersectionObserver" in window) {
+      const revealObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) { entry.target.classList.add("visible"); revealObs.unobserve(entry.target); }
+        });
+      }, { threshold: 0.05 });
+      document.querySelectorAll(".reveal").forEach(el => revealObs.observe(el));
+    } else {
+      document.querySelectorAll(".reveal").forEach(el => el.classList.add("visible"));
+    }
+    setTimeout(() => {
+      document.querySelectorAll(".reveal").forEach(el => el.classList.add("visible"));
+    }, 2200);
 
     function getTranslations(lang) {
       const en = {
@@ -806,7 +818,7 @@
         sizeLbl: "Size", sizeChart: "Size Chart", qtyLbl: "Quantity",
         addToCart: "Add to cart", buyNow: "Buy it now", orderWaDirect: "Order directly on WhatsApp",
         accSize: "Size Chart", accMaterials: "Materials",
-        accMaterialsBody: "<li>• Material: Genuine leather with refined embossed finish.</li><li>• Insole: High-grade cushioned memory foam.</li><li>• Outsole: Durable classic TPU anti-slip sole.</li><li>• Crafted for UAE & GCC everyday comfort.</li>",
+        accMaterialsBody: "<li>• Material: Genuine leather with refined embossed finish.</li><li>• Insole: High-grade cushioned memory foam.</li><li>• Outsole: Durable classic TPU anti-slip sole.</li><li>• Crafted for UAE &amp; GCC everyday comfort.</li>",
         accShipping: "Shipping", accShippingBody: "Express UAE delivery within 1–2 working days across Dubai, Sharjah, Ajman, Abu Dhabi, RAK, Fujairah & UAQ.",
         accMore: "More Information", accMoreBody: "Dedicated support via WhatsApp, Phone & Email. Complimentary size exchange and easy returns within 7 days.",
         cartTitle: "Your Cart", subtotal: "Subtotal", shippingLbl: "UAE Shipping", total: "Total", free: "Complimentary", checkoutBtn: "Check Out",
@@ -886,16 +898,28 @@
       return lang === "ar" ? ar : en;
     }
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+    let db = null;
+    try {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+    } catch (err) {
+      console.error("Firebase init failed:", err);
+    }
 
-    let currentLang = localStorage.getItem("meraki_lang") || "en";
+    let currentLang = "en";
+    let cart = [];
+    try {
+      currentLang = localStorage.getItem("meraki_lang") || "en";
+      const savedCart = JSON.parse(localStorage.getItem("meraki_cart") || "[]");
+      cart = Array.isArray(savedCart) ? savedCart : [];
+    } catch (e) {
+      cart = [];
+    }
+
     let allProducts = [];
     let activeCategory = "All";
     let searchTerm = "";
     let sortBy = "newest";
-    let cart = JSON.parse(localStorage.getItem("meraki_cart") || "[]");
-
     let currentProduct = null;
     let currentImages = [];
     let currentImgIdx = 0;
@@ -916,40 +940,44 @@
     }
     syncStoreAssets();
 
-    // Live Settings Listener from Admin Panel
-    onSnapshot(doc(db, "settings", "store"), (snap) => {
-      if (!snap.exists()) return;
-      const s = snap.data();
-      if (s.brandName) STORE_CONFIG.brandName = s.brandName;
-      if (s.brandNameAr) STORE_CONFIG.brandNameAr = s.brandNameAr;
-      if (s.whatsappNumber) STORE_CONFIG.whatsappNumber = s.whatsappNumber;
-      if (s.email) STORE_CONFIG.email = s.email;
-      if (typeof s.deliveryFee === "number") STORE_CONFIG.deliveryFee = s.deliveryFee;
-      if (typeof s.freeDeliveryMin === "number") STORE_CONFIG.freeDeliveryMin = s.freeDeliveryMin;
-      if (s.bankName) STORE_CONFIG.bankName = s.bankName;
-      if (s.iban) STORE_CONFIG.iban = s.iban;
-      if (s.paymentLink !== undefined) STORE_CONFIG.paymentLink = s.paymentLink;
-      if (Array.isArray(s.defaultSizes) && s.defaultSizes.length) STORE_CONFIG.defaultSizes = s.defaultSizes;
+    // Live Settings Listener from Admin Panel (with safe error fallback)
+    if (db) {
+      onSnapshot(doc(db, "settings", "store"), (snap) => {
+        if (!snap.exists()) return;
+        const s = snap.data();
+        if (s.brandName) STORE_CONFIG.brandName = s.brandName;
+        if (s.brandNameAr) STORE_CONFIG.brandNameAr = s.brandNameAr;
+        if (s.whatsappNumber) STORE_CONFIG.whatsappNumber = s.whatsappNumber;
+        if (s.email) STORE_CONFIG.email = s.email;
+        if (typeof s.deliveryFee === "number") STORE_CONFIG.deliveryFee = s.deliveryFee;
+        if (typeof s.freeDeliveryMin === "number") STORE_CONFIG.freeDeliveryMin = s.freeDeliveryMin;
+        if (s.bankName) STORE_CONFIG.bankName = s.bankName;
+        if (s.iban) STORE_CONFIG.iban = s.iban;
+        if (s.paymentLink !== undefined) STORE_CONFIG.paymentLink = s.paymentLink;
+        if (Array.isArray(s.defaultSizes) && s.defaultSizes.length) STORE_CONFIG.defaultSizes = s.defaultSizes;
 
-      if (s.heroImage) STORE_CONFIG.heroImage = s.heroImage;
-      if (s.heroOpacity) STORE_CONFIG.heroOpacity = s.heroOpacity;
-      if (s.storyImage1) STORE_CONFIG.storyImage1 = s.storyImage1;
-      if (s.storyImage2) STORE_CONFIG.storyImage2 = s.storyImage2;
-      if (s.logoImage !== undefined) STORE_CONFIG.logoImage = s.logoImage;
+        if (s.heroImage) STORE_CONFIG.heroImage = s.heroImage;
+        if (s.heroOpacity) STORE_CONFIG.heroOpacity = s.heroOpacity;
+        if (s.storyImage1) STORE_CONFIG.storyImage1 = s.storyImage1;
+        if (s.storyImage2) STORE_CONFIG.storyImage2 = s.storyImage2;
+        if (s.logoImage !== undefined) STORE_CONFIG.logoImage = s.logoImage;
 
-      STORE_CONFIG.announceEn = s.announceEn || "";
-      STORE_CONFIG.announceAr = s.announceAr || "";
-      STORE_CONFIG.heroTitleEn = s.heroTitleEn || "";
-      STORE_CONFIG.heroTitleAr = s.heroTitleAr || "";
-      STORE_CONFIG.heroSubEn = s.heroSubEn || "";
-      STORE_CONFIG.heroSubAr = s.heroSubAr || "";
-      STORE_CONFIG.quoteEn = s.quoteEn || "";
-      STORE_CONFIG.quoteAr = s.quoteAr || "";
+        STORE_CONFIG.announceEn = s.announceEn || "";
+        STORE_CONFIG.announceAr = s.announceAr || "";
+        STORE_CONFIG.heroTitleEn = s.heroTitleEn || "";
+        STORE_CONFIG.heroTitleAr = s.heroTitleAr || "";
+        STORE_CONFIG.heroSubEn = s.heroSubEn || "";
+        STORE_CONFIG.heroSubAr = s.heroSubAr || "";
+        STORE_CONFIG.quoteEn = s.quoteEn || "";
+        STORE_CONFIG.quoteAr = s.quoteAr || "";
 
-      applyCustomColors(s);
-      syncStoreAssets();
-      applyLanguage(currentLang);
-    });
+        applyCustomColors(s);
+        syncStoreAssets();
+        applyLanguage(currentLang);
+      }, (err) => {
+        console.warn("Settings read skipped (publish /settings rule in Firestore to sync Admin Site Settings):", err.message);
+      });
+    }
 
     function escapeHtml(str = "") {
       return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
@@ -969,7 +997,7 @@
         if (clean.length) return clean;
       }
       if (p.image && String(p.image).trim()) return [String(p.image).trim()];
-      return ["[https://via.placeholder.com/600x750?text=MERAKI](https://via.placeholder.com/600x750?text=MERAKI)"];
+      return ["https://via.placeholder.com/600x750?text=MERAKI"];
     }
     function getProductName(p) {
       return (currentLang === "ar" && p.nameAr && p.nameAr.trim()) ? p.nameAr.trim() : (p.name || "Luxury Sandal");
@@ -982,20 +1010,36 @@
       return STORE_CONFIG.defaultSizes;
     }
 
-    // Firestore Real-time Products
-    const q = query(collection(db, "products"), orderBy("createdAt", "desc"));
-    onSnapshot(q, (snapshot) => {
-      document.getElementById("skeletonGrid").classList.add("hidden");
-      allProducts = snapshot.docs.map(d => ({ id: d.id, ...d.data() })).filter(p => p.inStock !== false);
-      renderCollections();
-      renderCategoryTabs();
-      renderProducts();
-    }, (err) => {
-      document.getElementById("skeletonGrid").classList.add("hidden");
-      const st = document.getElementById("productsStatus");
-      st.classList.remove("hidden");
-      st.textContent = "Error loading collection: " + err.message;
-    });
+    // Load Products from Firestore with automatic fallback
+    function loadProductsFromFirestore() {
+      if (!db) {
+        document.getElementById("skeletonGrid").classList.add("hidden");
+        const st = document.getElementById("productsStatus");
+        st.classList.remove("hidden");
+        st.textContent = "Unable to connect to store database.";
+        return;
+      }
+
+      const handleSnapshot = (snapshot) => {
+        document.getElementById("skeletonGrid").classList.add("hidden");
+        allProducts = snapshot.docs.map(d => ({ id: d.id, ...d.data() })).filter(p => p.inStock !== false);
+        renderCollections();
+        renderCategoryTabs();
+        renderProducts();
+      };
+
+      const q = query(collection(db, "products"), orderBy("createdAt", "desc"));
+      onSnapshot(q, handleSnapshot, () => {
+        // Fallback without orderBy if createdAt field/index is missing
+        onSnapshot(collection(db, "products"), handleSnapshot, (err) => {
+          document.getElementById("skeletonGrid").classList.add("hidden");
+          const st = document.getElementById("productsStatus");
+          st.classList.remove("hidden");
+          st.textContent = "Error loading collection: " + err.message;
+        });
+      });
+    }
+    loadProductsFromFirestore();
 
     function renderCollections() {
       const grid = document.getElementById("collectionsGrid");
@@ -1019,7 +1063,7 @@
 
       grid.innerHTML = entries.map(([cat, img]) => `
         <div data-col-pick="${escapeHtml(cat)}" class="group cursor-pointer">
-          <div class="aspect-[4/5] bg-cream border border-creamBorder overflow-hidden shadow-xs">
+          <div class="aspect-[4/5] bg-cream border border-creamBorder overflow-hidden shadow-sm">
             <img src="${img}" alt="${escapeHtml(cat)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" loading="lazy" />
           </div>
           <div class="pt-3 flex items-center justify-between text-xs font-bold tracking-[0.14em] uppercase text-espressoDeep group-hover:text-olive transition">
@@ -1042,8 +1086,8 @@
       const cats = ["All", ...new Set(allProducts.map(p => p.category || "Sandals"))];
       const bar = document.getElementById("categoryTabs");
       bar.innerHTML = cats.map(c => `
-        <button data-tab="${escapeHtml(c)}" class="px-5 py-2 text-xs uppercase tracking-[0.16em] whitespace-nowrap border transition ${
-          activeCategory === c ? "bg-olive text-cream border-olive font-bold shadow-xs" : "bg-white text-espresso border-creamBorder hover:border-olive hover:text-olive font-semibold"
+        <button type="button" data-tab="${escapeHtml(c)}" class="px-5 py-2 text-xs uppercase tracking-[0.16em] whitespace-nowrap border transition ${
+          activeCategory === c ? "bg-olive text-cream border-olive font-bold shadow-sm" : "bg-white text-espresso border-creamBorder hover:border-olive hover:text-olive font-semibold"
         }">${c === "All" ? t.allTab : escapeHtml(c)}</button>
       `).join("");
 
@@ -1089,9 +1133,9 @@
         const card = document.createElement("div");
         card.className = "group cursor-pointer flex flex-col";
         card.innerHTML = `
-          <div class="relative aspect-[4/5] bg-cream border border-creamBorder overflow-hidden shadow-xs group-hover:shadow-md transition duration-500">
+          <div class="relative aspect-[4/5] bg-cream border border-creamBorder overflow-hidden shadow-sm group-hover:shadow-md transition duration-500">
             <img src="${imgs[0]}" alt="${escapeHtml(title)}"
-              onerror="this.src='[https://via.placeholder.com/600x750?text=MERAKI](https://via.placeholder.com/600x750?text=MERAKI)'"
+              onerror="this.src='https://via.placeholder.com/600x750?text=MERAKI'"
               class="w-full h-full object-cover transition duration-700 ${secondImg ? 'group-hover:opacity-0' : 'group-hover:scale-105'}" loading="lazy" />
             ${secondImg ? `<img src="${secondImg}" alt="${escapeHtml(title)}" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 group-hover:scale-105 transition duration-700" loading="lazy" />` : ""}
             ${hasSale ? `<span class="absolute bottom-3 ltr:left-3 rtl:right-3 bg-olive text-cream text-[10px] uppercase tracking-[0.18em] font-bold px-3 py-1 rounded-full shadow">${t.salePill}</span>` : ""}
@@ -1180,7 +1224,7 @@
       if (!currentProduct) return;
       const szLine = currentSize ? `\nSize: ${currentSize}` : "";
       const msg = `Hello ${STORE_CONFIG.brandName}, I would like to order:\n*${getProductName(currentProduct)}*${szLine}\nQty: ${currentQty}\nPrice: ${formatDhs(Number(currentProduct.price) * currentQty)}`;
-      document.getElementById("pmWaBtn").href = `[https://wa.me/$](https://wa.me/$){STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+      document.getElementById("pmWaBtn").href = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
     }
 
     document.getElementById("pmDec").onclick = () => { if (currentQty > 1) { currentQty--; document.getElementById("pmQty").textContent = currentQty; updateModalWaLink(); } };
@@ -1209,7 +1253,10 @@
       saveCart();
       if (notify) showToast(`Added "${getProductName(product)}"`);
     }
-    function saveCart() { localStorage.setItem("meraki_cart", JSON.stringify(cart)); renderCart(); }
+    function saveCart() {
+      try { localStorage.setItem("meraki_cart", JSON.stringify(cart)); } catch (e) {}
+      renderCart();
+    }
     function getCartTotals() {
       const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
       const deliveryFee = subtotal === 0 || subtotal >= STORE_CONFIG.freeDeliveryMin ? 0 : STORE_CONFIG.deliveryFee;
@@ -1243,11 +1290,11 @@
               <div dir="ltr" class="text-xs font-semibold text-espresso">${formatDhs(item.price)}</div>
               <div class="flex items-center gap-3 pt-1">
                 <div class="inline-flex items-center border border-creamBorder bg-white">
-                  <button data-dec="${idx}" class="px-2 py-0.5 text-xs hover:bg-cream">−</button>
+                  <button type="button" data-dec="${idx}" class="px-2 py-0.5 text-xs hover:bg-cream">−</button>
                   <span class="px-2 text-xs font-semibold">${item.qty}</span>
-                  <button data-inc="${idx}" class="px-2 py-0.5 text-xs hover:bg-cream">+</button>
+                  <button type="button" data-inc="${idx}" class="px-2 py-0.5 text-xs hover:bg-cream">+</button>
                 </div>
-                <button data-rem="${idx}" class="ltr:ml-auto rtl:mr-auto text-[11px] text-espresso/70 underline hover:text-espressoDeep">Remove</button>
+                <button type="button" data-rem="${idx}" class="ltr:ml-auto rtl:mr-auto text-[11px] text-espresso/70 underline hover:text-espressoDeep">Remove</button>
               </div>
             </div>`;
           row.querySelector(`[data-dec="${idx}"]`).onclick = () => { if (cart[idx].qty > 1) cart[idx].qty--; else cart.splice(idx, 1); saveCart(); };
@@ -1289,6 +1336,7 @@
 
     document.getElementById("checkoutForm").onsubmit = async (e) => {
       e.preventDefault();
+      if (!db) return alert("Database connection error. Please try again.");
       const btn = document.getElementById("placeOrderBtn");
       btn.disabled = true; btn.textContent = "Processing...";
       const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
@@ -1319,7 +1367,7 @@
         const itemLines = items.map(i => `- ${i.name} x${i.qty} (${formatDhs(i.price * i.qty)})`).join("\n");
         const waText = `New ${STORE_CONFIG.brandName} Order ${orderId}\nName: ${orderData.customerName}\nPhone: ${orderData.phone}\nEmirate: ${orderData.emirate}\nAddress: ${orderData.address}\nPayment: ${paymentMethod}\n\nItems:\n${itemLines}\n\nTotal: ${formatDhs(total)}`;
         document.getElementById("successOrderId").textContent = orderId;
-        document.getElementById("successWaLink").href = `[https://wa.me/$](https://wa.me/$){STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(waText)}`;
+        document.getElementById("successWaLink").href = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(waText)}`;
         const payBtn = document.getElementById("successPayLink");
         if (paymentMethod.includes("Online") && STORE_CONFIG.paymentLink) {
           payBtn.href = STORE_CONFIG.paymentLink; payBtn.classList.remove("hidden");
@@ -1392,7 +1440,7 @@
 
     function applyLanguage(lang) {
       currentLang = lang;
-      localStorage.setItem("meraki_lang", lang);
+      try { localStorage.setItem("meraki_lang", lang); } catch (e) {}
       const t = getTranslations(lang);
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
@@ -1410,7 +1458,7 @@
       });
 
       const waMsg = lang === "ar" ? `مرحباً ${STORE_CONFIG.brandNameAr}، أرغب في الاستفسار عن النعال المتوفرة.` : `Hello ${STORE_CONFIG.brandName}, I would like to inquire about your sandals collection.`;
-      document.getElementById("floatingWaBtn").href = `[https://wa.me/$](https://wa.me/$){STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(waMsg)}`;
+      document.getElementById("floatingWaBtn").href = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(waMsg)}`;
 
       renderCollections();
       renderCategoryTabs();
