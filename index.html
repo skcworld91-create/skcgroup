@@ -716,7 +716,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getFirestore, collection, onSnapshot, addDoc, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getFirestore, collection, onSnapshot, addDoc, serverTimestamp, query, orderBy, doc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     // ========================================================
     // 1. നിങ്ങളുടെ സ്റ്റോർ വിവരങ്ങൾ ഇവിടെ മാറ്റുക (STORE_CONFIG)
@@ -908,6 +908,16 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
+    // Load live banners & logo from Admin Panel
+onSnapshot(doc(db, "settings", "store"), (snap) => {
+  if (!snap.exists()) return;
+  const s = snap.data();
+  if (s.heroImage) document.getElementById("heroBgImg").src = s.heroImage;
+  if (s.heroOpacity) document.getElementById("heroBgImg").style.opacity = s.heroOpacity;
+  if (s.storyImage1) document.getElementById("storyImg1").src = s.storyImage1;
+  if (s.storyImage2) document.getElementById("storyImg2").src = s.storyImage2;
+  if (s.logoImage !== undefined) { STORE_CONFIG.logoImage = s.logoImage; renderBrandLogos(); }
+});
 
     let currentLang = localStorage.getItem("meraki_lang") || "en";
     let allProducts = [];
