@@ -434,6 +434,12 @@
           </select>
         </div>
         <textarea id="custAddress" required rows="2" placeholder="Delivery Address (Area, Building / Villa No) *" class="w-full bg-white border border-creamBorder px-3 py-2.5"></textarea>
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button type="button" id="shareGpsBtn" class="bg-olive/15 hover:bg-olive hover:text-cream text-olive text-[11px] font-bold px-3 py-1.5 rounded transition">
+            📍 Share Current Location (Google Maps)
+          </button>
+          <span id="gpsStatusText" class="text-[11px] text-espresso/70 truncate"></span>
+        </div>
 
         <div class="bg-cream/60 border border-creamBorder p-3 space-y-1.5">
           <div class="flex gap-2">
@@ -487,6 +493,26 @@
   </div>
 
   <script type="module">
+    let customerMapLink = "";
+document.getElementById("shareGpsBtn").onclick = () => {
+  const st = document.getElementById("gpsStatusText");
+  if (!navigator.geolocation) {
+    st.textContent = "GPS not supported on this device.";
+    return;
+  }
+  st.textContent = "Fetching location...";
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      const { latitude, longitude } = pos.coords;
+      customerMapLink = `https://maps.google.com/?q=${latitude.toFixed(6)},${longitude.toFixed(6)}`;
+      st.textContent = "✓ Location attached";
+      toast("Google Maps location attached!");
+    },
+    () => {
+      st.textContent = "Location permission denied.";
+    }
+  );
+};
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getFirestore, collection, onSnapshot, addDoc, setDoc, getDoc, serverTimestamp, query, orderBy, doc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
