@@ -3,19 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MERAKI — Luxury Emirati Footwear</title>
-  <meta name="description" content="Handcrafted Arabic leather sandals & luxury footwear delivered across UAE with Cash on Delivery and free size exchange." />
+  <title>MERAKI — Emirati Leather Footwear</title>
+  <meta name="description" content="Handcrafted leather sandals and Emirati footwear delivered across the UAE with Cash on Delivery and free size exchange." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="MERAKI — Luxury Emirati Footwear" />
-  <meta property="og:description" content="Signature of Prestige. Handcrafted Arabic leather sandals delivered in 1–2 days across the UAE." />
+  <meta property="og:title" content="MERAKI — Emirati Leather Footwear" />
+  <meta property="og:description" content="Handcrafted Arabic sandals delivered in 1–2 days across all 7 UAE Emirates." />
   <meta property="og:image" content="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1200&q=85" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { serif: ['"Cormorant Garamond"', '"Cairo"', 'serif'], sans: ['"Plus Jakarta Sans"', '"Cairo"', 'sans-serif'] },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', '"Cairo"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '"Cairo"', 'sans-serif']
+          },
           colors: {
             oliveDeep: 'rgb(var(--rgb-olive-deep) / <alpha-value>)',
             olive: 'rgb(var(--rgb-olive) / <alpha-value>)',
@@ -23,7 +28,7 @@
             espressoDeep: 'rgb(var(--rgb-espresso-deep) / <alpha-value>)',
             cream: 'rgb(var(--rgb-cream) / <alpha-value>)',
             creamSoft: 'rgb(var(--rgb-cream-soft) / <alpha-value>)',
-            creamBorder: 'rgb(var(--rgb-cream-border) / <alpha-value>)',
+            creamBorder: 'rgb(var(--rgb-cream-border) / <alpha-value>)'
           }
         }
       }
@@ -31,42 +36,55 @@
   </script>
   <style>
     :root {
-      --rgb-olive: 92 99 45; --rgb-olive-deep: 79 86 36;
-      --rgb-espresso: 90 47 34; --rgb-espresso-deep: 59 30 21;
-      --rgb-cream: 245 237 201; --rgb-cream-soft: 250 246 232; --rgb-cream-border: 229 218 176;
+      --rgb-olive: 92 99 45;
+      --rgb-olive-deep: 79 86 36;
+      --rgb-espresso: 90 47 34;
+      --rgb-espresso-deep: 59 30 21;
+      --rgb-cream: 245 237 201;
+      --rgb-cream-soft: 250 246 232;
+      --rgb-cream-border: 229 218 176;
     }
-    body { font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif; background: rgb(var(--rgb-cream-soft)); color: rgb(var(--rgb-espresso-deep)); overflow-x: hidden; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+      background-color: rgb(var(--rgb-cream-soft));
+      color: rgb(var(--rgb-espresso-deep));
+      overflow-x: hidden;
+    }
     html[dir="rtl"] body, html[dir="rtl"] .font-serif { font-family: 'Cairo', sans-serif; }
     .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    details > summary { list-style: none; } details > summary::-webkit-details-marker { display: none; }
-    details[open] summary .acc-plus { transform: rotate(45deg); }
-    .olive-textured { background: linear-gradient(145deg, rgb(var(--rgb-olive)) 0%, rgb(var(--rgb-olive-deep)) 100%); }
-    #luxurySplash { transition: transform .8s ease, opacity .6s ease; }
+    .olive-textured {
+      background-color: rgb(var(--rgb-olive-deep));
+      background-image:
+        radial-gradient(rgba(245, 237, 201, 0.06) 1px, transparent 0),
+        linear-gradient(145deg, rgb(var(--rgb-olive)) 0%, rgb(var(--rgb-olive-deep)) 100%);
+      background-size: 20px 20px, 100% 100%;
+    }
+    #luxurySplash { transition: transform .8s cubic-bezier(.77,0,.175,1), opacity .6s ease; }
     #luxurySplash.splash-hide { transform: translateY(-100%); opacity: 0; pointer-events: none; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased">
 
-  <!-- SPLASH -->
+  <!-- OPENING SPLASH -->
   <div id="luxurySplash" class="fixed inset-0 z-[100] olive-textured flex flex-col items-center justify-center p-6 text-cream">
-    <div id="splashLogoWrap" class="w-60 sm:w-72 text-cream"></div>
+    <div id="splashLogoWrap" class="w-64 sm:w-72 text-cream"></div>
     <div class="w-12 h-[1px] bg-cream/50 my-3"></div>
-    <p class="text-[10px] uppercase tracking-[0.35em] text-cream/80">Crafted With Soul • UAE</p>
+    <p class="text-[10px] uppercase tracking-[0.35em] text-cream/85">UAE Leather Footwear</p>
   </div>
   <script>setTimeout(function(){var s=document.getElementById("luxurySplash");if(s)s.classList.add("splash-hide");},1200);</script>
 
-  <!-- ANNOUNCEMENT -->
+  <!-- ANNOUNCEMENT BAR -->
   <div class="bg-espressoDeep text-cream text-[10px] sm:text-[11px] tracking-[0.18em] uppercase py-2.5 px-4 text-center">
-    <span data-i18n="announceBar">Complimentary UAE Delivery on Orders Above AED 150 • Free Size Exchange</span>
+    <span data-i18n="announceBar">Free UAE Delivery Above AED 150 • Complimentary Size Exchange</span>
   </div>
 
   <!-- HEADER -->
   <header class="olive-textured text-cream border-b border-cream/15 sticky top-0 z-40 shadow-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3 flex items-center justify-between gap-3">
       <div class="flex items-center gap-5 flex-1">
-        <button id="openMobileMenuBtn" type="button" class="lg:hidden p-1 text-cream">
+        <button id="openMobileMenuBtn" type="button" class="lg:hidden p-1 text-cream" aria-label="Menu">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
         <nav class="hidden lg:flex items-center gap-5 text-[11px] uppercase tracking-[0.16em] font-medium text-cream/85">
@@ -77,7 +95,9 @@
           <button id="openTrackHeaderBtn" type="button" data-i18n="trackOrder" class="uppercase tracking-[0.16em] hover:text-white">Track Order</button>
         </nav>
       </div>
-      <a href="#" class="shrink-0"><div id="headerLogoWrap" class="w-32 sm:w-40 text-cream"></div></a>
+
+      <a href="#" class="shrink-0" aria-label="Home"><div id="headerLogoWrap" class="w-32 sm:w-40 text-cream"></div></a>
+
       <div class="flex items-center justify-end gap-2 sm:gap-3 flex-1">
         <button id="langToggleBtn" type="button" class="text-[10px] sm:text-[11px] font-semibold uppercase text-cream border border-cream/40 px-2.5 py-1 rounded-full hover:bg-cream hover:text-oliveDeep transition">العربية</button>
         <button id="toggleSearchBtn" type="button" class="p-1 text-cream" aria-label="Search">
@@ -101,26 +121,26 @@
     </div>
   </header>
 
-  <!-- HERO -->
-  <section class="relative bg-espressoDeep text-cream min-h-[74vh] flex items-center justify-center overflow-hidden">
-    <img id="heroBgImg" src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1800&q=85" alt="MERAKI" class="absolute inset-0 w-full h-full object-cover opacity-40" />
+  <!-- HERO SECTION -->
+  <section class="relative bg-espressoDeep text-cream min-h-[72vh] flex items-center justify-center overflow-hidden">
+    <img id="heroBgImg" src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1800&q=85" alt="MERAKI Footwear" class="absolute inset-0 w-full h-full object-cover opacity-40" />
     <div class="absolute inset-0 bg-gradient-to-b from-oliveDeep/75 via-espressoDeep/55 to-espressoDeep/90"></div>
     <div class="absolute inset-4 sm:inset-8 border border-cream/20 pointer-events-none"></div>
     <div class="relative z-10 max-w-3xl mx-auto px-6 text-center space-y-5 py-16">
-      <div data-i18n="heroKicker" class="text-[11px] uppercase tracking-[0.35em] text-cream/90 font-semibold">Crafted With Soul • UAE</div>
-      <h1 data-i18n="heroTitle" class="font-serif text-4xl sm:text-6xl lg:text-7xl font-medium leading-[1.06]">Signature of Prestige</h1>
-      <p data-i18n="heroSub" class="text-sm sm:text-base text-cream/85 max-w-xl mx-auto">Handcrafted Arabic leather sandals &amp; luxury footwear uniting Emirati heritage with modern comfort.</p>
+      <div data-i18n="heroKicker" class="text-[11px] uppercase tracking-[0.35em] text-cream/90 font-semibold">Handmade in UAE Style</div>
+      <h1 data-i18n="heroTitle" class="font-serif text-4xl sm:text-6xl lg:text-7xl font-medium leading-[1.08]">Crafted for Every Step</h1>
+      <p data-i18n="heroSub" class="text-sm sm:text-base text-cream/85 max-w-xl mx-auto">Premium Arabic leather sandals designed for daily comfort and lasting elegance across the Emirates.</p>
       <div class="pt-3 flex flex-wrap items-center justify-center gap-4">
         <a href="#shopAll" data-i18n="heroShopBtn" class="bg-cream text-espressoDeep hover:bg-olive hover:text-cream text-xs uppercase tracking-[0.22em] font-bold px-9 py-3.5 transition">Shop Collection</a>
-        <a href="#collections" data-i18n="heroColBtn" class="border border-cream/60 hover:bg-cream/10 text-cream text-xs uppercase tracking-[0.22em] font-semibold px-8 py-3.5 transition">Explore Series</a>
+        <a href="#collections" data-i18n="heroColBtn" class="border border-cream/60 hover:bg-cream/10 text-cream text-xs uppercase tracking-[0.22em] font-semibold px-8 py-3.5 transition">View Series</a>
       </div>
     </div>
   </section>
 
-  <!-- TRUST STRIP -->
+  <!-- VALUE STRIP -->
   <section class="bg-cream border-b border-creamBorder">
     <div class="max-w-7xl mx-auto px-4 py-4 grid grid-cols-2 lg:grid-cols-4 gap-3 text-center text-[11px] uppercase tracking-[0.14em] font-semibold text-espressoDeep">
-      <div data-i18n="strip1">✦ Genuine Leather Craft</div>
+      <div data-i18n="strip1">✦ Genuine Leather</div>
       <div data-i18n="strip2">✦ 1–2 Day UAE Delivery</div>
       <div data-i18n="strip3">✦ Free Size Exchange</div>
       <div data-i18n="strip4">✦ Cash on Delivery</div>
@@ -131,8 +151,8 @@
   <section id="collections" class="max-w-7xl w-full mx-auto px-4 sm:px-8 pt-14 pb-6">
     <div class="flex items-end justify-between gap-4 mb-7">
       <div>
-        <div data-i18n="colKicker" class="text-[11px] uppercase tracking-[0.25em] text-olive font-bold">Curated Series</div>
-        <h2 data-i18n="colHeading" class="font-serif text-3xl sm:text-4xl font-medium text-espressoDeep mt-1">All Collection</h2>
+        <div data-i18n="colKicker" class="text-[11px] uppercase tracking-[0.25em] text-olive font-bold">Explore</div>
+        <h2 data-i18n="colHeading" class="font-serif text-3xl sm:text-4xl font-medium text-espressoDeep mt-1">Our Collections</h2>
       </div>
       <button id="showAllCatLink" type="button" data-i18n="viewAll" class="text-xs uppercase tracking-[0.18em] text-espresso border-b border-espresso/50 font-semibold">View All</button>
     </div>
@@ -143,8 +163,8 @@
   <main id="shopAll" class="max-w-7xl w-full mx-auto px-4 sm:px-8 py-12 flex-1">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-creamBorder mb-7">
       <div>
-        <div data-i18n="shopKicker" class="text-[11px] uppercase tracking-[0.25em] text-olive font-bold">Online Boutique</div>
-        <h2 id="activeCollectionTitle" data-i18n="shopHeading" class="font-serif text-3xl sm:text-4xl font-medium text-espressoDeep mt-1">Shop All Sandals</h2>
+        <div data-i18n="shopKicker" class="text-[11px] uppercase tracking-[0.25em] text-olive font-bold">Storefront</div>
+        <h2 id="activeCollectionTitle" data-i18n="shopHeading" class="font-serif text-3xl sm:text-4xl font-medium text-espressoDeep mt-1">All Footwear</h2>
       </div>
       <div class="flex items-center gap-3 text-xs">
         <span id="productCountLbl" class="text-espresso/70"></span>
@@ -166,25 +186,25 @@
     <div id="productGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-9 sm:gap-x-6 sm:gap-y-11"></div>
   </main>
 
-  <!-- MANIFESTO -->
+  <!-- BRAND QUOTE -->
   <section class="olive-textured text-cream py-14 px-6 text-center">
     <div class="max-w-3xl mx-auto space-y-4">
       <div class="w-36 mx-auto text-cream/95" id="manifestoLogoWrap"></div>
-      <p data-i18n="manifestoQuote" class="font-serif italic text-xl sm:text-3xl text-cream/95">“To craft with soul, creativity, and love — leaving a piece of artistry in every step you take.”</p>
+      <p data-i18n="manifestoQuote" class="font-serif italic text-xl sm:text-3xl text-cream/95">“Built with passion, fine leather, and everyday comfort for every journey.”</p>
     </div>
   </section>
 
-  <!-- REVIEWS -->
+  <!-- CUSTOMER REVIEWS -->
   <section id="reviewsSection" class="max-w-7xl w-full mx-auto px-4 sm:px-8 py-14">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
       <div>
-        <div data-i18n="revKicker" class="text-[11px] uppercase tracking-[0.25em] text-olive font-bold">Verified Buyers</div>
-        <h2 data-i18n="revHeading" class="font-serif text-3xl sm:text-4xl font-medium text-espressoDeep mt-1">Customer Impressions</h2>
+        <div data-i18n="revKicker" class="text-[11px] uppercase tracking-[0.25em] text-olive font-bold">Customer Feedback</div>
+        <h2 data-i18n="revHeading" class="font-serif text-3xl sm:text-4xl font-medium text-espressoDeep mt-1">Verified Reviews</h2>
       </div>
       <button id="openReviewModalBtn" type="button" data-i18n="writeReviewBtn" class="border border-espresso text-espressoDeep hover:bg-espresso hover:text-cream text-xs uppercase tracking-[0.18em] font-bold px-5 py-2.5 transition w-fit">Write a Review</button>
     </div>
     <div id="reviewsGrid" class="grid md:grid-cols-3 gap-5"></div>
-    <div id="reviewsEmpty" class="hidden bg-cream/60 border border-creamBorder p-8 text-center text-xs text-espresso/70"><span data-i18n="noReviewsYet">Be the first to share your experience with MERAKI footwear.</span></div>
+    <div id="reviewsEmpty" class="hidden bg-cream/60 border border-creamBorder p-8 text-center text-xs text-espresso/70"><span data-i18n="noReviewsYet">Be the first to review MERAKI footwear.</span></div>
   </section>
 
   <!-- STORY -->
@@ -195,9 +215,9 @@
         <img id="storyImg2" src="https://images.unsplash.com/photo-1603808033192-082d6919d3e1?auto=format&fit=crop&w=800&q=85" alt="Comfort" class="w-full aspect-[4/5] object-cover border border-creamBorder mt-6" loading="lazy" />
       </div>
       <div class="space-y-4">
-        <div data-i18n="st1Kicker" class="text-[11px] uppercase tracking-[0.25em] text-olive font-bold">Craftsmanship</div>
-        <h3 data-i18n="st1Title" class="font-serif text-3xl sm:text-5xl font-semibold text-espressoDeep">Unveil Timeless Elegance</h3>
-        <p data-i18n="st1Body" class="text-sm text-espresso/85 leading-relaxed">Blending classic Emirati heritage with high-grade memory foam insoles and supple genuine leather for effortless all-day wear in the UAE climate.</p>
+        <div data-i18n="st1Kicker" class="text-[11px] uppercase tracking-[0.25em] text-olive font-bold">Our Craft</div>
+        <h3 data-i18n="st1Title" class="font-serif text-3xl sm:text-5xl font-semibold text-espressoDeep">Traditional Style, Modern Comfort</h3>
+        <p data-i18n="st1Body" class="text-sm text-espresso/85 leading-relaxed">Every pair combines soft cushioned footbeds, durable non-slip soles, and clean Emirati design tailored for warm weather.</p>
         <button id="storySizeChartBtn" type="button" data-i18n="viewSizeChart" class="text-xs uppercase tracking-[0.2em] font-bold text-espressoDeep border-b-2 border-olive pb-1">View Size Chart</button>
       </div>
     </div>
@@ -241,7 +261,7 @@
   </footer>
 
   <!-- FLOATING WHATSAPP & TOAST -->
-  <a id="floatingWaBtn" target="_blank" rel="noopener" class="fixed bottom-5 ltr:right-5 rtl:left-5 z-30 olive-textured text-cream border border-cream/40 px-4 py-2.5 rounded-full shadow-xl text-xs uppercase font-bold flex items-center gap-2">WhatsApp</a>
+  <a id="floatingWaBtn" target="_blank" rel="noopener" class="fixed bottom-5 ltr:right-5 rtl:left-5 z-30 olive-textured text-cream border border-cream/40 px-4 py-2.5 rounded-full shadow-xl text-xs uppercase font-bold">WhatsApp</a>
   <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[80] bg-espressoDeep text-cream text-xs px-5 py-3 shadow-2xl border border-cream/30 hidden items-center gap-2">
     <span>✓</span><span id="toastMsg">Done</span>
   </div>
@@ -425,7 +445,6 @@
         </div>
         <textarea id="custAddress" required rows="2" placeholder="Delivery Address (Area, Building / Villa No) *" class="w-full bg-white border border-creamBorder px-3 py-2.5"></textarea>
 
-        <!-- Promo Code -->
         <div class="bg-cream/60 border border-creamBorder p-3 space-y-1.5">
           <div class="flex gap-2">
             <input id="couponInput" type="text" placeholder="Promo / Coupon Code" class="flex-1 bg-white border border-creamBorder px-3 py-2 uppercase font-bold" />
@@ -523,18 +542,18 @@
 
     function getT(lang) {
       const en = {
-        langBtn: "العربية", announceBar: STORE_CONFIG.announceEn || `Complimentary UAE Delivery on Orders Above AED ${STORE_CONFIG.freeDeliveryMin} • Free Size Exchange`,
+        langBtn: "العربية", announceBar: STORE_CONFIG.announceEn || `Free UAE Delivery Above AED ${STORE_CONFIG.freeDeliveryMin} • Complimentary Size Exchange`,
         navHome: "Home", navCollections: "Collections", navSandals: "Sandals", navReviews: "Reviews", navStory: "Our Story", navContact: "Contact",
         trackOrder: "Track Order", trackTitle: "Track Your Order", trackSub: "Enter your Order ID (e.g. MRK-123456)", trackBtn: "Track",
         wishlistTitle: "Your Wishlist", wishlistEmpty: "Your wishlist is empty. Tap ♡ on any item to save it.",
-        revKicker: "Verified Buyers", revHeading: "Customer Impressions", writeReviewBtn: "Write a Review", noReviewsYet: "Be the first to share your experience.", submitReviewBtn: "Submit Review",
-        applyBtn: "Apply", promoDiscount: "Promo Discount", heroKicker: "Crafted With Soul • UAE",
-        heroTitle: STORE_CONFIG.heroTitleEn || "Signature of Prestige", heroSub: STORE_CONFIG.heroSubEn || "Handcrafted Arabic leather sandals & luxury footwear uniting Emirati heritage with modern comfort.",
-        heroShopBtn: "Shop Collection", heroColBtn: "Explore Series", strip1: "✦ Genuine Leather Craft", strip2: "✦ 1–2 Day UAE Delivery", strip3: "✦ Free Size Exchange", strip4: "✦ Cash on Delivery",
-        colKicker: "Curated Series", colHeading: "All Collection", viewAll: "View All", shopKicker: "Online Boutique", shopHeading: "Shop All Sandals",
+        revKicker: "Customer Feedback", revHeading: "Verified Reviews", writeReviewBtn: "Write a Review", noReviewsYet: "Be the first to review MERAKI footwear.", submitReviewBtn: "Submit Review",
+        applyBtn: "Apply", promoDiscount: "Promo Discount", heroKicker: "Handmade in UAE Style",
+        heroTitle: STORE_CONFIG.heroTitleEn || "Crafted for Every Step", heroSub: STORE_CONFIG.heroSubEn || "Premium Arabic leather sandals designed for daily comfort and lasting elegance across the Emirates.",
+        heroShopBtn: "Shop Collection", heroColBtn: "View Series", strip1: "✦ Genuine Leather", strip2: "✦ 1–2 Day UAE Delivery", strip3: "✦ Free Size Exchange", strip4: "✦ Cash on Delivery",
+        colKicker: "Explore", colHeading: "Our Collections", viewAll: "View All", shopKicker: "Storefront", shopHeading: "All Footwear",
         sortNewest: "Featured", sortLow: "Price: Low to High", sortHigh: "Price: High to Low", allTab: "All", salePill: "Sale",
-        manifestoQuote: STORE_CONFIG.quoteEn || "“To craft with soul, creativity, and love — leaving a piece of artistry in every step you take.”",
-        st1Kicker: "Craftsmanship", st1Title: "Unveil Timeless Elegance", st1Body: "Blending classic Emirati heritage with high-grade memory foam insoles and supple genuine leather for effortless all-day wear.",
+        manifestoQuote: STORE_CONFIG.quoteEn || "“Built with passion, fine leather, and everyday comfort for every journey.”",
+        st1Kicker: "Our Craft", st1Title: "Traditional Style, Modern Comfort", st1Body: "Every pair combines soft cushioned footbeds, durable non-slip soles, and clean Emirati design tailored for warm weather.",
         viewSizeChart: "View Size Chart", footerLoc: "Location: United Arab Emirates", dirTitle: "Directory", polTitle: "Policies", payTitle: "Payments",
         polRefund: "Refund & Exchange", polPrivacy: "Privacy Policy", polTerms: "Terms of Service", footerCopy: "United Arab Emirates • All Prices in AED",
         sizeLbl: "Size", sizeChart: "Size Chart", qtyLbl: "Qty", addToCart: "Add to cart", buyNow: "Buy it now", orderWaDirect: "Order directly on WhatsApp",
@@ -556,13 +575,13 @@
         trackOrder: "تتبع طلبك", trackTitle: "تتبع حالة الطلب", trackSub: "أدخل رقم الطلب (مثال: MRK-123456)", trackBtn: "بحث",
         wishlistTitle: "قائمة المفضلة", wishlistEmpty: "المفضلة فارغة حالياً.",
         revKicker: "آراء عملائنا", revHeading: "تقييمات العملاء", writeReviewBtn: "أضف تقييمك", noReviewsYet: "كن أول من يشارك تجربته.", submitReviewBtn: "إرسال التقييم",
-        applyBtn: "تطبيق", promoDiscount: "خصم الكوبون", heroKicker: "صُنعت بشغف وإتقان • الإمارات",
-        heroTitle: STORE_CONFIG.heroTitleAr || "عنوان الفخامة والأناقة", heroSub: STORE_CONFIG.heroSubAr || "نعال إماراتية جلدية فاخرة تجمع بين الأصالة والراحة العصرية.",
-        heroShopBtn: "تسوّق المجموعة", heroColBtn: "استكشف السلسلة", strip1: "✦ جلد طبيعي فاخر", strip2: "✦ توصيل ١–٢ يوم", strip3: "✦ تبديل مقاس مجاني", strip4: "✦ الدفع عند الاستلام",
-        colKicker: "تشكيلات مختارة", colHeading: "جميع المجموعات", viewAll: "عرض الكل", shopKicker: "المتجر الإلكتروني", shopHeading: "تشكيلة النعال الفاخرة",
+        applyBtn: "تطبيق", promoDiscount: "خصم الكوبون", heroKicker: "صناعة فاخرة • الإمارات",
+        heroTitle: STORE_CONFIG.heroTitleAr || "أناقة في كل خطوة", heroSub: STORE_CONFIG.heroSubAr || "نعال جلدية إماراتية مصممة لراحة تدوم طوال اليوم وأناقة راقية.",
+        heroShopBtn: "تسوّق المجموعة", heroColBtn: "عرض التشكيلة", strip1: "✦ جلد طبيعي", strip2: "✦ توصيل ١–٢ يوم", strip3: "✦ تبديل مقاس مجاني", strip4: "✦ الدفع عند الاستلام",
+        colKicker: "استكشف", colHeading: "مجموعاتنا", viewAll: "عرض الكل", shopKicker: "المتجر", shopHeading: "جميع النعال",
         sortNewest: "المميزة", sortLow: "السعر: الأقل أولاً", sortHigh: "السعر: الأعلى أولاً", allTab: "الكل", salePill: "تخفيض",
-        manifestoQuote: STORE_CONFIG.quoteAr || "«أن تصنع بروح وإبداع وحب — فتترك أثراً من الفن في كل خطوة.»",
-        st1Kicker: "الحرفية العالية", st1Title: "اكتشف الأناقة الخالدة", st1Body: "نعال مبطنة بفرش ميموري فوم عالي الجودة وجلد طبيعي لراحة تدوم طوال اليوم.",
+        manifestoQuote: STORE_CONFIG.quoteAr || "«صُنعت بشغف وجلد فاخر لراحة تدوم في كل مشوار.»",
+        st1Kicker: "حرفيتنا", st1Title: "أصالة التراث وراحة العصر", st1Body: "نعل مبطن مريح ومتين بتصميم إماراتي أصيل يناسب أجواء الإمارات والخليج.",
         viewSizeChart: "جدول المقاسات", footerLoc: "الموقع: الإمارات العربية المتحدة", dirTitle: "الدليل", polTitle: "السياسات", payTitle: "طرق الدفع",
         polRefund: "الاسترجاع والاستبدال", polPrivacy: "سياسة الخصوصية", polTerms: "الشروط والأحكام", footerCopy: "الإمارات • جميع الأسعار بالدرهم",
         sizeLbl: "المقاس", sizeChart: "جدول المقاسات", qtyLbl: "الكمية", addToCart: "أضف إلى السلة", buyNow: "اشترِ الآن", orderWaDirect: "اطلب عبر واتساب",
@@ -633,7 +652,7 @@
     };
     onSnapshot(query(collection(db, "products"), orderBy("createdAt", "desc")), onProdSnap, () => onSnapshot(collection(db, "products"), onProdSnap));
 
-    // Live Approved Reviews
+    // Live Reviews
     onSnapshot(collection(db, "reviews"), (snap) => {
       approvedReviews = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(r => r.approved === true).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
       renderReviews();
@@ -701,7 +720,6 @@
       });
     }
 
-    // Wishlist
     function toggleWishlist(id, name) {
       wishlist = wishlist.includes(id) ? wishlist.filter(x => x !== id) : [...wishlist, id];
       localStorage.setItem("meraki_wishlist", JSON.stringify(wishlist));
@@ -757,7 +775,7 @@
       const oldEl = document.getElementById("pmOldPrice");
       oldEl.classList.toggle("hidden", !(Number(p.oldPrice) > Number(p.price)));
       oldEl.textContent = dhs(p.oldPrice);
-      document.getElementById("pmDesc").textContent = p.description || "Handcrafted luxury leather sandal with memory foam comfort.";
+      document.getElementById("pmDesc").textContent = p.description || "Handcrafted leather sandal with soft cushioned footbed.";
       document.getElementById("pmQty").textContent = "1";
       document.getElementById("pmSizeSection").classList.toggle("hidden", !sizes.length);
       if (sizes.length) renderSizes(sizes);
@@ -831,7 +849,7 @@
       document.getElementById("proceedCheckoutBtn").disabled = !cart.length;
     }
 
-    // Apply Admin Coupon from Firestore
+    // Apply Admin Coupon
     document.getElementById("applyCouponBtn").onclick = async () => {
       const code = document.getElementById("couponInput").value.trim().toUpperCase();
       const st = document.getElementById("couponStatus");
@@ -851,7 +869,7 @@
       } catch (err) { st.classList.add("text-red-600"); st.textContent = "Error checking coupon."; }
     };
 
-    // Place Order + Sync Order Tracking
+    // Submit Order
     document.getElementById("checkoutForm").onsubmit = async (e) => {
       e.preventDefault();
       const btn = document.getElementById("placeOrderBtn");
@@ -885,7 +903,7 @@
       finally { btn.disabled = false; btn.textContent = getT(currentLang).confirmOrder; }
     };
 
-    // Track Order Lookup
+    // Track Order
     document.getElementById("trackForm").onsubmit = async (e) => {
       e.preventDefault();
       const code = document.getElementById("trackOrderInput").value.trim().toUpperCase();
@@ -914,7 +932,7 @@
       } catch (err) { alert(err.message); } finally { btn.disabled = false; }
     };
 
-    // Modals & Controls Wiring
+    // Modals & Controls
     const cartDrawer = document.getElementById("cartDrawer"), wishlistDrawer = document.getElementById("wishlistDrawer"),
           checkoutModal = document.getElementById("checkoutModal"), trackModal = document.getElementById("trackModal"),
           reviewModal = document.getElementById("reviewModal"), sizeModal = document.getElementById("sizeChartModal"),
