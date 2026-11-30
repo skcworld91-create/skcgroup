@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MERAKI — Emirati Leather Footwear</title>
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#5C632D" />
   <meta name="description" content="Handcrafted leather sandals and Emirati footwear delivered across the UAE with Cash on Delivery and free size exchange." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="MERAKI — Emirati Leather Footwear" />
   <meta property="og:description" content="Handcrafted Arabic sandals delivered in 1–2 days across all 7 UAE Emirates." />
   <meta property="og:image" content="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1200&q=85" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#5C632D" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>
@@ -316,7 +316,7 @@
     </div>
   </div>
 
-  <!-- PRODUCT MODAL (With Phase 2 Color Selector, Sold-Out Size Lock & Low-Stock Tag) -->
+  <!-- PRODUCT MODAL -->
   <div id="productModal" class="fixed inset-0 bg-espressoDeep/80 z-50 hidden items-center justify-center p-2 sm:p-6">
     <div class="bg-creamSoft w-full max-w-4xl max-h-[94vh] overflow-y-auto grid md:grid-cols-2 relative shadow-2xl border border-creamBorder">
       <button id="closeProductModal" type="button" class="absolute top-3 ltr:right-3 rtl:left-3 z-20 w-9 h-9 bg-creamSoft/95 border border-creamBorder flex items-center justify-center text-xl">&times;</button>
@@ -346,13 +346,11 @@
           <div id="pmStockNote" class="hidden inline-block bg-amber-100 text-amber-800 text-[11px] font-bold px-2.5 py-1 rounded"></div>
         </div>
 
-        <!-- Phase 2: Color Selector -->
         <div id="pmColorSection" class="hidden space-y-2">
           <div class="text-xs uppercase font-semibold"><span data-i18n="colorLbl">Color</span>: <strong id="pmSelectedColorText"></strong></div>
           <div id="pmColorGrid" class="flex flex-wrap gap-2"></div>
         </div>
 
-        <!-- Phase 2: Size Selector with Sold-Out Lock -->
         <div id="pmSizeSection" class="space-y-2">
           <div class="flex justify-between text-xs">
             <span class="uppercase font-semibold"><span data-i18n="sizeLbl">Size</span>: <strong id="pmSelectedSizeText"></strong></span>
@@ -409,6 +407,7 @@
       <div id="cartItems" class="flex-1 overflow-y-auto px-6 py-4 space-y-4"></div>
       <div class="p-6 border-t border-creamBorder bg-cream space-y-2 text-sm">
         <div class="flex justify-between text-xs"><span data-i18n="subtotal">Subtotal</span><span id="cartSubtotal" class="font-semibold">Dhs. 0.00 AED</span></div>
+        <div id="cartBundleRow" class="hidden flex justify-between text-xs text-olive font-bold"><span data-i18n="bundleDiscount">Bundle Offer</span><span id="cartBundleOff">-Dhs. 0.00 AED</span></div>
         <div class="flex justify-between text-xs"><span data-i18n="shippingLbl">UAE Shipping</span><span id="cartDelivery" class="font-semibold">Dhs. 0.00 AED</span></div>
         <div class="flex justify-between text-base font-bold pt-2 border-t border-espresso/15"><span data-i18n="total">Total</span><span id="cartTotal">Dhs. 0.00 AED</span></div>
         <button id="proceedCheckoutBtn" type="button" data-i18n="checkoutBtn" class="w-full mt-2 bg-espresso hover:bg-olive text-cream py-3.5 text-xs uppercase tracking-[0.2em] font-bold disabled:opacity-40">Check Out</button>
@@ -434,10 +433,8 @@
           </select>
         </div>
         <textarea id="custAddress" required rows="2" placeholder="Delivery Address (Area, Building / Villa No) *" class="w-full bg-white border border-creamBorder px-3 py-2.5"></textarea>
-        <div class="flex items-center justify-between gap-2 pt-1">
-          <button type="button" id="shareGpsBtn" class="bg-olive/15 hover:bg-olive hover:text-cream text-olive text-[11px] font-bold px-3 py-1.5 rounded transition">
-            📍 Share Current Location (Google Maps)
-          </button>
+        <div class="flex items-center justify-between gap-2">
+          <button type="button" id="shareGpsBtn" class="bg-olive/15 hover:bg-olive hover:text-cream text-olive text-[11px] font-bold px-3 py-1.5 rounded transition">📍 Share Current Location (Google Maps)</button>
           <span id="gpsStatusText" class="text-[11px] text-espresso/70 truncate"></span>
         </div>
 
@@ -462,7 +459,7 @@
 
         <div class="bg-cream border border-creamBorder p-3.5 space-y-1">
           <div class="flex justify-between"><span data-i18n="subtotal">Subtotal</span><span id="chkSubtotal">Dhs. 0.00 AED</span></div>
-          <div id="chkDiscountRow" class="hidden flex justify-between text-olive font-bold"><span data-i18n="promoDiscount">Promo Discount</span><span id="chkDiscount">-Dhs. 0.00 AED</span></div>
+          <div id="chkDiscountRow" class="hidden flex justify-between text-olive font-bold"><span data-i18n="promoDiscount">Discounts (Bundle / Promo)</span><span id="chkDiscount">-Dhs. 0.00 AED</span></div>
           <div class="flex justify-between"><span data-i18n="shippingLbl">UAE Shipping</span><span id="chkDelivery">Dhs. 0.00 AED</span></div>
           <div class="flex justify-between font-bold text-base pt-2 border-t border-espresso/20"><span data-i18n="totalPayable">Total Payable</span><span id="checkoutTotalDisplay">Dhs. 0.00 AED</span></div>
         </div>
@@ -493,33 +490,13 @@
   </div>
 
   <script type="module">
-    let customerMapLink = "";
-document.getElementById("shareGpsBtn").onclick = () => {
-  const st = document.getElementById("gpsStatusText");
-  if (!navigator.geolocation) {
-    st.textContent = "GPS not supported on this device.";
-    return;
-  }
-  st.textContent = "Fetching location...";
-  navigator.geolocation.getCurrentPosition(
-    (pos) => {
-      const { latitude, longitude } = pos.coords;
-      customerMapLink = `https://maps.google.com/?q=${latitude.toFixed(6)},${longitude.toFixed(6)}`;
-      st.textContent = "✓ Location attached";
-      toast("Google Maps location attached!");
-    },
-    () => {
-      st.textContent = "Location permission denied.";
-    }
-  );
-};
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getFirestore, collection, onSnapshot, addDoc, setDoc, getDoc, serverTimestamp, query, orderBy, doc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const STORE_CONFIG = {
       brandName: "MERAKI", brandNameAr: "ميراكي", logoImage: "",
       whatsappNumber: "971501234567", email: "info@merakiuae.com",
-      deliveryFee: 15, freeDeliveryMin: 150,
+      deliveryFee: 15, freeDeliveryMin: 150, bundleMinQty: 2, bundleDiscount: 0,
       defaultSizes: ["40/6.5", "41/7", "42/8", "43/9", "44/10", "45/11", "46/12"],
       paymentLink: "", bankName: "Your UAE Bank", iban: "AE000000000000000000000",
       telegramBotToken: "", telegramChatId: "",
@@ -564,7 +541,7 @@ document.getElementById("shareGpsBtn").onclick = () => {
         trackOrder: "Track Order", trackTitle: "Track Your Order", trackSub: "Enter your Order ID (e.g. MRK-123456)", trackBtn: "Track",
         wishlistTitle: "Your Wishlist", wishlistEmpty: "Your wishlist is empty. Tap ♡ on any item to save it.",
         revKicker: "Customer Feedback", revHeading: "Verified Reviews", writeReviewBtn: "Write a Review", noReviewsYet: "Be the first to review MERAKI footwear.", submitReviewBtn: "Submit Review",
-        applyBtn: "Apply", promoDiscount: "Promo Discount", heroKicker: "Handmade in UAE Style",
+        applyBtn: "Apply", bundleDiscount: "Bundle Offer", promoDiscount: "Discounts (Bundle / Promo)", heroKicker: "Handmade in UAE Style",
         heroTitle: STORE_CONFIG.heroTitleEn || "Crafted for Every Step", heroSub: STORE_CONFIG.heroSubEn || "Premium Arabic leather sandals designed for daily comfort and lasting elegance across the Emirates.",
         heroShopBtn: "Shop Collection", heroColBtn: "View Series", strip1: "✦ Genuine Leather", strip2: "✦ 1–2 Day UAE Delivery", strip3: "✦ Free Size Exchange", strip4: "✦ Cash on Delivery",
         colKicker: "Explore", colHeading: "Our Collections", viewAll: "View All", shopKicker: "Storefront", shopHeading: "All Footwear",
@@ -592,7 +569,7 @@ document.getElementById("shareGpsBtn").onclick = () => {
         trackOrder: "تتبع طلبك", trackTitle: "تتبع حالة الطلب", trackSub: "أدخل رقم الطلب (مثال: MRK-123456)", trackBtn: "بحث",
         wishlistTitle: "قائمة المفضلة", wishlistEmpty: "المفضلة فارغة حالياً.",
         revKicker: "آراء عملائنا", revHeading: "تقييمات العملاء", writeReviewBtn: "أضف تقييمك", noReviewsYet: "كن أول من يشارك تجربته.", submitReviewBtn: "إرسال التقييم",
-        applyBtn: "تطبيق", promoDiscount: "خصم الكوبون", heroKicker: "صناعة فاخرة • الإمارات",
+        applyBtn: "تطبيق", bundleDiscount: "خصم الباقة", promoDiscount: "الخصومات (باقة / كوبون)", heroKicker: "صناعة فاخرة • الإمارات",
         heroTitle: STORE_CONFIG.heroTitleAr || "أناقة في كل خطوة", heroSub: STORE_CONFIG.heroSubAr || "نعال جلدية إماراتية مصممة لراحة تدوم طوال اليوم وأناقة راقية.",
         heroShopBtn: "تسوّق المجموعة", heroColBtn: "عرض التشكيلة", strip1: "✦ جلد طبيعي", strip2: "✦ توصيل ١–٢ يوم", strip3: "✦ تبديل مقاس مجاني", strip4: "✦ الدفع عند الاستلام",
         colKicker: "استكشف", colHeading: "مجموعاتنا", viewAll: "عرض الكل", shopKicker: "المتجر", shopHeading: "جميع النعال",
@@ -623,7 +600,7 @@ document.getElementById("shareGpsBtn").onclick = () => {
     let currentLang = localStorage.getItem("meraki_lang") || "en";
     let cart = JSON.parse(localStorage.getItem("meraki_cart") || "[]");
     let wishlist = JSON.parse(localStorage.getItem("meraki_wishlist") || "[]");
-    let allProducts = [], approvedReviews = [], activeCategory = "All", searchTerm = "", sortBy = "newest", appliedCoupon = null, handledUrl = false;
+    let allProducts = [], approvedReviews = [], activeCategory = "All", searchTerm = "", sortBy = "newest", appliedCoupon = null, handledUrl = false, customerMapLink = "";
     let currentProduct = null, currentImages = [], currentImgIdx = 0, currentSize = "", currentColor = "", currentQty = 1;
 
     const esc = (s = "") => String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
@@ -648,16 +625,16 @@ document.getElementById("shareGpsBtn").onclick = () => {
     }
     syncAssets();
 
-    // Live Settings (Including Telegram Bot Token & Chat ID)
     onSnapshot(doc(db, "settings", "store"), (snap) => {
       if (!snap.exists()) return;
       const s = snap.data();
       Object.keys(STORE_CONFIG).forEach(k => { if (s[k] !== undefined && s[k] !== "") STORE_CONFIG[k] = s[k]; });
       if (s.logoImage !== undefined) STORE_CONFIG.logoImage = s.logoImage;
+      if (typeof s.bundleDiscount === "number") STORE_CONFIG.bundleDiscount = s.bundleDiscount;
+      if (typeof s.bundleMinQty === "number") STORE_CONFIG.bundleMinQty = s.bundleMinQty;
       applyColors(s); syncAssets(); applyLanguage(currentLang);
     }, () => {});
 
-    // Live Products
     const onProdSnap = (snap) => {
       document.getElementById("skeletonGrid").classList.add("hidden");
       allProducts = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(p => p.inStock !== false);
@@ -670,7 +647,6 @@ document.getElementById("shareGpsBtn").onclick = () => {
     };
     onSnapshot(query(collection(db, "products"), orderBy("createdAt", "desc")), onProdSnap, () => onSnapshot(collection(db, "products"), onProdSnap));
 
-    // Live Reviews
     onSnapshot(collection(db, "reviews"), (snap) => {
       approvedReviews = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(r => r.approved === true).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
       renderReviews();
@@ -767,7 +743,6 @@ document.getElementById("shareGpsBtn").onclick = () => {
       });
     }
 
-    // Product Modal (Phase 2: Color Selector, Sold-Out Size Lock, Stock Note)
     const productModal = document.getElementById("productModal");
     function renderGallery() {
       document.getElementById("pmImage").src = currentImages[currentImgIdx];
@@ -804,12 +779,10 @@ document.getElementById("shareGpsBtn").onclick = () => {
       document.getElementById("pmDesc").textContent = p.description || "Handcrafted leather sandal with soft cushioned footbed.";
       document.getElementById("pmQty").textContent = "1";
 
-      // Colors
       const colSec = document.getElementById("pmColorSection");
       colSec.classList.toggle("hidden", !colors.length);
       if (colors.length) renderColors(colors);
 
-      // Sizes
       document.getElementById("pmSizeSection").classList.toggle("hidden", !sizes.length);
       if (sizes.length) renderSizes(sizes, soldOut);
 
@@ -857,7 +830,7 @@ document.getElementById("shareGpsBtn").onclick = () => {
     document.getElementById("pmBuyNowBtn").onclick = () => { if (!currentProduct) return; addToCart(currentProduct, currentColor, currentSize, currentQty, false); productModal.classList.add("hidden"); openCheckout(); };
     document.getElementById("closeProductModal").onclick = () => productModal.classList.add("hidden");
 
-    // Cart, Coupons & Checkout
+    // Cart + Bundle Offer + Coupon
     function addToCart(p, color = "", size = "", qty = 1, notify = true) {
       const key = `${p.id}__${color}__${size}`, ex = cart.find(i => i.key === key);
       if (ex) ex.qty += qty; else cart.push({ key, id: p.id, name: p.name, nameAr: p.nameAr || "", color, size, price: Number(p.price), image: getImgs(p)[0], qty });
@@ -865,17 +838,20 @@ document.getElementById("shareGpsBtn").onclick = () => {
       if (notify) toast(`Added "${getName(p)}"`);
     }
     function getTotals() {
+      const totalQty = cart.reduce((s, i) => s + Number(i.qty || 1), 0);
       const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      let discount = 0;
+      const bundleOff = (Number(STORE_CONFIG.bundleDiscount || 0) > 0 && totalQty >= Number(STORE_CONFIG.bundleMinQty || 2)) ? Number(STORE_CONFIG.bundleDiscount) : 0;
+      let couponOff = 0;
       if (appliedCoupon && subtotal >= Number(appliedCoupon.minOrder || 0)) {
-        discount = appliedCoupon.type === "percent" ? (subtotal * Number(appliedCoupon.value)) / 100 : Math.min(subtotal, Number(appliedCoupon.value));
+        couponOff = appliedCoupon.type === "percent" ? (subtotal * Number(appliedCoupon.value)) / 100 : Math.min(subtotal, Number(appliedCoupon.value));
       }
+      const discount = bundleOff + couponOff;
       const after = Math.max(0, subtotal - discount);
       const deliveryFee = after === 0 || after >= STORE_CONFIG.freeDeliveryMin ? 0 : STORE_CONFIG.deliveryFee;
-      return { subtotal, discount, deliveryFee, total: after + deliveryFee };
+      return { subtotal, bundleOff, couponOff, discount, deliveryFee, total: after + deliveryFee };
     }
     function renderCart() {
-      const t = getT(currentLang), { subtotal, discount, deliveryFee, total } = getTotals();
+      const t = getT(currentLang), { subtotal, bundleOff, discount, deliveryFee, total } = getTotals();
       document.getElementById("cartCount").textContent = cart.reduce((s, i) => s + i.qty, 0);
       document.getElementById("freeShipBarBox").textContent = subtotal >= STORE_CONFIG.freeDeliveryMin ? "✓ Complimentary UAE Delivery Unlocked" : `Complimentary UAE shipping above AED ${STORE_CONFIG.freeDeliveryMin}`;
       const box = document.getElementById("cartItems");
@@ -891,6 +867,8 @@ document.getElementById("shareGpsBtn").onclick = () => {
         box.appendChild(row);
       });
       document.getElementById("cartSubtotal").textContent = dhs(subtotal);
+      document.getElementById("cartBundleRow").classList.toggle("hidden", !bundleOff);
+      document.getElementById("cartBundleOff").textContent = `-${dhs(bundleOff)}`;
       document.getElementById("cartDelivery").textContent = deliveryFee === 0 ? t.free : dhs(deliveryFee);
       document.getElementById("cartTotal").textContent = dhs(total);
       document.getElementById("chkSubtotal").textContent = dhs(subtotal);
@@ -901,7 +879,21 @@ document.getElementById("shareGpsBtn").onclick = () => {
       document.getElementById("proceedCheckoutBtn").disabled = !cart.length;
     }
 
-    // Apply Admin Coupon
+    // Google Maps Location Pin
+    document.getElementById("shareGpsBtn").onclick = () => {
+      const st = document.getElementById("gpsStatusText");
+      if (!navigator.geolocation) { st.textContent = "GPS not supported."; return; }
+      st.textContent = "Fetching location...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          customerMapLink = `https://maps.google.com/?q=${pos.coords.latitude.toFixed(6)},${pos.coords.longitude.toFixed(6)}`;
+          st.textContent = "✓ Location attached";
+          toast("Google Maps location attached!");
+        },
+        () => { st.textContent = "Location permission denied."; }
+      );
+    };
+
     document.getElementById("applyCouponBtn").onclick = async () => {
       const code = document.getElementById("couponInput").value.trim().toUpperCase();
       const st = document.getElementById("couponStatus");
@@ -917,25 +909,21 @@ document.getElementById("shareGpsBtn").onclick = () => {
       } catch (err) { st.classList.add("text-red-600"); st.textContent = "Error checking coupon."; }
     };
 
-    // Phase 2: Send Instant Telegram Order Alert
     async function sendTelegramAlert(text) {
       if (!STORE_CONFIG.telegramBotToken || !STORE_CONFIG.telegramChatId) return;
       try {
         await fetch(`https://api.telegram.org/bot${encodeURIComponent(STORE_CONFIG.telegramBotToken)}/sendMessage`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ chat_id: STORE_CONFIG.telegramChatId, text })
+          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chat_id: STORE_CONFIG.telegramChatId, text })
         });
       } catch (e) {}
     }
 
-    // Submit Order
     document.getElementById("checkoutForm").onsubmit = async (e) => {
       e.preventDefault();
       const btn = document.getElementById("placeOrderBtn");
       btn.disabled = true; btn.textContent = "Processing...";
       const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
-      const { subtotal, discount, deliveryFee, total } = getTotals();
+      const { subtotal, bundleOff, couponOff, discount, deliveryFee, total } = getTotals();
       const orderId = "MRK-" + Date.now().toString().slice(-6);
       const items = cart.map(i => {
         const details = [i.color, i.size ? `Size ${i.size}` : ""].filter(Boolean).join(", ");
@@ -945,32 +933,31 @@ document.getElementById("shareGpsBtn").onclick = () => {
       const orderData = {
         orderId, customerName: document.getElementById("custName").value.trim(),
         phone: document.getElementById("custPhone").value.trim(), emirate,
-        address: document.getElementById("custAddress").value.trim(), paymentMethod,
-        coupon: appliedCoupon ? appliedCoupon.code : "", discount, items, subtotal, deliveryFee, total,
-        status: "Pending", createdAt: serverTimestamp()
+        address: document.getElementById("custAddress").value.trim(), mapLink: customerMapLink,
+        paymentMethod, coupon: appliedCoupon ? appliedCoupon.code : "", bundleOff, couponOff, discount,
+        items, subtotal, deliveryFee, total, status: "Pending", createdAt: serverTimestamp()
       };
       try {
         await addDoc(collection(db, "orders"), orderData);
         try { await setDoc(doc(db, "orderStatus", orderId), { orderId, status: "Pending", emirate, itemCount: items.reduce((s, i) => s + i.qty, 0), updatedAt: serverTimestamp() }); } catch (e) {}
 
         const lines = items.map(i => `- ${i.name} x${i.qty} (${dhs(i.price * i.qty)})`).join("\n");
-        const orderMsg = `🛍️ NEW ${STORE_CONFIG.brandName} ORDER: ${orderId}\n\n👤 Name: ${orderData.customerName}\n📞 Phone: ${orderData.phone}\n📍 Emirate: ${emirate}\n🏠 Address: ${orderData.address}\n💳 Payment: ${paymentMethod}${appliedCoupon ? `\n🏷️ Promo: ${appliedCoupon.code} (-${dhs(discount)})` : ""}\n\n📦 Items:\n${lines}\n\n💰 Total: ${dhs(total)}`;
+        const orderMsg = `🛍️ NEW ${STORE_CONFIG.brandName} ORDER: ${orderId}\n\n👤 Name: ${orderData.customerName}\n📞 Phone: ${orderData.phone}\n📍 Emirate: ${emirate}\n🏠 Address: ${orderData.address}${customerMapLink ? `\n🗺️ Map: ${customerMapLink}` : ""}\n💳 Payment: ${paymentMethod}${bundleOff > 0 ? `\n🎁 Bundle Off: -${dhs(bundleOff)}` : ""}${appliedCoupon ? `\n🏷️ Promo: ${appliedCoupon.code} (-${dhs(couponOff)})` : ""}\n\n📦 Items:\n${lines}\n\n💰 Total: ${dhs(total)}`;
 
-        // Fire Instant Telegram Notification in background
         sendTelegramAlert(orderMsg);
 
         document.getElementById("successOrderId").textContent = orderId;
         document.getElementById("successWaLink").href = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(orderMsg)}`;
         const payBtn = document.getElementById("successPayLink");
         if (paymentMethod.includes("Online") && STORE_CONFIG.paymentLink) { payBtn.href = STORE_CONFIG.paymentLink; payBtn.classList.remove("hidden"); } else payBtn.classList.add("hidden");
-        cart = []; appliedCoupon = null; localStorage.setItem("meraki_cart", "[]"); renderCart();
+        cart = []; appliedCoupon = null; customerMapLink = ""; document.getElementById("gpsStatusText").textContent = "";
+        localStorage.setItem("meraki_cart", "[]"); renderCart();
         document.getElementById("checkoutForm").reset(); document.getElementById("couponStatus").classList.add("hidden");
         document.getElementById("checkoutForm").classList.add("hidden"); document.getElementById("orderSuccessView").classList.remove("hidden");
       } catch (err) { alert("Order failed: " + err.message); }
       finally { btn.disabled = false; btn.textContent = getT(currentLang).confirmOrder; }
     };
 
-    // Track Order & Review Submit
     document.getElementById("trackForm").onsubmit = async (e) => {
       e.preventDefault();
       const code = document.getElementById("trackOrderInput").value.trim().toUpperCase();
@@ -997,7 +984,6 @@ document.getElementById("shareGpsBtn").onclick = () => {
       } catch (err) { alert(err.message); } finally { btn.disabled = false; }
     };
 
-    // Modals & Controls
     const cartDrawer = document.getElementById("cartDrawer"), wishlistDrawer = document.getElementById("wishlistDrawer"),
           checkoutModal = document.getElementById("checkoutModal"), trackModal = document.getElementById("trackModal"),
           reviewModal = document.getElementById("reviewModal"), sizeModal = document.getElementById("sizeChartModal"),
@@ -1043,8 +1029,7 @@ document.getElementById("shareGpsBtn").onclick = () => {
     }
     document.getElementById("langToggleBtn").onclick = () => applyLanguage(currentLang === "en" ? "ar" : "en");
     applyLanguage(currentLang);
-  </script>
-  <script>
+
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
     }
