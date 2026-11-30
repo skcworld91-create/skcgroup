@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MERAKI — Luxury Emirati Footwear</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+  <link href="[https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap](https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap)" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
@@ -18,24 +18,32 @@
             sans: ['"Plus Jakarta Sans"', '"Cairo"', 'sans-serif'],
           },
           colors: {
-            oliveDeep: '#4F5624',
-            olive: '#5C632D',
-            oliveMid: '#737038',
-            espresso: '#5A2F22',
-            espressoDeep: '#3B1E15',
-            cream: '#F5EDC9',
-            creamSoft: '#FAF6E8',
-            creamBorder: '#E5DAB0',
+            oliveDeep: 'rgb(var(--rgb-olive-deep) / <alpha-value>)',
+            olive: 'rgb(var(--rgb-olive) / <alpha-value>)',
+            espresso: 'rgb(var(--rgb-espresso) / <alpha-value>)',
+            espressoDeep: 'rgb(var(--rgb-espresso-deep) / <alpha-value>)',
+            cream: 'rgb(var(--rgb-cream) / <alpha-value>)',
+            creamSoft: 'rgb(var(--rgb-cream-soft) / <alpha-value>)',
+            creamBorder: 'rgb(var(--rgb-cream-border) / <alpha-value>)',
           }
         }
       }
     }
   </script>
   <style>
+    :root {
+      --rgb-olive: 92 99 45;
+      --rgb-olive-deep: 79 86 36;
+      --rgb-espresso: 90 47 34;
+      --rgb-espresso-deep: 59 30 21;
+      --rgb-cream: 245 237 201;
+      --rgb-cream-soft: 250 246 232;
+      --rgb-cream-border: 229 218 176;
+    }
     body {
       font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
-      background-color: #FAF6E8;
-      color: #3B1E15;
+      background-color: rgb(var(--rgb-cream-soft));
+      color: rgb(var(--rgb-espresso-deep));
       overflow-x: hidden;
     }
     html[dir="rtl"] body, html[dir="rtl"] .font-serif { font-family: 'Cairo', sans-serif; }
@@ -46,18 +54,16 @@
     details > summary::-webkit-details-marker { display: none; }
     details[open] summary .acc-plus { transform: rotate(45deg); }
 
-    /* Tactile Luxury Matte Paper Texture (Matching MERAKI Olive Card) */
     .olive-textured {
-      background-color: #545B26;
+      background-color: rgb(var(--rgb-olive-deep));
       background-image:
         radial-gradient(rgba(245, 237, 201, 0.06) 1px, transparent 0),
         radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 0),
-        linear-gradient(145deg, #5C632C 0%, #4E5423 55%, #464C1F 100%);
+        linear-gradient(145deg, rgb(var(--rgb-olive)) 0%, rgb(var(--rgb-olive-deep)) 100%);
       background-size: 22px 22px, 17px 17px, 100% 100%;
       background-position: 0 0, 9px 11px, 0 0;
     }
 
-    /* Cinematic Opening Splash */
     #luxurySplash {
       transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.7s ease;
     }
@@ -67,19 +73,17 @@
       pointer-events: none;
     }
     @keyframes logoReveal {
-      0% { opacity: 0; transform: translateY(14px) scale(0.96); letter-spacing: 0.25em; }
-      100% { opacity: 1; transform: translateY(0) scale(1); letter-spacing: 0.1em; }
+      0% { opacity: 0; transform: translateY(14px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
     .animate-logo-in { animation: logoReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
-    /* Slow Ken Burns Hero Zoom */
     @keyframes slowZoom {
       0% { transform: scale(1.02); }
       100% { transform: scale(1.11); }
     }
     .hero-zoom { animation: slowZoom 18s ease-in-out infinite alternate; }
 
-    /* Smooth Scroll Reveal */
     .reveal {
       opacity: 0;
       transform: translateY(24px);
@@ -109,9 +113,7 @@
 
   <!-- ==================== SIGNATURE OLIVE LUXURY HEADER ==================== -->
   <header id="mainHeader" class="olive-textured text-cream border-b border-cream/15 sticky top-0 z-40 shadow-md transition-all">
-    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-18 sm:h-22 py-3 flex items-center justify-between gap-4">
-
-      <!-- Left: Mobile Menu + Desktop Navigation -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-3 flex items-center justify-between gap-4">
       <div class="flex items-center gap-6 flex-1">
         <button id="openMobileMenuBtn" class="lg:hidden p-1.5 text-cream hover:opacity-80" aria-label="Menu">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -125,12 +127,10 @@
         </nav>
       </div>
 
-      <!-- Center: Signature MERAKI Logo -->
-      <a href="#" class="shrink-0 flex items-center justify-center group" aria-label="MERAKI Home">
+      <a href="#" class="shrink-0 flex items-center justify-center group" aria-label="Home">
         <div id="headerLogoWrap" class="w-36 sm:w-44 text-cream group-hover:scale-[1.03] transition duration-300"></div>
       </a>
 
-      <!-- Right: GCC Region, Language, Search, Bag -->
       <div class="flex items-center justify-end gap-2 sm:gap-4 flex-1">
         <select id="regionSelect" class="hidden xl:block bg-transparent text-[11px] font-medium text-cream/85 focus:outline-none cursor-pointer">
           <option value="UAE" class="text-espressoDeep">AED د.إ | UAE</option>
@@ -156,7 +156,6 @@
       </div>
     </div>
 
-    <!-- Collapsible Luxury Search Bar -->
     <div id="searchBarPanel" class="hidden border-t border-cream/20 bg-creamSoft px-4 py-3.5 text-espressoDeep">
       <div class="max-w-2xl mx-auto flex items-center gap-3 bg-white border border-creamBorder px-4 py-2">
         <svg class="w-4 h-4 text-olive shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
@@ -167,16 +166,13 @@
     </div>
   </header>
 
-  <!-- ==================== CINEMATIC FULL-SCREEN EDITORIAL HERO ==================== -->
+  <!-- ==================== HERO SECTION ==================== -->
   <section class="relative bg-espressoDeep text-cream min-h-[78vh] sm:min-h-[86vh] flex items-center justify-center overflow-hidden">
     <img id="heroBgImg"
-      src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1800&q=85"
-      alt="MERAKI Luxury Leather Sandals"
+      src="[https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1800&q=85](https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1800&q=85)"
+      alt="Luxury Leather Sandals"
       class="absolute inset-0 w-full h-full object-cover opacity-40 hero-zoom" />
-    <!-- Warm Olive-to-Espresso Luxury Vignette -->
     <div class="absolute inset-0 bg-gradient-to-b from-oliveDeep/75 via-espressoDeep/55 to-espressoDeep/90"></div>
-
-    <!-- Subtle Decorative Inner Frame -->
     <div class="absolute inset-4 sm:inset-8 border border-cream/20 pointer-events-none"></div>
 
     <div class="relative z-10 max-w-3xl mx-auto px-6 text-center space-y-6 py-20">
@@ -185,15 +181,12 @@
         <span data-i18n="heroKicker">Crafted With Soul • UAE</span>
         <span class="w-6 h-[1px] bg-cream/60"></span>
       </div>
-
       <h1 data-i18n="heroTitle" class="font-serif text-4xl sm:text-6xl lg:text-7xl font-medium tracking-wide leading-[1.06] text-cream drop-shadow-sm">
         Signature of Prestige
       </h1>
-
       <p data-i18n="heroSub" class="text-sm sm:text-base text-cream/85 max-w-xl mx-auto font-light leading-relaxed">
         Handcrafted Arabic leather sandals & luxury footwear uniting Emirati heritage with modern ergonomic comfort.
       </p>
-
       <div class="pt-4 flex flex-wrap items-center justify-center gap-4">
         <a href="#shopAll" data-i18n="heroShopBtn" class="bg-cream text-espressoDeep hover:bg-olive hover:text-cream border border-cream hover:border-olive text-xs uppercase tracking-[0.24em] font-bold px-10 py-4 transition duration-300 shadow-xl">
           Shop Collection
@@ -204,7 +197,6 @@
       </div>
     </div>
 
-    <!-- Subtle Scroll Down Cue -->
     <a href="#trustStrip" class="absolute bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 text-cream/70 hover:text-cream transition">
       <span class="text-[9px] uppercase tracking-[0.3em]" data-i18n="scrollCue">Discover</span>
       <span class="w-[1px] h-7 bg-gradient-to-b from-cream/80 to-transparent"></span>
@@ -221,7 +213,7 @@
     </div>
   </section>
 
-  <!-- ==================== ALL COLLECTIONS SHOWCASE ==================== -->
+  <!-- ==================== COLLECTIONS SHOWCASE ==================== -->
   <section id="collections" class="max-w-7xl w-full mx-auto px-4 sm:px-8 pt-16 sm:pt-20 pb-8 reveal">
     <div class="flex items-end justify-between gap-4 mb-9">
       <div>
@@ -232,7 +224,6 @@
         View All
       </button>
     </div>
-
     <div id="collectionsGrid" class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6"></div>
   </section>
 
@@ -243,7 +234,6 @@
         <div data-i18n="shopKicker" class="text-[11px] uppercase tracking-[0.28em] text-olive font-bold">Online Boutique</div>
         <h2 id="activeCollectionTitle" data-i18n="shopHeading" class="font-serif text-3xl sm:text-5xl font-medium text-espressoDeep mt-1">Shop All Sandals</h2>
       </div>
-
       <div class="flex flex-wrap items-center gap-3 text-xs">
         <span id="productCountLbl" class="text-espresso/70 font-medium"></span>
         <select id="sortSelect" class="border border-creamBorder bg-white px-3.5 py-2 text-xs font-semibold text-espressoDeep focus:outline-none focus:border-olive">
@@ -254,10 +244,8 @@
       </div>
     </div>
 
-    <!-- Category Tabs -->
     <div id="categoryTabs" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-2 mb-8"></div>
 
-    <!-- Skeleton Loader -->
     <div id="skeletonGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-7">
       <div class="space-y-3 animate-pulse"><div class="aspect-[4/5] bg-cream"></div><div class="h-3.5 bg-cream w-2/3"></div><div class="h-3 bg-cream w-1/2"></div></div>
       <div class="space-y-3 animate-pulse"><div class="aspect-[4/5] bg-cream"></div><div class="h-3.5 bg-cream w-2/3"></div><div class="h-3 bg-cream w-1/2"></div></div>
@@ -265,14 +253,11 @@
       <div class="space-y-3 animate-pulse hidden lg:block"><div class="aspect-[4/5] bg-cream"></div><div class="h-3.5 bg-cream w-2/3"></div><div class="h-3 bg-cream w-1/2"></div></div>
     </div>
 
-    <!-- Empty State -->
     <div id="productsStatus" class="hidden text-center py-16 bg-cream border border-creamBorder text-espresso text-sm"></div>
-
-    <!-- Product Grid -->
     <div id="productGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 sm:gap-x-7 sm:gap-y-12"></div>
   </main>
 
-  <!-- ==================== SIGNATURE OLIVE BRAND MANIFESTO BANNER ==================== -->
+  <!-- ==================== BRAND MANIFESTO ==================== -->
   <section class="olive-textured text-cream py-16 sm:py-20 px-6 text-center reveal">
     <div class="max-w-3xl mx-auto space-y-5">
       <div class="w-40 sm:w-48 mx-auto text-cream/95" id="manifestoLogoWrap"></div>
@@ -283,14 +268,12 @@
     </div>
   </section>
 
-  <!-- ==================== EDITORIAL LUXURY STORY SECTIONS ==================== -->
+  <!-- ==================== STORY SECTIONS ==================== -->
   <section id="ourStory" class="bg-cream border-b border-creamBorder py-16 sm:py-24">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 space-y-20">
-
-      <!-- Story Block 1 -->
       <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center reveal">
         <div class="aspect-[4/3] bg-espressoDeep overflow-hidden border border-espresso/15 shadow-md">
-          <img id="storyImg1" src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1200&q=85" alt="Timeless Elegance" class="w-full h-full object-cover hover:scale-105 transition duration-700" loading="lazy" />
+          <img id="storyImg1" src="[https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1200&q=85](https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1200&q=85)" alt="Timeless Elegance" class="w-full h-full object-cover hover:scale-105 transition duration-700" loading="lazy" />
         </div>
         <div class="space-y-4 max-w-lg">
           <div data-i18n="st1Kicker" class="text-[11px] uppercase tracking-[0.28em] text-olive font-bold">Craftsmanship</div>
@@ -304,7 +287,6 @@
         </div>
       </div>
 
-      <!-- Story Block 2 (Reversed) -->
       <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center reveal">
         <div class="space-y-4 max-w-lg order-2 lg:order-1">
           <div data-i18n="st2Kicker" class="text-[11px] uppercase tracking-[0.28em] text-olive font-bold">Ergonomic Design</div>
@@ -317,11 +299,10 @@
           </button>
         </div>
         <div class="aspect-[4/3] bg-espressoDeep overflow-hidden order-1 lg:order-2 border border-espresso/15 shadow-md">
-          <img id="storyImg2" src="https://images.unsplash.com/photo-1603808033192-082d6919d3e1?auto=format&fit=crop&w=1200&q=85" alt="Unparalleled Comfort" class="w-full h-full object-cover hover:scale-105 transition duration-700" loading="lazy" />
+          <img id="storyImg2" src="[https://images.unsplash.com/photo-1603808033192-082d6919d3e1?auto=format&fit=crop&w=1200&q=85](https://images.unsplash.com/photo-1603808033192-082d6919d3e1?auto=format&fit=crop&w=1200&q=85)" alt="Unparalleled Comfort" class="w-full h-full object-cover hover:scale-105 transition duration-700" loading="lazy" />
         </div>
       </div>
 
-      <!-- Benefits of Our Brand -->
       <div class="pt-12 border-t border-espresso/15 reveal">
         <div class="text-center max-w-xl mx-auto mb-12">
           <div data-i18n="benKicker" class="text-[11px] uppercase tracking-[0.28em] text-olive font-bold">Our Promise</div>
@@ -348,9 +329,8 @@
     </div>
   </section>
 
-  <!-- ==================== NEWSLETTER & LUXURY FOOTER ==================== -->
+  <!-- ==================== FOOTER ==================== -->
   <footer class="bg-espressoDeep text-cream/80">
-    <!-- Olive Textured Newsletter Strip -->
     <div class="olive-textured text-cream py-14 px-4 border-b border-cream/15">
       <div class="max-w-xl mx-auto text-center space-y-4">
         <h3 data-i18n="newsTitle" class="font-serif text-2xl sm:text-3xl text-cream font-semibold">Subscribe To Our Newsletter</h3>
@@ -365,7 +345,6 @@
       </div>
     </div>
 
-    <!-- Footer Directory -->
     <div class="max-w-7xl mx-auto px-4 sm:px-8 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-xs">
       <div class="space-y-3">
         <div id="footerLogoWrap" class="w-36 text-cream"></div>
@@ -375,7 +354,6 @@
           <div>Email: <span dir="ltr" id="footerEmail" class="inline-block"></span></div>
         </div>
       </div>
-
       <div class="space-y-2.5">
         <h4 data-i18n="dirTitle" class="text-cream uppercase tracking-[0.2em] font-bold text-[11px] mb-3">Directory</h4>
         <div><a href="#" data-i18n="navHome" class="hover:text-cream transition">Home</a></div>
@@ -383,7 +361,6 @@
         <div><a href="#ourStory" data-i18n="navStory" class="hover:text-cream transition">About Us</a></div>
         <div><button data-policy="contact" data-i18n="navContact" class="hover:text-cream transition">Contact Us</button></div>
       </div>
-
       <div class="space-y-2.5">
         <h4 data-i18n="polTitle" class="text-cream uppercase tracking-[0.2em] font-bold text-[11px] mb-3">Policies</h4>
         <div><button data-policy="refund" data-i18n="polRefund" class="hover:text-cream transition">Refund & Exchange Policy</button></div>
@@ -391,7 +368,6 @@
         <div><button data-policy="terms" data-i18n="polTerms" class="hover:text-cream transition">Terms of Service</button></div>
         <div><button id="footerSizeBtn" data-i18n="sizeChart" class="hover:text-cream transition">Size Chart</button></div>
       </div>
-
       <div class="space-y-3">
         <h4 data-i18n="payTitle" class="text-cream uppercase tracking-[0.2em] font-bold text-[11px]">Payment Methods</h4>
         <div class="flex flex-wrap gap-2 text-[11px]">
@@ -407,20 +383,20 @@
     </div>
   </footer>
 
-  <!-- Floating WhatsApp Concierge -->
+  <!-- Floating WhatsApp -->
   <a id="floatingWaBtn" target="_blank" rel="noopener"
     class="fixed bottom-5 ltr:right-5 rtl:left-5 z-30 olive-textured hover:bg-espresso text-cream border border-cream/40 px-4 py-3 rounded-full shadow-2xl text-xs tracking-wider uppercase font-bold flex items-center gap-2 transition hover:scale-105">
     <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.109-1.344-5.141-4.5-5.297-4.703-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.625-.391.828-.391s.406.016.594.016c.188 0 .438-.078.688.531.25.609.859 2.109.938 2.266.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.188-.328.406-.469.547-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.141.688-.078.188-.219.797-.922 1.016-1.25.219-.313.438-.266.734-.156.297.109 1.891.891 2.219 1.047.328.156.547.234.625.375.078.141.078.813-.172 1.516z"/></svg>
     <span class="hidden sm:inline" data-i18n="waConcierge">WhatsApp</span>
   </a>
 
-  <!-- Toast Notification -->
+  <!-- Toast -->
   <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[70] bg-espressoDeep text-cream text-xs tracking-wider px-5 py-3 shadow-2xl border border-cream/30 hidden items-center gap-2">
     <span class="text-cream">✓</span>
     <span id="toastMsg">Added to cart</span>
   </div>
 
-  <!-- ==================== MOBILE MENU DRAWER ==================== -->
+  <!-- Mobile Drawer -->
   <div id="mobileMenuDrawer" class="fixed inset-0 bg-espressoDeep/70 z-50 hidden">
     <div class="olive-textured text-cream w-72 max-w-[85vw] h-full flex flex-col p-6 border-e border-cream/20">
       <div class="flex justify-between items-center pb-4 border-b border-cream/20">
@@ -438,12 +414,11 @@
     </div>
   </div>
 
-  <!-- ==================== PRODUCT DETAIL MODAL ==================== -->
+  <!-- Product Detail Modal -->
   <div id="productModal" class="fixed inset-0 bg-espressoDeep/80 backdrop-blur-xs z-50 hidden items-center justify-center p-2 sm:p-6">
     <div class="bg-creamSoft w-full max-w-4xl max-h-[94vh] overflow-y-auto grid md:grid-cols-2 relative shadow-2xl border border-creamBorder">
       <button id="closeProductModal" class="absolute top-3 ltr:right-3 rtl:left-3 z-20 w-9 h-9 bg-creamSoft/95 hover:bg-espresso hover:text-cream border border-creamBorder flex items-center justify-center text-xl text-espressoDeep transition">&times;</button>
 
-      <!-- Left: Multi-Photo Gallery -->
       <div class="bg-cream flex flex-col">
         <div class="relative aspect-[4/5] w-full overflow-hidden bg-cream">
           <img id="pmImage" src="" alt="" class="w-full h-full object-cover transition duration-300" />
@@ -454,12 +429,10 @@
         <div id="pmThumbStrip" class="hidden p-3 bg-creamSoft border-t border-creamBorder flex gap-2 overflow-x-auto no-scrollbar"></div>
       </div>
 
-      <!-- Right: Details, EU/UK Sizes & Accordions -->
       <div class="p-6 sm:p-8 flex flex-col gap-5">
         <div class="space-y-2">
           <div id="pmCategory" class="text-[10px] uppercase tracking-[0.25em] text-olive font-bold"></div>
           <h2 id="pmTitle" class="font-serif text-3xl sm:text-4xl font-semibold text-espressoDeep leading-tight"></h2>
-
           <div dir="ltr" class="flex items-baseline gap-3 pt-1 flex-wrap">
             <span id="pmPrice" class="text-lg font-bold text-espressoDeep"></span>
             <span id="pmOldPrice" class="hidden text-sm text-espresso/50 line-through"></span>
@@ -468,7 +441,6 @@
           <p id="pmInstallmentNote" class="text-[11px] text-espresso/70"></p>
         </div>
 
-        <!-- EU/UK Size Selector -->
         <div id="pmSizeSection" class="space-y-2.5">
           <div class="flex items-center justify-between text-xs">
             <span class="uppercase tracking-[0.16em] font-semibold text-espresso"><span data-i18n="sizeLbl">Size</span>: <strong id="pmSelectedSizeText" class="text-espressoDeep"></strong></span>
@@ -477,7 +449,6 @@
           <div id="pmSizeGrid" dir="ltr" class="flex flex-wrap gap-2"></div>
         </div>
 
-        <!-- Quantity -->
         <div class="space-y-1.5">
           <div data-i18n="qtyLbl" class="text-[11px] uppercase tracking-[0.16em] text-espresso/70 font-semibold">Quantity</div>
           <div class="inline-flex items-center border border-espresso/30 bg-white">
@@ -487,27 +458,18 @@
           </div>
         </div>
 
-        <!-- Action Buttons -->
         <div class="space-y-2.5 pt-1">
-          <button id="pmAddCartBtn" data-i18n="addToCart" class="w-full border-2 border-espresso text-espressoDeep hover:bg-cream py-3.5 text-xs uppercase tracking-[0.2em] font-bold transition">
-            Add to cart
-          </button>
-          <button id="pmBuyNowBtn" data-i18n="buyNow" class="w-full bg-espresso hover:bg-olive text-cream py-3.5 text-xs uppercase tracking-[0.2em] font-bold transition">
-            Buy it now
-          </button>
-          <a id="pmWaBtn" target="_blank" rel="noopener" data-i18n="orderWaDirect" class="block w-full text-center text-xs text-olive hover:text-espressoDeep underline font-semibold py-1.5">
-            Order directly on WhatsApp
-          </a>
+          <button id="pmAddCartBtn" data-i18n="addToCart" class="w-full border-2 border-espresso text-espressoDeep hover:bg-cream py-3.5 text-xs uppercase tracking-[0.2em] font-bold transition">Add to cart</button>
+          <button id="pmBuyNowBtn" data-i18n="buyNow" class="w-full bg-espresso hover:bg-olive text-cream py-3.5 text-xs uppercase tracking-[0.2em] font-bold transition">Buy it now</button>
+          <a id="pmWaBtn" target="_blank" rel="noopener" data-i18n="orderWaDirect" class="block w-full text-center text-xs text-olive hover:text-espressoDeep underline font-semibold py-1.5">Order directly on WhatsApp</a>
         </div>
 
         <p id="pmDesc" class="text-xs sm:text-sm text-espresso/85 leading-relaxed pt-2 border-t border-creamBorder"></p>
 
-        <!-- Accordions -->
         <div class="divide-y divide-creamBorder border-y border-creamBorder text-xs">
           <details class="py-3">
             <summary class="flex items-center justify-between cursor-pointer font-bold uppercase tracking-[0.15em] text-espressoDeep">
-              <span data-i18n="accSize">Size Chart</span>
-              <span class="acc-plus text-base text-olive transition-transform">+</span>
+              <span data-i18n="accSize">Size Chart</span><span class="acc-plus text-base text-olive transition-transform">+</span>
             </summary>
             <div dir="ltr" class="pt-3">
               <table class="w-full text-center border border-creamBorder text-[11px] bg-white">
@@ -526,11 +488,9 @@
               </table>
             </div>
           </details>
-
           <details class="py-3">
             <summary class="flex items-center justify-between cursor-pointer font-bold uppercase tracking-[0.15em] text-espressoDeep">
-              <span data-i18n="accMaterials">Materials</span>
-              <span class="acc-plus text-base text-olive transition-transform">+</span>
+              <span data-i18n="accMaterials">Materials</span><span class="acc-plus text-base text-olive transition-transform">+</span>
             </summary>
             <ul data-i18n-html="accMaterialsBody" class="pt-2.5 space-y-1 text-espresso/80 leading-relaxed">
               <li>• Material: Genuine leather with refined embossed finish.</li>
@@ -539,21 +499,17 @@
               <li>• Crafted for UAE & GCC everyday comfort.</li>
             </ul>
           </details>
-
           <details class="py-3">
             <summary class="flex items-center justify-between cursor-pointer font-bold uppercase tracking-[0.15em] text-espressoDeep">
-              <span data-i18n="accShipping">Shipping</span>
-              <span class="acc-plus text-base text-olive transition-transform">+</span>
+              <span data-i18n="accShipping">Shipping</span><span class="acc-plus text-base text-olive transition-transform">+</span>
             </summary>
             <p data-i18n="accShippingBody" class="pt-2.5 text-espresso/80 leading-relaxed">
               Express UAE delivery within 1–2 working days across Dubai, Sharjah, Ajman, Abu Dhabi, RAK, Fujairah & UAQ.
             </p>
           </details>
-
           <details class="py-3">
             <summary class="flex items-center justify-between cursor-pointer font-bold uppercase tracking-[0.15em] text-espressoDeep">
-              <span data-i18n="accMore">More Information</span>
-              <span class="acc-plus text-base text-olive transition-transform">+</span>
+              <span data-i18n="accMore">More Information</span><span class="acc-plus text-base text-olive transition-transform">+</span>
             </summary>
             <p data-i18n="accMoreBody" class="pt-2.5 text-espresso/80 leading-relaxed">
               Dedicated support via WhatsApp, Phone & Email. Complimentary size exchange and easy returns within 7 days.
@@ -564,7 +520,7 @@
     </div>
   </div>
 
-  <!-- ==================== SIZE CHART MODAL ==================== -->
+  <!-- Size Chart Modal -->
   <div id="sizeChartModal" class="fixed inset-0 bg-espressoDeep/80 z-[60] hidden items-center justify-center p-4">
     <div class="bg-creamSoft w-full max-w-md p-6 shadow-2xl border border-creamBorder">
       <div class="flex justify-between items-center pb-3 border-b border-creamBorder mb-4">
@@ -591,7 +547,7 @@
     </div>
   </div>
 
-  <!-- ==================== SLIDE-OVER CART DRAWER ==================== -->
+  <!-- Cart Drawer -->
   <div id="cartDrawer" class="fixed inset-0 bg-espressoDeep/70 z-50 hidden justify-end">
     <div class="bg-creamSoft w-full max-w-md h-full flex flex-col shadow-2xl border-s border-creamBorder">
       <div class="px-6 py-5 olive-textured text-cream flex justify-between items-center">
@@ -611,7 +567,7 @@
     </div>
   </div>
 
-  <!-- ==================== CHECKOUT MODAL ==================== -->
+  <!-- Checkout Modal -->
   <div id="checkoutModal" class="fixed inset-0 bg-espressoDeep/80 z-50 hidden items-center justify-center p-4">
     <div class="bg-creamSoft w-full max-w-lg max-h-[92vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-creamBorder">
       <div class="flex justify-between items-center pb-4 border-b border-creamBorder mb-5">
@@ -683,27 +639,20 @@
         </button>
       </form>
 
-      <!-- Order Success View -->
       <div id="orderSuccessView" class="hidden text-center space-y-4 py-6">
         <div class="w-14 h-14 border-2 border-olive text-olive rounded-full flex items-center justify-center mx-auto text-2xl font-bold">✓</div>
         <h3 data-i18n="orderSuccessTitle" class="font-serif text-3xl font-semibold text-espressoDeep">Thank You</h3>
         <p class="text-xs sm:text-sm text-espresso/80"><span data-i18n="orderRef">Order Reference:</span> <strong id="successOrderId" class="text-espressoDeep"></strong></p>
         <div class="space-y-2.5 pt-2">
-          <a id="successPayLink" target="_blank" rel="noopener" data-i18n="completePayBtn" class="hidden block w-full bg-espresso text-cream py-3 text-xs uppercase tracking-[0.2em] font-bold">
-            Complete Online Payment
-          </a>
-          <a id="successWaLink" target="_blank" rel="noopener" data-i18n="sendWaConfirm" class="block w-full olive-textured hover:opacity-90 text-cream py-3 text-xs uppercase tracking-[0.18em] font-bold transition">
-            Confirm Order on WhatsApp
-          </a>
-          <button id="doneOrderBtn" data-i18n="continueShop" class="w-full border border-espresso/30 py-2.5 text-xs uppercase tracking-[0.18em] text-espresso hover:bg-cream">
-            Continue Shopping
-          </button>
+          <a id="successPayLink" target="_blank" rel="noopener" data-i18n="completePayBtn" class="hidden block w-full bg-espresso text-cream py-3 text-xs uppercase tracking-[0.2em] font-bold">Complete Online Payment</a>
+          <a id="successWaLink" target="_blank" rel="noopener" data-i18n="sendWaConfirm" class="block w-full olive-textured hover:opacity-90 text-cream py-3 text-xs uppercase tracking-[0.18em] font-bold transition">Confirm Order on WhatsApp</a>
+          <button id="doneOrderBtn" data-i18n="continueShop" class="w-full border border-espresso/30 py-2.5 text-xs uppercase tracking-[0.18em] text-espresso hover:bg-cream">Continue Shopping</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== POLICY MODAL ==================== -->
+  <!-- Policy Modal -->
   <div id="policyModal" class="fixed inset-0 bg-espressoDeep/80 z-50 hidden items-center justify-center p-4">
     <div class="bg-creamSoft w-full max-w-lg p-6 sm:p-8 max-h-[85vh] overflow-y-auto shadow-2xl border border-creamBorder">
       <div class="flex justify-between items-center pb-3 border-b border-creamBorder mb-4">
@@ -715,34 +664,32 @@
   </div>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getFirestore, collection, onSnapshot, addDoc, serverTimestamp, query, orderBy, doc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { initializeApp } from "[https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js](https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js)";
+    import { getFirestore, collection, onSnapshot, addDoc, serverTimestamp, query, orderBy, doc } from "[https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js](https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js)";
 
-    // ========================================================
-    // 1. നിങ്ങളുടെ സ്റ്റോർ വിവരങ്ങൾ ഇവിടെ മാറ്റുക (STORE_CONFIG)
-    // ========================================================
+    // Default Fallback Settings (Automatically overridden by your Admin Panel "Site Settings")
     const STORE_CONFIG = {
       brandName: "MERAKI",
       brandNameAr: "ميراكي",
-      // വേണമെങ്കിൽ നിങ്ങളുടെ PNG ലോഗോ (ഉദാ: "images/meraki-logo.png") ഇവിടെ നൽകാം.
-      // ഒഴിഞ്ഞിട്ടാൽ കോഡിൽ ഡിസൈൻ ചെയ്ത അതേ MERAKI കർവ് ലോഗോ തനിയെ വരും!
       logoImage: "",
-      whatsappNumber: "971507979188", // '+' ഇടാതെ 971-ൽ തുടങ്ങുന്ന നിങ്ങളുടെ WhatsApp നമ്പർ
+      whatsappNumber: "971501234567",
       email: "info@merakiuae.com",
       deliveryFee: 15,
       freeDeliveryMin: 150,
       defaultSizes: ["40/6.5", "41/7", "42/8", "43/9", "44/10", "45/11", "46/12"],
-      paymentLink: "",                // Ziina അല്ലെങ്കിൽ Stripe ലിങ്ക് ഉണ്ടെങ്കിൽ
+      paymentLink: "",
       bankName: "Your UAE Bank Name",
       iban: "AE000000000000000000000",
-      heroImage: "images/meraki.jpg",
-      storyImage1: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1200&q=85",
-      storyImage2: "https://images.unsplash.com/photo-1603808033192-082d6919d3e1?auto=format&fit=crop&w=1200&q=85"
+      heroImage: "[https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1800&q=85](https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=1800&q=85)",
+      heroOpacity: "0.40",
+      storyImage1: "[https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1200&q=85](https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=1200&q=85)",
+      storyImage2: "[https://images.unsplash.com/photo-1603808033192-082d6919d3e1?auto=format&fit=crop&w=1200&q=85](https://images.unsplash.com/photo-1603808033192-082d6919d3e1?auto=format&fit=crop&w=1200&q=85)",
+      announceEn: "", announceAr: "",
+      heroTitleEn: "", heroTitleAr: "",
+      heroSubEn: "", heroSubAr: "",
+      quoteEn: "", quoteAr: ""
     };
 
-    // ========================================================
-    // 2. നിങ്ങളുടെ FIREBASE CONFIG (skcgrouponline)
-    // ========================================================
     const firebaseConfig = {
       apiKey: "AIzaSyCXlht_et7aKpHl73Ztup-jZxhIRKjpVOk",
       authDomain: "skcgrouponline.firebaseapp.com",
@@ -752,24 +699,59 @@
       appId: "1:459785887201:web:21f8a337a03153705956a0"
     };
 
-    // Bespoke MERAKI Calligraphic Wordmark SVG (Matches your uploaded logo)
     const MERAKI_LOGO_SVG = `
-      <svg viewBox="0 0 420 112" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto block" role="img" aria-label="MERAKI">
-        <!-- Graceful calligraphic M with sweeping left curl & arch curving over and under E -->
+      <svg viewBox="0 0 420 112" fill="none" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" class="w-full h-auto block" role="img" aria-label="MERAKI">
         <path d="M16 74 C10 86, 30 96, 46 86 C60 76, 68 50, 77 32 L92 75 L121 26 C133 8, 165 4, 186 15 C191 18, 194 24, 192 28 C186 15, 162 11, 145 20 C123 32, 118 70, 141 85 C158 96, 180 92, 193 83 C176 99, 144 102, 126 86 C111 72, 113 45, 123 28 L91 84 L74 41 C65 61, 56 85, 38 92 C23 98, 9 87, 16 74 Z" fill="currentColor"/>
-        <!-- E -->
         <text x="147" y="79" fill="currentColor" font-family="'Cinzel','Cormorant Garamond',serif" font-size="60" font-weight="400" letter-spacing="2">E</text>
-        <!-- R with graceful flowing swash tail -->
         <text x="195" y="79" fill="currentColor" font-family="'Cinzel','Cormorant Garamond',serif" font-size="60" font-weight="400">R</text>
         <path d="M225 65 C235 80, 249 95, 272 95 C283 95, 290 90, 294 85 C287 94, 274 99, 260 96 C243 92, 232 78, 222 65 Z" fill="currentColor"/>
-        <!-- A K I -->
         <text x="250" y="79" fill="currentColor" font-family="'Cinzel','Cormorant Garamond',serif" font-size="60" font-weight="400" letter-spacing="10">AKI</text>
-      </svg>
-    `;
+      </svg>`;
+
+    function hexToRgbTriplet(hex, factor = 1) {
+      const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex || "");
+      if (!m) return null;
+      const clamp = v => Math.max(0, Math.min(255, Math.round(v)));
+      const r = clamp(parseInt(m[1], 16) * factor);
+      const g = clamp(parseInt(m[2], 16) * factor);
+      const b = clamp(parseInt(m[3], 16) * factor);
+      return `${r} ${g} ${b}`;
+    }
+
+    function mixWithWhite(hex, amount = 0.5) {
+      const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex || "");
+      if (!m) return null;
+      const mix = c => Math.round(c + (255 - c) * amount);
+      return `${mix(parseInt(m[1], 16))} ${mix(parseInt(m[2], 16))} ${mix(parseInt(m[3], 16))}`;
+    }
+
+    function applyCustomColors(s) {
+      const root = document.documentElement.style;
+      if (s.colorOlive) {
+        const base = hexToRgbTriplet(s.colorOlive, 1);
+        const deep = hexToRgbTriplet(s.colorOlive, 0.85);
+        if (base) root.setProperty("--rgb-olive", base);
+        if (deep) root.setProperty("--rgb-olive-deep", deep);
+      }
+      if (s.colorEspresso) {
+        const base = hexToRgbTriplet(s.colorEspresso, 1);
+        const deep = hexToRgbTriplet(s.colorEspresso, 0.68);
+        if (base) root.setProperty("--rgb-espresso", base);
+        if (deep) root.setProperty("--rgb-espresso-deep", deep);
+      }
+      if (s.colorCream) {
+        const base = hexToRgbTriplet(s.colorCream, 1);
+        const soft = mixWithWhite(s.colorCream, 0.55);
+        const border = hexToRgbTriplet(s.colorCream, 0.92);
+        if (base) root.setProperty("--rgb-cream", base);
+        if (soft) root.setProperty("--rgb-cream-soft", soft);
+        if (border) root.setProperty("--rgb-cream-border", border);
+      }
+    }
 
     function renderBrandLogos() {
       const markup = STORE_CONFIG.logoImage
-        ? `<img src="${STORE_CONFIG.logoImage}" alt="${STORE_CONFIG.brandName}" class="w-full h-auto object-contain" />`
+        ? `<img src="${STORE_CONFIG.logoImage}" alt="${STORE_CONFIG.brandName}" class="w-full h-auto max-h-14 object-contain" />`
         : MERAKI_LOGO_SVG;
       ["splashLogoWrap", "headerLogoWrap", "manifestoLogoWrap", "footerLogoWrap", "mobileDrawerLogoWrap"].forEach(id => {
         const el = document.getElementById(id);
@@ -778,40 +760,35 @@
     }
     renderBrandLogos();
 
-    // Opening Splash Curtain Animation
     window.addEventListener("load", () => {
       setTimeout(() => {
         const splash = document.getElementById("luxurySplash");
         if (splash) splash.classList.add("splash-hide");
-      }, 1350);
+      }, 1300);
     });
 
-    // Scroll Reveal Observer for smooth luxury motion across every section
     const revealObs = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          revealObs.unobserve(entry.target);
-        }
+        if (entry.isIntersecting) { entry.target.classList.add("visible"); revealObs.unobserve(entry.target); }
       });
     }, { threshold: 0.1 });
     document.querySelectorAll(".reveal").forEach(el => revealObs.observe(el));
 
-    const TRANSLATIONS = {
-      en: {
+    function getTranslations(lang) {
+      const en = {
         langBtn: "العربية",
-        announceBar: `Complimentary UAE Delivery on Orders Above AED ${STORE_CONFIG.freeDeliveryMin} • Free Size Exchange`,
+        announceBar: STORE_CONFIG.announceEn || `Complimentary UAE Delivery on Orders Above AED ${STORE_CONFIG.freeDeliveryMin} • Free Size Exchange`,
         navHome: "Home", navCollections: "Collections", navSandals: "Sandals", navStory: "Our Story", navContact: "Contact",
         heroKicker: "Crafted With Soul • UAE",
-        heroTitle: "Signature of Prestige",
-        heroSub: "Handcrafted Arabic leather sandals & luxury footwear uniting Emirati heritage with modern ergonomic comfort.",
+        heroTitle: STORE_CONFIG.heroTitleEn || "Signature of Prestige",
+        heroSub: STORE_CONFIG.heroSubEn || "Handcrafted Arabic leather sandals & luxury footwear uniting Emirati heritage with modern ergonomic comfort.",
         heroShopBtn: "Shop Collection", heroColBtn: "Explore Series", scrollCue: "Discover",
         strip1: "✦ Genuine Leather Craft", strip2: "✦ 1–2 Day UAE Delivery", strip3: "✦ Free Size Exchange", strip4: "✦ Cash on Delivery",
         colKicker: "Curated Series", colHeading: "All Collection", viewAll: "View All",
         shopKicker: "Online Boutique", shopHeading: "Shop All Sandals",
         sortNewest: "Featured", sortLow: "Price: Low to High", sortHigh: "Price: High to Low",
         allTab: "All", salePill: "Sale",
-        manifestoQuote: "“To craft with soul, creativity, and love — leaving a piece of artistry in every step you take.”",
+        manifestoQuote: STORE_CONFIG.quoteEn || "“To craft with soul, creativity, and love — leaving a piece of artistry in every step you take.”",
         st1Kicker: "Craftsmanship", st1Title: "Unveil Timeless Elegance",
         st1Body: "Our designs speak the language of sophistication — blending classic Emirati heritage with contemporary flair. Every pair features intricate detailing, refined leather finishes, and unmistakable presence.",
         exploreMore: "Explore Collection",
@@ -850,21 +827,22 @@
           terms: ["Terms of Service", `<p>All prices are listed in UAE Dirhams (AED). Standard UAE delivery takes 1–2 working days following order confirmation.</p>`],
           contact: ["Contact Us", `<p><strong>Brand:</strong> ${STORE_CONFIG.brandName}</p><p><strong>WhatsApp:</strong> +${STORE_CONFIG.whatsappNumber}</p><p><strong>Email:</strong> ${STORE_CONFIG.email}</p><p><strong>Location:</strong> United Arab Emirates</p>`]
         }
-      },
-      ar: {
+      };
+
+      const ar = {
         langBtn: "English",
-        announceBar: `توصيل مجاني داخل الإمارات للطلبات فوق ${STORE_CONFIG.freeDeliveryMin} درهم • تبديل مقاس مجاني`,
+        announceBar: STORE_CONFIG.announceAr || `توصيل مجاني داخل الإمارات للطلبات فوق ${STORE_CONFIG.freeDeliveryMin} درهم • تبديل مقاس مجاني`,
         navHome: "الرئيسية", navCollections: "المجموعات", navSandals: "النعال", navStory: "قصتنا", navContact: "اتصل بنا",
         heroKicker: "صُنعت بشغف وإتقان • الإمارات",
-        heroTitle: "عنوان الفخامة والأناقة",
-        heroSub: "نعال إماراتية جلدية فاخرة تجمع بين الأصالة التراثية والراحة العصرية الفائقة.",
+        heroTitle: STORE_CONFIG.heroTitleAr || "عنوان الفخامة والأناقة",
+        heroSub: STORE_CONFIG.heroSubAr || "نعال إماراتية جلدية فاخرة تجمع بين الأصالة التراثية والراحة العصرية الفائقة.",
         heroShopBtn: "تسوّق المجموعة", heroColBtn: "استكشف السلسلة", scrollCue: "اكتشف",
         strip1: "✦ جلد طبيعي فاخر", strip2: "✦ توصيل خلال ١–٢ يوم", strip3: "✦ تبديل مقاس مجاني", strip4: "✦ الدفع عند الاستلام",
         colKicker: "تشكيلات مختارة", colHeading: "جميع المجموعات", viewAll: "عرض الكل",
         shopKicker: "المتجر الإلكتروني", shopHeading: "تشكيلة النعال الفاخرة",
         sortNewest: "المميزة", sortLow: "السعر: من الأقل للأعلى", sortHigh: "السعر: من الأعلى للأقل",
         allTab: "الكل", salePill: "تخفيض",
-        manifestoQuote: "«أن تصنع بروح وإبداع وحب — فتترك أثراً من الفن في كل خطوة تخطوها.»",
+        manifestoQuote: STORE_CONFIG.quoteAr || "«أن تصنع بروح وإبداع وحب — فتترك أثراً من الفن في كل خطوة تخطوها.»",
         st1Kicker: "الحرفية العالية", st1Title: "اكتشف الأناقة الخالدة",
         st1Body: "تصاميمنا تعبّر عن الفخامة والذوق الرفيع — مزيج متقن من التراث الإماراتي العريق واللمسة العصرية في كل تفصيل وخياطة جلدية.",
         exploreMore: "استكشف المجموعة",
@@ -903,21 +881,13 @@
           terms: ["شروط الخدمة", `<p>جميع الأسعار بالدرهم الإماراتي (AED). يتم التوصيل خلال ١–٢ يوم عمل بعد تأكيد الطلب.</p>`],
           contact: ["اتصل بنا", `<p><strong>العلامة:</strong> ${STORE_CONFIG.brandNameAr}</p><p><strong>واتساب:</strong> +${STORE_CONFIG.whatsappNumber}</p><p><strong>البريد:</strong> ${STORE_CONFIG.email}</p><p><strong>الموقع:</strong> الإمارات العربية المتحدة</p>`]
         }
-      }
-    };
+      };
+
+      return lang === "ar" ? ar : en;
+    }
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
-    // Load live banners & logo from Admin Panel
-onSnapshot(doc(db, "settings", "store"), (snap) => {
-  if (!snap.exists()) return;
-  const s = snap.data();
-  if (s.heroImage) document.getElementById("heroBgImg").src = s.heroImage;
-  if (s.heroOpacity) document.getElementById("heroBgImg").style.opacity = s.heroOpacity;
-  if (s.storyImage1) document.getElementById("storyImg1").src = s.storyImage1;
-  if (s.storyImage2) document.getElementById("storyImg2").src = s.storyImage2;
-  if (s.logoImage !== undefined) { STORE_CONFIG.logoImage = s.logoImage; renderBrandLogos(); }
-});
 
     let currentLang = localStorage.getItem("meraki_lang") || "en";
     let allProducts = [];
@@ -932,23 +902,59 @@ onSnapshot(doc(db, "settings", "store"), (snap) => {
     let currentSize = "";
     let currentQty = 1;
 
-    if (STORE_CONFIG.heroImage) document.getElementById("heroBgImg").src = STORE_CONFIG.heroImage;
-    if (STORE_CONFIG.storyImage1) document.getElementById("storyImg1").src = STORE_CONFIG.storyImage1;
-    if (STORE_CONFIG.storyImage2) document.getElementById("storyImg2").src = STORE_CONFIG.storyImage2;
-    document.getElementById("footerPhone").textContent = `+${STORE_CONFIG.whatsappNumber}`;
-    document.getElementById("footerEmail").textContent = STORE_CONFIG.email;
-    document.getElementById("yearSpan").textContent = new Date().getFullYear();
-    document.getElementById("bankNameDisplay").textContent = STORE_CONFIG.bankName;
-    document.getElementById("ibanDisplay").textContent = STORE_CONFIG.iban;
+    function syncStoreAssets() {
+      if (STORE_CONFIG.heroImage) document.getElementById("heroBgImg").src = STORE_CONFIG.heroImage;
+      if (STORE_CONFIG.heroOpacity) document.getElementById("heroBgImg").style.opacity = STORE_CONFIG.heroOpacity;
+      if (STORE_CONFIG.storyImage1) document.getElementById("storyImg1").src = STORE_CONFIG.storyImage1;
+      if (STORE_CONFIG.storyImage2) document.getElementById("storyImg2").src = STORE_CONFIG.storyImage2;
+      document.getElementById("footerPhone").textContent = `+${STORE_CONFIG.whatsappNumber}`;
+      document.getElementById("footerEmail").textContent = STORE_CONFIG.email;
+      document.getElementById("yearSpan").textContent = new Date().getFullYear();
+      document.getElementById("bankNameDisplay").textContent = STORE_CONFIG.bankName;
+      document.getElementById("ibanDisplay").textContent = STORE_CONFIG.iban;
+      renderBrandLogos();
+    }
+    syncStoreAssets();
+
+    // Live Settings Listener from Admin Panel
+    onSnapshot(doc(db, "settings", "store"), (snap) => {
+      if (!snap.exists()) return;
+      const s = snap.data();
+      if (s.brandName) STORE_CONFIG.brandName = s.brandName;
+      if (s.brandNameAr) STORE_CONFIG.brandNameAr = s.brandNameAr;
+      if (s.whatsappNumber) STORE_CONFIG.whatsappNumber = s.whatsappNumber;
+      if (s.email) STORE_CONFIG.email = s.email;
+      if (typeof s.deliveryFee === "number") STORE_CONFIG.deliveryFee = s.deliveryFee;
+      if (typeof s.freeDeliveryMin === "number") STORE_CONFIG.freeDeliveryMin = s.freeDeliveryMin;
+      if (s.bankName) STORE_CONFIG.bankName = s.bankName;
+      if (s.iban) STORE_CONFIG.iban = s.iban;
+      if (s.paymentLink !== undefined) STORE_CONFIG.paymentLink = s.paymentLink;
+      if (Array.isArray(s.defaultSizes) && s.defaultSizes.length) STORE_CONFIG.defaultSizes = s.defaultSizes;
+
+      if (s.heroImage) STORE_CONFIG.heroImage = s.heroImage;
+      if (s.heroOpacity) STORE_CONFIG.heroOpacity = s.heroOpacity;
+      if (s.storyImage1) STORE_CONFIG.storyImage1 = s.storyImage1;
+      if (s.storyImage2) STORE_CONFIG.storyImage2 = s.storyImage2;
+      if (s.logoImage !== undefined) STORE_CONFIG.logoImage = s.logoImage;
+
+      STORE_CONFIG.announceEn = s.announceEn || "";
+      STORE_CONFIG.announceAr = s.announceAr || "";
+      STORE_CONFIG.heroTitleEn = s.heroTitleEn || "";
+      STORE_CONFIG.heroTitleAr = s.heroTitleAr || "";
+      STORE_CONFIG.heroSubEn = s.heroSubEn || "";
+      STORE_CONFIG.heroSubAr = s.heroSubAr || "";
+      STORE_CONFIG.quoteEn = s.quoteEn || "";
+      STORE_CONFIG.quoteAr = s.quoteAr || "";
+
+      applyCustomColors(s);
+      syncStoreAssets();
+      applyLanguage(currentLang);
+    });
 
     function escapeHtml(str = "") {
       return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     }
-
-    function formatDhs(val) {
-      return `Dhs. ${Number(val || 0).toFixed(2)} AED`;
-    }
-
+    function formatDhs(val) { return `Dhs. ${Number(val || 0).toFixed(2)} AED`; }
     function showToast(msg) {
       const t = document.getElementById("toast");
       document.getElementById("toastMsg").textContent = msg;
@@ -963,13 +969,11 @@ onSnapshot(doc(db, "settings", "store"), (snap) => {
         if (clean.length) return clean;
       }
       if (p.image && String(p.image).trim()) return [String(p.image).trim()];
-      return ["https://via.placeholder.com/600x750?text=MERAKI"];
+      return ["[https://via.placeholder.com/600x750?text=MERAKI](https://via.placeholder.com/600x750?text=MERAKI)"];
     }
-
     function getProductName(p) {
       return (currentLang === "ar" && p.nameAr && p.nameAr.trim()) ? p.nameAr.trim() : (p.name || "Luxury Sandal");
     }
-
     function getProductSizes(p) {
       if (Array.isArray(p.sizes) && p.sizes.length) return p.sizes;
       if (typeof p.sizes === "string" && p.sizes.trim()) return p.sizes.split(",").map(s => s.trim()).filter(Boolean);
@@ -1027,15 +1031,14 @@ onSnapshot(doc(db, "settings", "store"), (snap) => {
       grid.querySelectorAll("[data-col-pick]").forEach(card => {
         card.onclick = () => {
           activeCategory = card.dataset.colPick;
-          renderCategoryTabs();
-          renderProducts();
+          renderCategoryTabs(); renderProducts();
           document.getElementById("shopAll").scrollIntoView({ behavior: "smooth" });
         };
       });
     }
 
     function renderCategoryTabs() {
-      const t = TRANSLATIONS[currentLang];
+      const t = getTranslations(currentLang);
       const cats = ["All", ...new Set(allProducts.map(p => p.category || "Sandals"))];
       const bar = document.getElementById("categoryTabs");
       bar.innerHTML = cats.map(c => `
@@ -1045,16 +1048,12 @@ onSnapshot(doc(db, "settings", "store"), (snap) => {
       `).join("");
 
       bar.querySelectorAll("[data-tab]").forEach(btn => {
-        btn.onclick = () => {
-          activeCategory = btn.dataset.tab;
-          renderCategoryTabs();
-          renderProducts();
-        };
+        btn.onclick = () => { activeCategory = btn.dataset.tab; renderCategoryTabs(); renderProducts(); };
       });
     }
 
     function renderProducts() {
-      const t = TRANSLATIONS[currentLang];
+      const t = getTranslations(currentLang);
       const grid = document.getElementById("productGrid");
       const status = document.getElementById("productsStatus");
 
@@ -1092,7 +1091,7 @@ onSnapshot(doc(db, "settings", "store"), (snap) => {
         card.innerHTML = `
           <div class="relative aspect-[4/5] bg-cream border border-creamBorder overflow-hidden shadow-xs group-hover:shadow-md transition duration-500">
             <img src="${imgs[0]}" alt="${escapeHtml(title)}"
-              onerror="this.src='https://via.placeholder.com/600x750?text=MERAKI'"
+              onerror="this.src='[https://via.placeholder.com/600x750?text=MERAKI](https://via.placeholder.com/600x750?text=MERAKI)'"
               class="w-full h-full object-cover transition duration-700 ${secondImg ? 'group-hover:opacity-0' : 'group-hover:scale-105'}" loading="lazy" />
             ${secondImg ? `<img src="${secondImg}" alt="${escapeHtml(title)}" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 group-hover:scale-105 transition duration-700" loading="lazy" />` : ""}
             ${hasSale ? `<span class="absolute bottom-3 ltr:left-3 rtl:right-3 bg-olive text-cream text-[10px] uppercase tracking-[0.18em] font-bold px-3 py-1 rounded-full shadow">${t.salePill}</span>` : ""}
@@ -1103,16 +1102,14 @@ onSnapshot(doc(db, "settings", "store"), (snap) => {
               ${Number(p.oldPrice) > Number(p.price) ? `<span class="text-espresso/50 line-through text-xs">${formatDhs(p.oldPrice)}</span>` : ""}
               <span class="font-bold text-espresso">${formatDhs(p.price)}</span>
             </div>
-          </div>
-        `;
+          </div>`;
         card.onclick = () => openProductModal(p);
         grid.appendChild(card);
       });
     }
 
-    // ==================== PRODUCT DETAIL MODAL ====================
+    // Product Detail Modal
     const productModal = document.getElementById("productModal");
-
     function renderModalGallery() {
       document.getElementById("pmImage").src = currentImages[currentImgIdx];
       const multi = currentImages.length > 1;
@@ -1132,23 +1129,20 @@ onSnapshot(doc(db, "settings", "store"), (snap) => {
         });
       }
     }
-
     document.getElementById("pmPrevImg").onclick = () => { currentImgIdx = (currentImgIdx - 1 + currentImages.length) % currentImages.length; renderModalGallery(); };
     document.getElementById("pmNextImg").onclick = () => { currentImgIdx = (currentImgIdx + 1) % currentImages.length; renderModalGallery(); };
 
     function openProductModal(p) {
-      const t = TRANSLATIONS[currentLang];
+      const t = getTranslations(currentLang);
       currentProduct = p;
       currentImages = getProductImages(p);
-      currentImgIdx = 0;
-      currentQty = 1;
+      currentImgIdx = 0; currentQty = 1;
       const sizes = getProductSizes(p);
       currentSize = sizes.length ? (sizes.find(s => s.startsWith("42")) || sizes[0]) : "";
 
       const hasSale = Number(p.oldPrice || 0) > Number(p.price || 0) || p.isDeal;
       document.getElementById("pmSaleBadge").classList.toggle("hidden", !hasSale);
       document.getElementById("pmSaleTagInline").classList.toggle("hidden", !hasSale);
-
       document.getElementById("pmCategory").textContent = p.category || "Signature Collection";
       document.getElementById("pmTitle").textContent = getProductName(p);
       document.getElementById("pmPrice").textContent = formatDhs(p.price);
@@ -1163,10 +1157,8 @@ onSnapshot(doc(db, "settings", "store"), (snap) => {
       sizeSec.classList.toggle("hidden", sizes.length === 0);
       if (sizes.length) renderModalSizes(sizes);
 
-      renderModalGallery();
-      updateModalWaLink();
-      productModal.classList.remove("hidden");
-      productModal.classList.add("flex");
+      renderModalGallery(); updateModalWaLink();
+      productModal.classList.remove("hidden"); productModal.classList.add("flex");
     }
 
     function renderModalSizes(sizes) {
@@ -1175,8 +1167,7 @@ onSnapshot(doc(db, "settings", "store"), (snap) => {
       grid.innerHTML = "";
       sizes.forEach(sz => {
         const b = document.createElement("button");
-        b.type = "button";
-        b.textContent = sz;
+        b.type = "button"; b.textContent = sz;
         b.className = `px-3.5 py-2 text-xs font-semibold border rounded-full transition ${
           currentSize === sz ? "bg-olive text-cream border-olive" : "bg-white text-espressoDeep border-creamBorder hover:border-olive"
         }`;
@@ -1189,7 +1180,7 @@ onSnapshot(doc(db, "settings", "store"), (snap) => {
       if (!currentProduct) return;
       const szLine = currentSize ? `\nSize: ${currentSize}` : "";
       const msg = `Hello ${STORE_CONFIG.brandName}, I would like to order:\n*${getProductName(currentProduct)}*${szLine}\nQty: ${currentQty}\nPrice: ${formatDhs(Number(currentProduct.price) * currentQty)}`;
-      document.getElementById("pmWaBtn").href = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+      document.getElementById("pmWaBtn").href = `[https://wa.me/$](https://wa.me/$){STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
     }
 
     document.getElementById("pmDec").onclick = () => { if (currentQty > 1) { currentQty--; document.getElementById("pmQty").textContent = currentQty; updateModalWaLink(); } };
@@ -1209,7 +1200,7 @@ onSnapshot(doc(db, "settings", "store"), (snap) => {
     document.getElementById("closeProductModal").onclick = () => { productModal.classList.add("hidden"); productModal.classList.remove("flex"); };
     productModal.onclick = (e) => { if (e.target === productModal) { productModal.classList.add("hidden"); productModal.classList.remove("flex"); } };
 
-    // ==================== CART & CHECKOUT ====================
+    // Cart & Checkout
     function addToCart(product, size = "", qty = 1, notify = true) {
       const key = `${product.id}__${size}`;
       const existing = cart.find(i => i.key === key);
@@ -1218,12 +1209,7 @@ onSnapshot(doc(db, "settings", "store"), (snap) => {
       saveCart();
       if (notify) showToast(`Added "${getProductName(product)}"`);
     }
-
-    function saveCart() {
-      localStorage.setItem("meraki_cart", JSON.stringify(cart));
-      renderCart();
-    }
-
+    function saveCart() { localStorage.setItem("meraki_cart", JSON.stringify(cart)); renderCart(); }
     function getCartTotals() {
       const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
       const deliveryFee = subtotal === 0 || subtotal >= STORE_CONFIG.freeDeliveryMin ? 0 : STORE_CONFIG.deliveryFee;
@@ -1231,7 +1217,7 @@ onSnapshot(doc(db, "settings", "store"), (snap) => {
     }
 
     function renderCart() {
-      const t = TRANSLATIONS[currentLang];
+      const t = getTranslations(currentLang);
       const count = cart.reduce((s, i) => s + i.qty, 0);
       document.getElementById("cartCount").textContent = count;
       const { subtotal, deliveryFee, total } = getCartTotals();
@@ -1286,8 +1272,7 @@ onSnapshot(doc(db, "settings", "store"), (snap) => {
       closeCart();
       document.getElementById("checkoutForm").classList.remove("hidden");
       document.getElementById("orderSuccessView").classList.add("hidden");
-      checkoutModal.classList.remove("hidden");
-      checkoutModal.classList.add("flex");
+      checkoutModal.classList.remove("hidden"); checkoutModal.classList.add("flex");
     }
 
     document.getElementById("openCartBtn").onclick = openCart;
@@ -1302,7 +1287,6 @@ onSnapshot(doc(db, "settings", "store"), (snap) => {
     });
     document.getElementById("copyIbanBtn").onclick = () => { navigator.clipboard.writeText(STORE_CONFIG.iban); showToast("IBAN Copied"); };
 
-    // Submit Order to Firestore
     document.getElementById("checkoutForm").onsubmit = async (e) => {
       e.preventDefault();
       const btn = document.getElementById("placeOrderBtn");
@@ -1325,10 +1309,7 @@ onSnapshot(doc(db, "settings", "store"), (snap) => {
         emirate: document.getElementById("custEmirate").value,
         address: document.getElementById("custAddress").value.trim(),
         paymentMethod,
-        items,
-        subtotal,
-        deliveryFee,
-        total,
+        items, subtotal, deliveryFee, total,
         status: "Pending",
         createdAt: serverTimestamp()
       };
@@ -1338,7 +1319,7 @@ onSnapshot(doc(db, "settings", "store"), (snap) => {
         const itemLines = items.map(i => `- ${i.name} x${i.qty} (${formatDhs(i.price * i.qty)})`).join("\n");
         const waText = `New ${STORE_CONFIG.brandName} Order ${orderId}\nName: ${orderData.customerName}\nPhone: ${orderData.phone}\nEmirate: ${orderData.emirate}\nAddress: ${orderData.address}\nPayment: ${paymentMethod}\n\nItems:\n${itemLines}\n\nTotal: ${formatDhs(total)}`;
         document.getElementById("successOrderId").textContent = orderId;
-        document.getElementById("successWaLink").href = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(waText)}`;
+        document.getElementById("successWaLink").href = `[https://wa.me/$](https://wa.me/$){STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(waText)}`;
         const payBtn = document.getElementById("successPayLink");
         if (paymentMethod.includes("Online") && STORE_CONFIG.paymentLink) {
           payBtn.href = STORE_CONFIG.paymentLink; payBtn.classList.remove("hidden");
@@ -1353,11 +1334,10 @@ onSnapshot(doc(db, "settings", "store"), (snap) => {
       } catch (err) {
         alert("Order failed: " + err.message);
       } finally {
-        btn.disabled = false; btn.textContent = TRANSLATIONS[currentLang].confirmOrder;
+        btn.disabled = false; btn.textContent = getTranslations(currentLang).confirmOrder;
       }
     };
 
-    // Header Controls, Search, Mobile Menu, Size Chart, Newsletter, Policies
     const searchPanel = document.getElementById("searchBarPanel");
     document.getElementById("toggleSearchBtn").onclick = () => {
       searchPanel.classList.toggle("hidden");
@@ -1402,7 +1382,7 @@ onSnapshot(doc(db, "settings", "store"), (snap) => {
     const policyModal = document.getElementById("policyModal");
     document.querySelectorAll("[data-policy]").forEach(btn => {
       btn.onclick = () => {
-        const [title, body] = TRANSLATIONS[currentLang].policies[btn.dataset.policy];
+        const [title, body] = getTranslations(currentLang).policies[btn.dataset.policy];
         document.getElementById("policyTitle").textContent = title;
         document.getElementById("policyBody").innerHTML = body;
         policyModal.classList.remove("hidden"); policyModal.classList.add("flex");
@@ -1410,11 +1390,10 @@ onSnapshot(doc(db, "settings", "store"), (snap) => {
     });
     document.getElementById("closePolicyBtn").onclick = () => { policyModal.classList.add("hidden"); policyModal.classList.remove("flex"); };
 
-    // Language Switcher
     function applyLanguage(lang) {
       currentLang = lang;
       localStorage.setItem("meraki_lang", lang);
-      const t = TRANSLATIONS[lang];
+      const t = getTranslations(lang);
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
 
@@ -1431,7 +1410,7 @@ onSnapshot(doc(db, "settings", "store"), (snap) => {
       });
 
       const waMsg = lang === "ar" ? `مرحباً ${STORE_CONFIG.brandNameAr}، أرغب في الاستفسار عن النعال المتوفرة.` : `Hello ${STORE_CONFIG.brandName}, I would like to inquire about your sandals collection.`;
-      document.getElementById("floatingWaBtn").href = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(waMsg)}`;
+      document.getElementById("floatingWaBtn").href = `[https://wa.me/$](https://wa.me/$){STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(waMsg)}`;
 
       renderCollections();
       renderCategoryTabs();
