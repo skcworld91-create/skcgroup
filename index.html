@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MERAKI — Emirati Leather Footwear</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#5C632D" />
   <meta name="description" content="Handcrafted leather sandals and Emirati footwear delivered across the UAE with Cash on Delivery and free size exchange." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="MERAKI — Emirati Leather Footwear" />
@@ -1015,6 +1017,11 @@
     }
     document.getElementById("langToggleBtn").onclick = () => applyLanguage(currentLang === "en" ? "ar" : "en");
     applyLanguage(currentLang);
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+    }
   </script>
 </body>
 </html>
