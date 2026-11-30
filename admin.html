@@ -25,7 +25,7 @@
           }
         }
       }
-    }
+    };
   </script>
   <style>
     body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #FAF6E8; color: #3B1E15; }
@@ -33,9 +33,17 @@
       background-color: #545B26;
       background-image: linear-gradient(145deg, #5C632C 0%, #4E5423 55%, #464C1F 100%);
     }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="min-h-screen">
+
+  <!-- Toast Notification -->
+  <div id="adminToast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[90] bg-espressoDeep text-cream text-xs font-semibold px-5 py-3 rounded-lg shadow-2xl border border-cream/30 hidden items-center gap-2">
+    <span>✓</span>
+    <span id="adminToastMsg">Done</span>
+  </div>
 
   <!-- ==================== LOGIN SCREEN ==================== -->
   <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4 olive-textured">
@@ -70,12 +78,12 @@
       <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <div id="headerLogoWrap" class="w-28 sm:w-32 text-cream"></div>
-          <span class="hidden sm:inline-block text-[10px] uppercase tracking-[0.2em] bg-cream/15 px-2.5 py-1 rounded text-cream/90">Admin</span>
+          <span class="hidden sm:inline-block text-[10px] uppercase tracking-[0.2em] bg-cream/15 px-2.5 py-1 rounded text-cream/90">Admin Pro</span>
         </div>
         <div class="flex items-center gap-2.5 text-xs">
           <span id="adminEmailDisplay" class="hidden md:inline text-cream/80 text-[11px]"></span>
           <a href="index.html" target="_blank" class="bg-cream text-espressoDeep hover:bg-white font-bold px-3 py-1.5 rounded-lg transition">View Store ↗</a>
-          <button id="logoutBtn" class="bg-espressoDeep hover:bg-red-700 text-cream px-3 py-1.5 rounded-lg font-semibold transition">Logout</button>
+          <button id="logoutBtn" type="button" class="bg-espressoDeep hover:bg-red-700 text-cream px-3 py-1.5 rounded-lg font-semibold transition">Logout</button>
         </div>
       </div>
     </header>
@@ -89,26 +97,35 @@
         <div class="bg-white p-4 rounded-xl border border-creamBorder"><div class="text-xs text-espresso/70 font-medium">Total Products</div><div id="statProducts" class="text-2xl font-bold text-espressoDeep mt-1">0</div></div>
       </div>
 
-      <!-- Tabs -->
-      <div class="flex gap-1 sm:gap-2 border-b border-creamBorder overflow-x-auto">
-        <button id="tabOrdersBtn" class="px-4 sm:px-5 py-2.5 text-xs uppercase tracking-wider font-bold border-b-2 border-espresso text-espressoDeep whitespace-nowrap">Orders</button>
-        <button id="tabProductsBtn" class="px-4 sm:px-5 py-2.5 text-xs uppercase tracking-wider font-bold border-b-2 border-transparent text-espresso/60 whitespace-nowrap">Products</button>
-        <button id="tabSettingsBtn" class="px-4 sm:px-5 py-2.5 text-xs uppercase tracking-wider font-bold border-b-2 border-transparent text-espresso/60 whitespace-nowrap">Site Settings</button>
-        <button id="tabAccountBtn" class="px-4 sm:px-5 py-2.5 text-xs uppercase tracking-wider font-bold border-b-2 border-transparent text-espresso/60 whitespace-nowrap">Account &amp; Password</button>
+      <!-- Navigation Tabs -->
+      <div class="flex gap-1 sm:gap-2 border-b border-creamBorder overflow-x-auto no-scrollbar">
+        <button id="tabOrdersBtn" type="button" class="px-4 py-2.5 text-xs uppercase tracking-wider font-bold border-b-2 border-espresso text-espressoDeep whitespace-nowrap">Orders</button>
+        <button id="tabProductsBtn" type="button" class="px-4 py-2.5 text-xs uppercase tracking-wider font-bold border-b-2 border-transparent text-espresso/60 whitespace-nowrap">Products</button>
+        <button id="tabCouponsBtn" type="button" class="px-4 py-2.5 text-xs uppercase tracking-wider font-bold border-b-2 border-transparent text-espresso/60 whitespace-nowrap">Coupons</button>
+        <button id="tabReviewsBtn" type="button" class="px-4 py-2.5 text-xs uppercase tracking-wider font-bold border-b-2 border-transparent text-espresso/60 whitespace-nowrap">Reviews</button>
+        <button id="tabSettingsBtn" type="button" class="px-4 py-2.5 text-xs uppercase tracking-wider font-bold border-b-2 border-transparent text-espresso/60 whitespace-nowrap">Site Settings</button>
+        <button id="tabAccountBtn" type="button" class="px-4 py-2.5 text-xs uppercase tracking-wider font-bold border-b-2 border-transparent text-espresso/60 whitespace-nowrap">Account</button>
       </div>
 
       <!-- ==================== TAB 1: ORDERS ==================== -->
       <section id="ordersSection" class="space-y-4">
-        <div class="flex flex-wrap gap-2 items-center justify-between">
+        <div class="flex flex-wrap gap-2.5 items-center justify-between">
           <h2 class="font-serif text-2xl font-bold text-espressoDeep">Live Customer Orders</h2>
-          <select id="orderFilter" class="border border-creamBorder bg-white rounded-lg px-3 py-1.5 text-xs font-semibold text-espressoDeep">
-            <option value="All">All Statuses</option>
-            <option value="Pending">Pending</option>
-            <option value="Confirmed">Confirmed</option>
-            <option value="Shipped">Shipped</option>
-            <option value="Delivered">Delivered</option>
-            <option value="Cancelled">Cancelled</option>
-          </select>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="orderSearchInput" type="text" placeholder="Search Order ID, name, phone..."
+              class="border border-creamBorder bg-white rounded-lg px-3 py-1.5 text-xs w-52 focus:outline-none focus:border-olive" />
+            <select id="orderFilter" class="border border-creamBorder bg-white rounded-lg px-3 py-1.5 text-xs font-semibold text-espressoDeep">
+              <option value="All">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Shipped">Shipped</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+            <button id="exportCsvBtn" type="button" class="bg-olive hover:bg-espresso text-cream text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
+              ⬇ Export Excel (CSV)
+            </button>
+          </div>
         </div>
         <div id="ordersList" class="space-y-3"></div>
       </section>
@@ -189,12 +206,104 @@
         </div>
 
         <div class="lg:col-span-2 space-y-3">
-          <h2 class="font-serif text-2xl font-bold text-espressoDeep">Your Collection</h2>
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-serif text-2xl font-bold text-espressoDeep">Your Collection</h2>
+            <span class="text-[11px] text-espresso/60">Use "Copy Link" to share directly on Instagram / WhatsApp</span>
+          </div>
           <div id="adminProductsList" class="space-y-3"></div>
         </div>
       </section>
 
-      <!-- ==================== TAB 3: COMPLETE SITE SETTINGS ==================== -->
+      <!-- ==================== TAB 3: PROMO / COUPON CODES ==================== -->
+      <section id="couponsSection" class="hidden grid lg:grid-cols-3 gap-6">
+        <div class="bg-white p-5 rounded-xl border border-creamBorder h-fit">
+          <h2 class="font-serif text-2xl font-bold text-espressoDeep mb-1">Create Promo Code</h2>
+          <p class="text-xs text-espresso/65 mb-4">Customers can apply active codes during checkout.</p>
+          <form id="couponForm" class="space-y-3 text-sm">
+            <div>
+              <label class="block text-xs font-bold text-espresso mb-1">Coupon Code *</label>
+              <input id="coupCode" required type="text" placeholder="e.g. MERAKI10 or EID20" class="w-full border border-creamBorder rounded-lg px-3 py-2 uppercase font-bold tracking-wider" />
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1">Discount Type *</label>
+                <select id="coupType" class="w-full border border-creamBorder bg-white rounded-lg px-2.5 py-2 text-xs font-semibold">
+                  <option value="percent">Percentage (%)</option>
+                  <option value="flat">Fixed Amount (AED)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1">Value *</label>
+                <input id="coupValue" required type="number" step="0.01" min="1" placeholder="10" class="w-full border border-creamBorder rounded-lg px-3 py-2" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-espresso mb-1">Minimum Order Amount (AED)</label>
+              <input id="coupMinOrder" type="number" step="0.01" min="0" value="0" placeholder="100" class="w-full border border-creamBorder rounded-lg px-3 py-2" />
+            </div>
+            <label class="flex items-center gap-2 text-xs font-semibold text-espressoDeep pt-1">
+              <input id="coupActive" type="checkbox" checked class="w-4 h-4 accent-olive" />
+              <span>Coupon Active</span>
+            </label>
+            <button id="saveCouponBtn" type="submit" class="w-full bg-espresso hover:bg-olive text-cream py-2.5 rounded-lg text-xs uppercase tracking-wider font-bold transition">
+              Save Coupon
+            </button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-2 space-y-3">
+          <h2 class="font-serif text-2xl font-bold text-espressoDeep">Active &amp; Saved Coupons</h2>
+          <div id="adminCouponsList" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: CUSTOMER REVIEWS ==================== -->
+      <section id="reviewsSection" class="hidden grid lg:grid-cols-3 gap-6">
+        <div class="bg-white p-5 rounded-xl border border-creamBorder h-fit">
+          <h2 class="font-serif text-2xl font-bold text-espressoDeep mb-1">Add Verified Review</h2>
+          <p class="text-xs text-espresso/65 mb-4">Add WhatsApp feedback or customer testimonials to display on your store.</p>
+          <form id="reviewForm" class="space-y-3 text-sm">
+            <div>
+              <label class="block text-xs font-bold text-espresso mb-1">Customer Name *</label>
+              <input id="revName" required type="text" placeholder="e.g. Rashid Al Maktoum" class="w-full border border-creamBorder rounded-lg px-3 py-2" />
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1">Emirate / City</label>
+                <input id="revCity" type="text" placeholder="Dubai, UAE" class="w-full border border-creamBorder rounded-lg px-3 py-2 text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-espresso mb-1">Rating *</label>
+                <select id="revRating" class="w-full border border-creamBorder bg-white rounded-lg px-2.5 py-2 text-xs font-semibold">
+                  <option value="5">★★★★★ (5/5)</option>
+                  <option value="4">★★★★☆ (4/5)</option>
+                  <option value="3">★★★☆☆ (3/5)</option>
+                  <option value="2">★★☆☆☆ (2/5)</option>
+                  <option value="1">★☆☆☆☆ (1/5)</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-espresso mb-1">Product Purchased (Optional)</label>
+              <input id="revProduct" type="text" placeholder="Royal Leather Sandal" class="w-full border border-creamBorder rounded-lg px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-espresso mb-1">Review Comment *</label>
+              <textarea id="revComment" required rows="3" placeholder="Super comfortable leather and fast delivery..." class="w-full border border-creamBorder rounded-lg px-3 py-2 text-xs"></textarea>
+            </div>
+            <button id="saveReviewBtn" type="submit" class="w-full bg-espresso hover:bg-olive text-cream py-2.5 rounded-lg text-xs uppercase tracking-wider font-bold transition">
+              Publish Review
+            </button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-2 space-y-3">
+          <h2 class="font-serif text-2xl font-bold text-espressoDeep">Customer Reviews</h2>
+          <div id="adminReviewsList" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: COMPLETE SITE SETTINGS ==================== -->
       <section id="settingsSection" class="hidden">
         <form id="settingsForm" class="space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -377,17 +486,14 @@
         </form>
       </section>
 
-      <!-- ==================== TAB 4: ACCOUNT & PASSWORD ==================== -->
+      <!-- ==================== TAB 6: ACCOUNT & PASSWORD ==================== -->
       <section id="accountSection" class="hidden grid md:grid-cols-2 gap-6">
-        <!-- Change Current Password -->
         <div class="bg-white p-6 rounded-xl border border-creamBorder space-y-4">
           <div>
             <h2 class="font-serif text-2xl font-bold text-espressoDeep">Change Admin Password</h2>
             <p class="text-xs text-espresso/70 mt-1">Signed in as: <strong id="accountEmailText" class="text-espressoDeep"></strong></p>
           </div>
-
           <div id="passStatusMsg" class="hidden"></div>
-
           <form id="changePasswordForm" class="space-y-3 text-sm">
             <div>
               <label class="block text-xs font-bold text-espresso mb-1">Current Password *</label>
@@ -407,11 +513,10 @@
           </form>
         </div>
 
-        <!-- Add New Admin User ID Guide -->
         <div class="bg-white p-6 rounded-xl border border-creamBorder space-y-4">
           <h2 class="font-serif text-2xl font-bold text-espressoDeep">Add New Admin User ID</h2>
           <p class="text-xs text-espresso/80 leading-relaxed">
-            For security, Firebase requires new Admin User IDs (Emails) to be created inside your Firebase Console and authorized in Firestore Rules:
+            For security, new Admin User IDs (Emails) are created inside your Firebase Console and authorized in Firestore Rules:
           </p>
           <ol class="list-decimal pl-5 text-xs text-espresso/85 space-y-2 leading-relaxed">
             <li>Open <strong>Firebase Authentication → Users</strong> and click <strong>Add user</strong> to set a new Email &amp; Password.</li>
@@ -464,9 +569,30 @@
 
     let orders = [];
     let products = [];
-    let unsubOrders = null;
-    let unsubProducts = null;
-    let unsubSettings = null;
+    let coupons = [];
+    let reviews = [];
+    let storeMeta = { brandName: "MERAKI", whatsappNumber: "971501234567", email: "info@merakiuae.com" };
+
+    let unsubs = [];
+
+    function showToast(msg) {
+      const t = document.getElementById("adminToast");
+      document.getElementById("adminToastMsg").textContent = msg;
+      t.classList.remove("hidden"); t.classList.add("flex");
+      clearTimeout(window.__admToast);
+      window.__admToast = setTimeout(() => { t.classList.add("hidden"); t.classList.remove("flex"); }, 2300);
+    }
+
+    function escapeHtml(str = "") {
+      return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    function formatUaePhone(phone = "") {
+      let clean = String(phone).replace(/\D/g, "");
+      if (clean.startsWith("05")) clean = "971" + clean.slice(1);
+      else if (clean.startsWith("5") && clean.length === 9) clean = "971" + clean;
+      return clean;
+    }
 
     // Previews
     function updateImgPreviews() {
@@ -511,9 +637,8 @@
       } else {
         document.getElementById("dashboard").classList.add("hidden");
         document.getElementById("loginScreen").classList.remove("hidden");
-        if (unsubOrders) unsubOrders();
-        if (unsubProducts) unsubProducts();
-        if (unsubSettings) unsubSettings();
+        unsubs.forEach(fn => fn && fn());
+        unsubs = [];
       }
     });
 
@@ -535,6 +660,8 @@
     const tabs = [
       { btn: document.getElementById("tabOrdersBtn"), sec: document.getElementById("ordersSection") },
       { btn: document.getElementById("tabProductsBtn"), sec: document.getElementById("productsSection") },
+      { btn: document.getElementById("tabCouponsBtn"), sec: document.getElementById("couponsSection") },
+      { btn: document.getElementById("tabReviewsBtn"), sec: document.getElementById("reviewsSection") },
       { btn: document.getElementById("tabSettingsBtn"), sec: document.getElementById("settingsSection") },
       { btn: document.getElementById("tabAccountBtn"), sec: document.getElementById("accountSection") }
     ];
@@ -542,26 +669,45 @@
       tabs.forEach((t, i) => {
         t.sec.classList.toggle("hidden", i !== activeIdx);
         t.btn.className = i === activeIdx
-          ? "px-4 sm:px-5 py-2.5 text-xs uppercase tracking-wider font-bold border-b-2 border-espresso text-espressoDeep whitespace-nowrap"
-          : "px-4 sm:px-5 py-2.5 text-xs uppercase tracking-wider font-bold border-b-2 border-transparent text-espresso/60 whitespace-nowrap";
+          ? "px-4 py-2.5 text-xs uppercase tracking-wider font-bold border-b-2 border-espresso text-espressoDeep whitespace-nowrap"
+          : "px-4 py-2.5 text-xs uppercase tracking-wider font-bold border-b-2 border-transparent text-espresso/60 whitespace-nowrap";
       });
     }
     tabs.forEach((t, i) => t.btn.onclick = () => activateTab(i));
 
     function startListeners() {
-      unsubOrders = onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), (snap) => {
+      unsubs.forEach(fn => fn && fn());
+      unsubs = [];
+
+      unsubs.push(onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), (snap) => {
         orders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         renderStats(); renderOrders();
-      }, (err) => alert("Orders Permission Error: Check Firestore Rules. " + err.message));
+      }, (err) => alert("Orders Permission Error: Check Firestore Rules. " + err.message)));
 
-      unsubProducts = onSnapshot(query(collection(db, "products"), orderBy("createdAt", "desc")), (snap) => {
+      unsubs.push(onSnapshot(query(collection(db, "products"), orderBy("createdAt", "desc")), (snap) => {
         products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         renderStats(); renderAdminProducts();
-      });
+      }));
 
-      unsubSettings = onSnapshot(doc(db, "settings", "store"), (snap) => {
+      unsubs.push(onSnapshot(collection(db, "coupons"), (snap) => {
+        coupons = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderCoupons();
+      }, (err) => console.warn("Coupons listener:", err.message)));
+
+      unsubs.push(onSnapshot(collection(db, "reviews"), (snap) => {
+        reviews = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        renderReviews();
+      }, (err) => console.warn("Reviews listener:", err.message)));
+
+      unsubs.push(onSnapshot(doc(db, "settings", "store"), (snap) => {
         if (!snap.exists()) return;
         const s = snap.data();
+        storeMeta = {
+          brandName: s.brandName || "MERAKI",
+          whatsappNumber: s.whatsappNumber || "971501234567",
+          email: s.email || "info@merakiuae.com"
+        };
         document.getElementById("setBrandName").value = s.brandName || "";
         document.getElementById("setBrandNameAr").value = s.brandNameAr || "";
         document.getElementById("setWhatsapp").value = s.whatsappNumber || "";
@@ -593,108 +739,8 @@
         if (s.colorCream) document.getElementById("setColorCream").value = s.colorCream;
         syncColorLabels();
         updateBannerPreviews();
-      });
+      }));
     }
-
-    // Save All Site Settings
-    document.getElementById("settingsForm").onsubmit = async (e) => {
-      e.preventDefault();
-      const btn1 = document.getElementById("saveSettingsBtn");
-      const btn2 = document.getElementById("saveSettingsTopBtn");
-      const msg = document.getElementById("settingsStatusMsg");
-      btn1.disabled = btn2.disabled = true;
-      btn1.textContent = btn2.textContent = "Saving...";
-      msg.classList.add("hidden");
-
-      const delFee = parseFloat(document.getElementById("setDeliveryFee").value);
-      const freeMin = parseFloat(document.getElementById("setFreeDeliveryMin").value);
-      const rawSizes = document.getElementById("setDefaultSizes").value.trim();
-
-      const payload = {
-        brandName: document.getElementById("setBrandName").value.trim(),
-        brandNameAr: document.getElementById("setBrandNameAr").value.trim(),
-        whatsappNumber: document.getElementById("setWhatsapp").value.replace(/\D/g, ""),
-        email: document.getElementById("setEmail").value.trim(),
-        deliveryFee: isNaN(delFee) ? 15 : delFee,
-        freeDeliveryMin: isNaN(freeMin) ? 150 : freeMin,
-        bankName: document.getElementById("setBankName").value.trim(),
-        iban: document.getElementById("setIban").value.trim(),
-        paymentLink: document.getElementById("setPaymentLink").value.trim(),
-        defaultSizes: rawSizes ? rawSizes.split(",").map(s => s.trim()).filter(Boolean) : [],
-
-        heroImage: document.getElementById("setHeroImage").value.trim(),
-        heroOpacity: document.getElementById("setHeroOpacity").value,
-        storyImage1: document.getElementById("setStory1").value.trim(),
-        storyImage2: document.getElementById("setStory2").value.trim(),
-        logoImage: document.getElementById("setLogoImage").value.trim(),
-
-        announceEn: document.getElementById("setAnnounceEn").value.trim(),
-        announceAr: document.getElementById("setAnnounceAr").value.trim(),
-        heroTitleEn: document.getElementById("setHeroTitleEn").value.trim(),
-        heroTitleAr: document.getElementById("setHeroTitleAr").value.trim(),
-        heroSubEn: document.getElementById("setHeroSubEn").value.trim(),
-        heroSubAr: document.getElementById("setHeroSubAr").value.trim(),
-        quoteEn: document.getElementById("setQuoteEn").value.trim(),
-        quoteAr: document.getElementById("setQuoteAr").value.trim(),
-
-        colorOlive: document.getElementById("setColorOlive").value,
-        colorEspresso: document.getElementById("setColorEspresso").value,
-        colorCream: document.getElementById("setColorCream").value,
-        updatedAt: serverTimestamp()
-      };
-
-      try {
-        await setDoc(doc(db, "settings", "store"), payload, { merge: true });
-        msg.className = "text-xs font-semibold p-3.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200";
-        msg.textContent = "✓ All website settings saved! Open or refresh your live store to see the updates.";
-        msg.classList.remove("hidden");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } catch (err) {
-        msg.className = "text-xs font-semibold p-3.5 rounded-lg bg-red-50 text-red-700 border border-red-200";
-        msg.textContent = "Error: " + err.message + " (Make sure you published Firestore Rules for /settings)";
-        msg.classList.remove("hidden");
-      } finally {
-        btn1.disabled = btn2.disabled = false;
-        btn1.textContent = "Save All Website Settings";
-        btn2.textContent = "Save All Changes";
-      }
-    };
-
-    // Change Password Directly Inside Admin Panel
-    document.getElementById("changePasswordForm").onsubmit = async (e) => {
-      e.preventDefault();
-      const currentPass = document.getElementById("currentPassInput").value;
-      const newPass = document.getElementById("newPassInput").value;
-      const confirmPass = document.getElementById("confirmPassInput").value;
-      const msg = document.getElementById("passStatusMsg");
-      const btn = document.getElementById("changePassBtn");
-      msg.classList.add("hidden");
-
-      if (newPass !== confirmPass) {
-        msg.className = "text-xs font-semibold p-3 rounded-lg bg-red-50 text-red-700 border border-red-200";
-        msg.textContent = "New password and Confirm password do not match.";
-        msg.classList.remove("hidden");
-        return;
-      }
-
-      btn.disabled = true; btn.textContent = "Updating...";
-      try {
-        const user = auth.currentUser;
-        const cred = EmailAuthProvider.credential(user.email, currentPass);
-        await reauthenticateWithCredential(user, cred);
-        await updatePassword(user, newPass);
-        document.getElementById("changePasswordForm").reset();
-        msg.className = "text-xs font-semibold p-3 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200";
-        msg.textContent = "✓ Password updated successfully! Use your new password next time you sign in.";
-        msg.classList.remove("hidden");
-      } catch (err) {
-        msg.className = "text-xs font-semibold p-3 rounded-lg bg-red-50 text-red-700 border border-red-200";
-        msg.textContent = "Failed: " + err.message;
-        msg.classList.remove("hidden");
-      } finally {
-        btn.disabled = false; btn.textContent = "Update Password";
-      }
-    };
 
     function renderStats() {
       document.getElementById("statOrders").textContent = orders.length;
@@ -704,23 +750,180 @@
       document.getElementById("statProducts").textContent = products.length;
     }
 
-    function formatUaePhone(phone = "") {
-      let clean = phone.replace(/\D/g, "");
-      if (clean.startsWith("05")) clean = "971" + clean.slice(1);
-      else if (clean.startsWith("5") && clean.length === 9) clean = "971" + clean;
-      return clean;
+    // ==================== PRINTABLE PDF INVOICE & COD SHIPPING LABEL ====================
+    function openPrintWindow(title, bodyHtml) {
+      const w = window.open("", "_blank", "width=850,height=750");
+      if (!w) return alert("Please allow popups for this site to print/save PDF.");
+      w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${escapeHtml(title)}</title>
+        <style>
+          body { font-family: 'Segoe UI', Arial, sans-serif; color: #222; margin: 0; padding: 24px; background: #f5f5f5; }
+          .sheet { background: #fff; max-width: 720px; margin: 0 auto; padding: 32px; border: 1px solid #ddd; }
+          .label-sheet { background: #fff; max-width: 420px; margin: 0 auto; padding: 20px; border: 2px solid #111; }
+          .toolbar { text-align: center; margin-bottom: 16px; }
+          .btn { background: #5A2F22; color: #F5EDC9; border: 0; padding: 10px 22px; font-weight: 700; cursor: pointer; border-radius: 6px; font-size: 13px; }
+          table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 13px; }
+          th, td { border-bottom: 1px solid #e5e5e5; padding: 9px 6px; text-align: left; }
+          th { background: #FAF6E8; color: #3B1E15; text-transform: uppercase; font-size: 11px; letter-spacing: 0.08em; }
+          .right { text-align: right; }
+          .cod-box { background: #111; color: #fff; padding: 12px; text-align: center; margin: 14px 0; border-radius: 4px; }
+          @media print { body { background: #fff; padding: 0; } .toolbar { display: none; } .sheet, .label-sheet { border: none; box-shadow: none; } }
+        </style></head><body>
+        <div class="toolbar"><button class="btn" onclick="window.print()">🖨 Print / Save as PDF</button></div>
+        ${bodyHtml}
+      </body></html>`);
+      w.document.close();
     }
 
-    function escapeHtml(str = "") {
-      return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    function printInvoice(o) {
+      const dateStr = o.createdAt?.toDate ? o.createdAt.toDate().toLocaleDateString() : new Date().toLocaleDateString();
+      const rows = (o.items || []).map((i, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><strong>${escapeHtml(i.name)}</strong></td>
+          <td class="right">${i.qty}</td>
+          <td class="right">AED ${Number(i.price).toFixed(2)}</td>
+          <td class="right"><strong>AED ${(Number(i.price) * Number(i.qty)).toFixed(2)}</strong></td>
+        </tr>`).join("");
+
+      const html = `
+        <div class="sheet">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #5C632D;padding-bottom:16px;">
+            <div>
+              <div style="font-size:26px;font-weight:800;letter-spacing:4px;color:#3B1E15;">${escapeHtml(storeMeta.brandName)}</div>
+              <div style="font-size:12px;color:#666;margin-top:4px;">United Arab Emirates</div>
+              <div style="font-size:12px;color:#666;">WhatsApp: +${escapeHtml(storeMeta.whatsappNumber)} • ${escapeHtml(storeMeta.email)}</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:20px;font-weight:700;color:#5C632D;">INVOICE</div>
+              <div style="font-size:13px;margin-top:4px;"><strong>Order ID:</strong> ${escapeHtml(o.orderId || o.id)}</div>
+              <div style="font-size:12px;color:#555;">Date: ${dateStr}</div>
+              <div style="font-size:12px;color:#555;">Status: <strong>${escapeHtml(o.status)}</strong></div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;margin-top:18px;font-size:13px;gap:20px;">
+            <div>
+              <div style="font-size:11px;text-transform:uppercase;color:#777;font-weight:700;">Bill / Ship To</div>
+              <div style="font-weight:700;font-size:15px;margin-top:4px;">${escapeHtml(o.customerName)}</div>
+              <div>Phone: ${escapeHtml(o.phone)}</div>
+              <div>${escapeHtml(o.address)}</div>
+              <div><strong>${escapeHtml(o.emirate)}, UAE</strong></div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:11px;text-transform:uppercase;color:#777;font-weight:700;">Payment Method</div>
+              <div style="font-weight:700;margin-top:4px;">${escapeHtml(o.paymentMethod)}</div>
+              ${o.coupon ? `<div style="color:#5C632D;font-weight:700;margin-top:4px;">Promo: ${escapeHtml(o.coupon)}</div>` : ""}
+            </div>
+          </div>
+
+          <table>
+            <thead><tr><th>#</th><th>Item Description</th><th class="right">Qty</th><th class="right">Unit Price</th><th class="right">Amount</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+
+          <div style="max-width:260px;margin-left:auto;margin-top:18px;font-size:13px;">
+            <div style="display:flex;justify-content:space-between;padding:4px 0;"><span>Subtotal</span><span>AED ${Number(o.subtotal || o.total).toFixed(2)}</span></div>
+            ${Number(o.discount || 0) > 0 ? `<div style="display:flex;justify-content:space-between;padding:4px 0;color:#15803d;"><span>Discount (${escapeHtml(o.coupon || "")})</span><span>-AED ${Number(o.discount).toFixed(2)}</span></div>` : ""}
+            <div style="display:flex;justify-content:space-between;padding:4px 0;"><span>UAE Delivery</span><span>${Number(o.deliveryFee || 0) === 0 ? "FREE" : "AED " + Number(o.deliveryFee).toFixed(2)}</span></div>
+            <div style="display:flex;justify-content:space-between;padding:10px 0;margin-top:6px;border-top:2px solid #3B1E15;font-size:16px;font-weight:800;">
+              <span>Total</span><span>AED ${Number(o.total).toFixed(2)}</span>
+            </div>
+          </div>
+
+          <div style="margin-top:28px;padding-top:14px;border-top:1px solid #eee;text-align:center;font-size:11px;color:#777;">
+            Thank you for shopping with ${escapeHtml(storeMeta.brandName)}! Free size exchange within 7 days of delivery.
+          </div>
+        </div>`;
+      openPrintWindow(`Invoice-${o.orderId || o.id}`, html);
+    }
+
+    function printShippingLabel(o) {
+      const isCod = (o.paymentMethod || "").toLowerCase().includes("cash") || (o.paymentMethod || "").toLowerCase().includes("cod");
+      const itemsText = (o.items || []).map(i => `${escapeHtml(i.name)} × ${i.qty}`).join("<br>");
+      const html = `
+        <div class="label-sheet">
+          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #111;padding-bottom:10px;">
+            <div style="font-size:20px;font-weight:800;letter-spacing:3px;">${escapeHtml(storeMeta.brandName)}</div>
+            <div style="font-size:12px;font-weight:700;background:#111;color:#fff;padding:4px 8px;">UAE EXPRESS</div>
+          </div>
+          <div style="padding:10px 0;border-bottom:1px dashed #666;font-size:12px;">
+            <strong>ORDER ID:</strong> <span style="font-size:15px;font-weight:800;">${escapeHtml(o.orderId || o.id)}</span>
+          </div>
+          <div style="padding:12px 0;border-bottom:1px solid #ccc;">
+            <div style="font-size:10px;text-transform:uppercase;font-weight:700;color:#555;">Deliver To:</div>
+            <div style="font-size:18px;font-weight:800;margin-top:3px;">${escapeHtml(o.customerName)}</div>
+            <div style="font-size:15px;font-weight:700;margin-top:3px;">📞 ${escapeHtml(o.phone)}</div>
+            <div style="font-size:13px;margin-top:6px;line-height:1.4;">${escapeHtml(o.address)}</div>
+            <div style="font-size:15px;font-weight:800;margin-top:6px;text-transform:uppercase;">${escapeHtml(o.emirate)}, UAE</div>
+          </div>
+          <div class="cod-box">
+            <div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;">${isCod ? "CASH ON DELIVERY (COLLECT AMOUNT)" : "PREPAID ORDER (DO NOT COLLECT)"}</div>
+            <div style="font-size:24px;font-weight:800;margin-top:4px;">${isCod ? "AED " + Number(o.total).toFixed(2) : "PAID — AED 0.00"}</div>
+          </div>
+          <div style="font-size:11px;line-height:1.5;border-top:1px solid #ddd;padding-top:10px;">
+            <strong>Contents:</strong><br>${itemsText}
+          </div>
+          <div style="font-size:10px;color:#555;margin-top:12px;border-top:1px dashed #999;padding-top:8px;">
+            <strong>From:</strong> ${escapeHtml(storeMeta.brandName)} • Support: +${escapeHtml(storeMeta.whatsappNumber)}
+          </div>
+        </div>`;
+      openPrintWindow(`Label-${o.orderId || o.id}`, html);
+    }
+
+    // ==================== EXPORT ORDERS TO EXCEL (CSV) ====================
+    document.getElementById("exportCsvBtn").onclick = () => {
+      const list = getFilteredOrders();
+      if (list.length === 0) return showToast("No orders to export");
+      const headers = ["Order ID", "Date", "Customer Name", "Phone", "Emirate", "Address", "Items", "Payment Method", "Coupon", "Discount (AED)", "Delivery (AED)", "Total (AED)", "Status"];
+      const csvEscape = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const rows = list.map(o => [
+        o.orderId || o.id,
+        o.createdAt?.toDate ? o.createdAt.toDate().toLocaleString() : "",
+        o.customerName,
+        o.phone,
+        o.emirate,
+        o.address,
+        (o.items || []).map(i => `${i.name} x${i.qty}`).join(" | "),
+        o.paymentMethod,
+        o.coupon || "",
+        Number(o.discount || 0).toFixed(2),
+        Number(o.deliveryFee || 0).toFixed(2),
+        Number(o.total || 0).toFixed(2),
+        o.status
+      ].map(csvEscape).join(","));
+
+      const csvContent = "\uFEFF" + [headers.map(csvEscape).join(","), ...rows].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `MERAKI-Orders-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`Exported ${list.length} order(s) to CSV`);
+    };
+
+    // ==================== ORDERS RENDERING ====================
+    function getFilteredOrders() {
+      const filter = document.getElementById("orderFilter").value;
+      const term = document.getElementById("orderSearchInput").value.trim().toLowerCase();
+      return orders.filter(o => {
+        const matchStatus = filter === "All" || o.status === filter;
+        const matchTerm = !term
+          || (o.orderId || "").toLowerCase().includes(term)
+          || (o.customerName || "").toLowerCase().includes(term)
+          || (o.phone || "").toLowerCase().includes(term)
+          || (o.emirate || "").toLowerCase().includes(term);
+        return matchStatus && matchTerm;
+      });
     }
 
     document.getElementById("orderFilter").onchange = renderOrders;
+    document.getElementById("orderSearchInput").addEventListener("input", renderOrders);
 
     function renderOrders() {
-      const filter = document.getElementById("orderFilter").value;
       const list = document.getElementById("ordersList");
-      const filtered = filter === "All" ? orders : orders.filter(o => o.status === filter);
+      const filtered = getFilteredOrders();
       list.innerHTML = "";
       if (filtered.length === 0) {
         list.innerHTML = `<div class="bg-white p-8 rounded-xl border border-creamBorder text-center text-espresso/50 text-sm">No orders found.</div>`;
@@ -736,7 +939,7 @@
         const dateStr = o.createdAt?.toDate ? o.createdAt.toDate().toLocaleString() : "Just now";
         const itemsHtml = (o.items || []).map(i => `<li>${escapeHtml(i.name)} × ${i.qty} — AED ${(i.price * i.qty).toFixed(2)}</li>`).join("");
         const waNum = formatUaePhone(o.phone);
-        const waMsg = `Hello ${o.customerName}, your order ${o.orderId} status is now: ${o.status}. Total: AED ${Number(o.total).toFixed(2)}.`;
+        const waMsg = `Hello ${o.customerName}, your ${storeMeta.brandName} order ${o.orderId} status is now: ${o.status}. Total: AED ${Number(o.total).toFixed(2)}.`;
         const card = document.createElement("div");
         card.className = "bg-white p-4 rounded-xl border border-creamBorder shadow-xs space-y-3";
         card.innerHTML = `
@@ -744,6 +947,7 @@
             <div>
               <span class="font-bold text-espressoDeep">${escapeHtml(o.orderId || o.id)}</span>
               <span class="ml-2 text-xs px-2.5 py-0.5 rounded-full font-semibold ${statusColors[o.status] || "bg-slate-100"}">${escapeHtml(o.status)}</span>
+              ${o.coupon ? `<span class="ml-1 text-[11px] bg-emerald-50 text-emerald-700 font-bold px-2 py-0.5 rounded border border-emerald-200">Code: ${escapeHtml(o.coupon)}</span>` : ""}
               <div class="text-xs text-espresso/60 mt-0.5">${dateStr} • ${escapeHtml(o.paymentMethod)}</div>
             </div>
             <div class="font-bold text-lg text-olive">AED ${Number(o.total).toFixed(2)}</div>
@@ -764,16 +968,49 @@
             <select data-status="${o.id}" class="border border-creamBorder rounded-lg px-2.5 py-1.5 text-xs bg-white font-semibold">
               ${["Pending","Confirmed","Shipped","Delivered","Cancelled"].map(st => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`).join("")}
             </select>
+            <button data-inv="${o.id}" type="button" class="bg-cream hover:bg-creamBorder text-espressoDeep border border-creamBorder px-3 py-1.5 rounded-lg text-xs font-bold transition">🖨 Invoice</button>
+            <button data-lbl="${o.id}" type="button" class="bg-cream hover:bg-creamBorder text-espressoDeep border border-creamBorder px-3 py-1.5 rounded-lg text-xs font-bold transition">📦 COD Label</button>
             <a href="https://wa.me/${waNum}?text=${encodeURIComponent(waMsg)}" target="_blank" rel="noopener"
-              class="bg-olive hover:bg-espresso text-cream px-3 py-1.5 rounded-lg text-xs font-semibold transition">WhatsApp Customer</a>
-            <button data-del-order="${o.id}" class="ml-auto text-xs text-red-600 hover:underline">Delete</button>
+              class="bg-olive hover:bg-espresso text-cream px-3 py-1.5 rounded-lg text-xs font-semibold transition">WhatsApp</a>
+            <button data-del-order="${o.id}" type="button" class="ml-auto text-xs text-red-600 hover:underline font-semibold">Delete</button>
           </div>`;
-        card.querySelector(`[data-status="${o.id}"]`).onchange = async (e) => await updateDoc(doc(db, "orders", o.id), { status: e.target.value });
-        card.querySelector(`[data-del-order="${o.id}"]`).onclick = async () => { if (confirm("Delete this order?")) await deleteDoc(doc(db, "orders", o.id)); };
+
+        card.querySelector(`[data-status="${o.id}"]`).onchange = async (e) => {
+          const newStatus = e.target.value;
+          try {
+            await updateDoc(doc(db, "orders", o.id), { status: newStatus });
+            // Sync public tracking status safely (without exposing phone/address)
+            if (o.orderId) {
+              try {
+                await setDoc(doc(db, "orderStatus", o.orderId), {
+                  orderId: o.orderId,
+                  status: newStatus,
+                  emirate: o.emirate || "",
+                  itemCount: (o.items || []).reduce((s, i) => s + Number(i.qty || 1), 0),
+                  updatedAt: serverTimestamp()
+                }, { merge: true });
+              } catch (syncErr) {
+                console.warn("OrderStatus sync skipped:", syncErr.message);
+              }
+            }
+            showToast(`Order ${o.orderId || ""} marked as ${newStatus}`);
+          } catch (err) {
+            alert("Status update failed: " + err.message);
+          }
+        };
+        card.querySelector(`[data-inv="${o.id}"]`).onclick = () => printInvoice(o);
+        card.querySelector(`[data-lbl="${o.id}"]`).onclick = () => printShippingLabel(o);
+        card.querySelector(`[data-del-order="${o.id}"]`).onclick = async () => {
+          if (!confirm("Delete this order permanently?")) return;
+          await deleteDoc(doc(db, "orders", o.id));
+          if (o.orderId) { try { await deleteDoc(doc(db, "orderStatus", o.orderId)); } catch (e) {} }
+          showToast("Order deleted");
+        };
         list.appendChild(card);
       });
     }
 
+    // ==================== PRODUCTS CRUD + SHARE LINK ====================
     document.getElementById("productForm").onsubmit = async (e) => {
       e.preventDefault();
       const btn = document.getElementById("saveProductBtn");
@@ -802,8 +1039,8 @@
       };
 
       try {
-        if (editId) await updateDoc(doc(db, "products", editId), data);
-        else await addDoc(collection(db, "products"), { ...data, createdAt: serverTimestamp() });
+        if (editId) { await updateDoc(doc(db, "products", editId), data); showToast("Product updated"); }
+        else { await addDoc(collection(db, "products"), { ...data, createdAt: serverTimestamp() }); showToast("Product added"); }
         resetProductForm();
       } catch (err) {
         alert("Failed to save product: " + err.message);
@@ -819,6 +1056,11 @@
       document.getElementById("imgPreviewRow").innerHTML = "";
     }
     document.getElementById("cancelEditBtn").onclick = resetProductForm;
+
+    function getProductShareUrl(productId) {
+      const base = window.location.href.replace(/admin\.html.*$/i, "index.html");
+      return `${base}?product=${encodeURIComponent(productId)}`;
+    }
 
     function renderAdminProducts() {
       const list = document.getElementById("adminProductsList");
@@ -845,11 +1087,16 @@
               ${p.isDeal ? `<span class="text-[10px] px-2 py-0.5 rounded-full font-semibold bg-olive text-cream">Sale</span>` : ""}
             </div>
           </div>
-          <div class="flex flex-col sm:flex-row gap-2 text-xs">
-            <button data-edit="${p.id}" class="bg-cream hover:bg-creamBorder text-espressoDeep px-3 py-1.5 rounded-lg font-semibold">Edit</button>
-            <button data-del="${p.id}" class="bg-red-50 hover:bg-red-100 text-red-700 px-3 py-1.5 rounded-lg font-semibold">Delete</button>
+          <div class="flex flex-col sm:flex-row gap-1.5 text-xs shrink-0">
+            <button data-share="${p.id}" type="button" class="bg-olive/15 hover:bg-olive hover:text-cream text-olive px-2.5 py-1.5 rounded-lg font-bold transition">🔗 Copy Link</button>
+            <button data-edit="${p.id}" type="button" class="bg-cream hover:bg-creamBorder text-espressoDeep px-3 py-1.5 rounded-lg font-semibold">Edit</button>
+            <button data-del="${p.id}" type="button" class="bg-red-50 hover:bg-red-100 text-red-700 px-3 py-1.5 rounded-lg font-semibold">Delete</button>
           </div>`;
 
+        row.querySelector(`[data-share="${p.id}"]`).onclick = () => {
+          navigator.clipboard.writeText(getProductShareUrl(p.id));
+          showToast("Direct product link copied!");
+        };
         row.querySelector(`[data-edit="${p.id}"]`).onclick = () => {
           document.getElementById("editProductId").value = p.id;
           document.getElementById("prodName").value = p.name || "";
@@ -872,13 +1119,227 @@
           updateImgPreviews();
           window.scrollTo({ top: 0, behavior: "smooth" });
         };
-
         row.querySelector(`[data-del="${p.id}"]`).onclick = async () => {
-          if (confirm(`Delete "${p.name}"?`)) await deleteDoc(doc(db, "products", p.id));
+          if (confirm(`Delete "${p.name}"?`)) { await deleteDoc(doc(db, "products", p.id)); showToast("Product deleted"); }
         };
         list.appendChild(row);
       });
     }
+
+    // ==================== COUPONS MANAGEMENT ====================
+    document.getElementById("couponForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const code = document.getElementById("coupCode").value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+      if (!code) return alert("Enter a valid alphanumeric coupon code.");
+      const btn = document.getElementById("saveCouponBtn");
+      btn.disabled = true;
+      try {
+        await setDoc(doc(db, "coupons", code), {
+          code,
+          type: document.getElementById("coupType").value,
+          value: parseFloat(document.getElementById("coupValue").value) || 0,
+          minOrder: parseFloat(document.getElementById("coupMinOrder").value) || 0,
+          active: document.getElementById("coupActive").checked,
+          updatedAt: serverTimestamp()
+        });
+        document.getElementById("couponForm").reset();
+        document.getElementById("coupActive").checked = true;
+        showToast(`Coupon "${code}" saved!`);
+      } catch (err) {
+        alert("Failed to save coupon: " + err.message);
+      } finally { btn.disabled = false; }
+    };
+
+    function renderCoupons() {
+      const list = document.getElementById("adminCouponsList");
+      list.innerHTML = "";
+      if (coupons.length === 0) {
+        list.innerHTML = `<div class="bg-white p-8 rounded-xl border border-creamBorder text-center text-espresso/50 text-sm">No promo codes yet. Create one like <strong>MERAKI10</strong>!</div>`;
+        return;
+      }
+      coupons.forEach(c => {
+        const desc = c.type === "percent" ? `${c.value}% OFF` : `AED ${Number(c.value).toFixed(2)} OFF`;
+        const row = document.createElement("div");
+        row.className = "bg-white p-4 rounded-xl border border-creamBorder flex flex-wrap items-center justify-between gap-3";
+        row.innerHTML = `
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-mono font-extrabold text-base text-espressoDeep bg-cream px-2.5 py-0.5 rounded border border-creamBorder">${escapeHtml(c.code || c.id)}</span>
+              <span class="text-xs font-bold text-olive">${desc}</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full font-semibold ${c.active ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-600"}">${c.active ? "Active" : "Paused"}</span>
+            </div>
+            <div class="text-xs text-espresso/65 mt-1">Minimum Order: AED ${Number(c.minOrder || 0).toFixed(0)}</div>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <button data-toggle-coup="${c.id}" type="button" class="bg-cream hover:bg-creamBorder text-espressoDeep px-3 py-1.5 rounded-lg font-semibold">${c.active ? "Pause" : "Activate"}</button>
+            <button data-del-coup="${c.id}" type="button" class="bg-red-50 hover:bg-red-100 text-red-700 px-3 py-1.5 rounded-lg font-semibold">Delete</button>
+          </div>`;
+        row.querySelector(`[data-toggle-coup="${c.id}"]`).onclick = async () => {
+          await updateDoc(doc(db, "coupons", c.id), { active: !c.active });
+          showToast(`Coupon ${c.active ? "paused" : "activated"}`);
+        };
+        row.querySelector(`[data-del-coup="${c.id}"]`).onclick = async () => {
+          if (confirm(`Delete coupon "${c.id}"?`)) { await deleteDoc(doc(db, "coupons", c.id)); showToast("Coupon deleted"); }
+        };
+        list.appendChild(row);
+      });
+    }
+
+    // ==================== REVIEWS MANAGEMENT ====================
+    document.getElementById("reviewForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("saveReviewBtn");
+      btn.disabled = true;
+      try {
+        await addDoc(collection(db, "reviews"), {
+          name: document.getElementById("revName").value.trim(),
+          city: document.getElementById("revCity").value.trim() || "UAE",
+          rating: parseInt(document.getElementById("revRating").value, 10) || 5,
+          product: document.getElementById("revProduct").value.trim(),
+          comment: document.getElementById("revComment").value.trim(),
+          approved: true,
+          createdAt: serverTimestamp()
+        });
+        document.getElementById("reviewForm").reset();
+        showToast("Verified review published!");
+      } catch (err) {
+        alert("Failed to save review: " + err.message);
+      } finally { btn.disabled = false; }
+    };
+
+    function renderReviews() {
+      const list = document.getElementById("adminReviewsList");
+      list.innerHTML = "";
+      if (reviews.length === 0) {
+        list.innerHTML = `<div class="bg-white p-8 rounded-xl border border-creamBorder text-center text-espresso/50 text-sm">No reviews yet. Add your best WhatsApp customer feedback!</div>`;
+        return;
+      }
+      reviews.forEach(r => {
+        const stars = "★".repeat(Math.min(5, Math.max(1, Number(r.rating || 5)))) + "☆".repeat(Math.max(0, 5 - Number(r.rating || 5)));
+        const row = document.createElement("div");
+        row.className = "bg-white p-4 rounded-xl border border-creamBorder space-y-2";
+        row.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="font-bold text-sm text-espressoDeep">${escapeHtml(r.name)}</span>
+              <span class="text-xs text-espresso/60 ml-1">• ${escapeHtml(r.city || "UAE")}</span>
+              <span class="ml-2 text-amber-500 text-xs tracking-tighter">${stars}</span>
+            </div>
+            <span class="text-[10px] px-2.5 py-0.5 rounded-full font-semibold ${r.approved ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">${r.approved ? "Visible on Store" : "Pending Approval"}</span>
+          </div>
+          ${r.product ? `<div class="text-[11px] font-semibold text-olive">Item: ${escapeHtml(r.product)}</div>` : ""}
+          <p class="text-xs text-espresso/85 leading-relaxed">"${escapeHtml(r.comment)}"</p>
+          <div class="flex gap-2 pt-1 text-xs">
+            <button data-toggle-rev="${r.id}" type="button" class="bg-cream hover:bg-creamBorder text-espressoDeep px-3 py-1 rounded-lg font-semibold">${r.approved ? "Hide" : "Approve & Show"}</button>
+            <button data-del-rev="${r.id}" type="button" class="bg-red-50 hover:bg-red-100 text-red-700 px-3 py-1 rounded-lg font-semibold">Delete</button>
+          </div>`;
+        row.querySelector(`[data-toggle-rev="${r.id}"]`).onclick = async () => {
+          await updateDoc(doc(db, "reviews", r.id), { approved: !r.approved });
+          showToast(r.approved ? "Review hidden" : "Review approved!");
+        };
+        row.querySelector(`[data-del-rev="${r.id}"]`).onclick = async () => {
+          if (confirm("Delete this review?")) { await deleteDoc(doc(db, "reviews", r.id)); showToast("Review deleted"); }
+        };
+        list.appendChild(row);
+      });
+    }
+
+    // ==================== SITE SETTINGS ====================
+    document.getElementById("settingsForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const btn1 = document.getElementById("saveSettingsBtn");
+      const btn2 = document.getElementById("saveSettingsTopBtn");
+      const msg = document.getElementById("settingsStatusMsg");
+      btn1.disabled = btn2.disabled = true;
+      btn1.textContent = btn2.textContent = "Saving...";
+      msg.classList.add("hidden");
+
+      const delFee = parseFloat(document.getElementById("setDeliveryFee").value);
+      const freeMin = parseFloat(document.getElementById("setFreeDeliveryMin").value);
+      const rawSizes = document.getElementById("setDefaultSizes").value.trim();
+
+      const payload = {
+        brandName: document.getElementById("setBrandName").value.trim(),
+        brandNameAr: document.getElementById("setBrandNameAr").value.trim(),
+        whatsappNumber: document.getElementById("setWhatsapp").value.replace(/\D/g, ""),
+        email: document.getElementById("setEmail").value.trim(),
+        deliveryFee: isNaN(delFee) ? 15 : delFee,
+        freeDeliveryMin: isNaN(freeMin) ? 150 : freeMin,
+        bankName: document.getElementById("setBankName").value.trim(),
+        iban: document.getElementById("setIban").value.trim(),
+        paymentLink: document.getElementById("setPaymentLink").value.trim(),
+        defaultSizes: rawSizes ? rawSizes.split(",").map(s => s.trim()).filter(Boolean) : [],
+        heroImage: document.getElementById("setHeroImage").value.trim(),
+        heroOpacity: document.getElementById("setHeroOpacity").value,
+        storyImage1: document.getElementById("setStory1").value.trim(),
+        storyImage2: document.getElementById("setStory2").value.trim(),
+        logoImage: document.getElementById("setLogoImage").value.trim(),
+        announceEn: document.getElementById("setAnnounceEn").value.trim(),
+        announceAr: document.getElementById("setAnnounceAr").value.trim(),
+        heroTitleEn: document.getElementById("setHeroTitleEn").value.trim(),
+        heroTitleAr: document.getElementById("setHeroTitleAr").value.trim(),
+        heroSubEn: document.getElementById("setHeroSubEn").value.trim(),
+        heroSubAr: document.getElementById("setHeroSubAr").value.trim(),
+        quoteEn: document.getElementById("setQuoteEn").value.trim(),
+        quoteAr: document.getElementById("setQuoteAr").value.trim(),
+        colorOlive: document.getElementById("setColorOlive").value,
+        colorEspresso: document.getElementById("setColorEspresso").value,
+        colorCream: document.getElementById("setColorCream").value,
+        updatedAt: serverTimestamp()
+      };
+
+      try {
+        await setDoc(doc(db, "settings", "store"), payload, { merge: true });
+        msg.className = "text-xs font-semibold p-3.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200";
+        msg.textContent = "✓ All website settings saved! Refresh your store to see the updates.";
+        msg.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        msg.className = "text-xs font-semibold p-3.5 rounded-lg bg-red-50 text-red-700 border border-red-200";
+        msg.textContent = "Error: " + err.message;
+        msg.classList.remove("hidden");
+      } finally {
+        btn1.disabled = btn2.disabled = false;
+        btn1.textContent = "Save All Website Settings";
+        btn2.textContent = "Save All Changes";
+      }
+    };
+
+    // ==================== CHANGE PASSWORD ====================
+    document.getElementById("changePasswordForm").onsubmit = async (e) => {
+      e.preventDefault();
+      const currentPass = document.getElementById("currentPassInput").value;
+      const newPass = document.getElementById("newPassInput").value;
+      const confirmPass = document.getElementById("confirmPassInput").value;
+      const msg = document.getElementById("passStatusMsg");
+      const btn = document.getElementById("changePassBtn");
+      msg.classList.add("hidden");
+
+      if (newPass !== confirmPass) {
+        msg.className = "text-xs font-semibold p-3 rounded-lg bg-red-50 text-red-700 border border-red-200";
+        msg.textContent = "New password and Confirm password do not match.";
+        msg.classList.remove("hidden");
+        return;
+      }
+
+      btn.disabled = true; btn.textContent = "Updating...";
+      try {
+        const user = auth.currentUser;
+        const cred = EmailAuthProvider.credential(user.email, currentPass);
+        await reauthenticateWithCredential(user, cred);
+        await updatePassword(user, newPass);
+        document.getElementById("changePasswordForm").reset();
+        msg.className = "text-xs font-semibold p-3 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200";
+        msg.textContent = "✓ Password updated successfully!";
+        msg.classList.remove("hidden");
+      } catch (err) {
+        msg.className = "text-xs font-semibold p-3 rounded-lg bg-red-50 text-red-700 border border-red-200";
+        msg.textContent = "Failed: " + err.message;
+        msg.classList.remove("hidden");
+      } finally {
+        btn.disabled = false; btn.textContent = "Update Password";
+      }
+    };
   </script>
 </body>
 </html>
